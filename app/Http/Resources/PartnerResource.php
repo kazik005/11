@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class PartnerResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'id' => $this->resource->id,
+            'name' => $this->resource->name,
+            'image' => $this->resource->image,
+            'rate' => $this->resource->rate,
+            'min' => $this->resource->min,
+            'max' => $this->resource->max,
+            'min_age' => $this->resource->min_age,
+            'max_age' => $this->resource->max_age,
+            'link' => $this->resource->link,
+            'hash' => $this->resource->hash,
+            'clicks_counter' => $this->resource->clicks()->count(),
+            'created_at' => $this->resource->created_at,
+            'updated_at' => $this->resource->updated_at,
+        ];
+    }
+}

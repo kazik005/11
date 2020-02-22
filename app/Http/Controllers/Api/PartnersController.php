@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Partner;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\PartnerRequest;
+use App\Http\Resources\PartnerResource;
+
+class PartnersController extends Controller
+{
+    /**
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
+     */
+    public function index()
+    {
+        return PartnerResource::collection(Partner::query()
+            ->orderBy('created_at', 'desc')
+            ->paginate(50));
+    }
+
+    /**
+     * @param PartnerRequest $request
+     * @return PartnerResource
+     */
+    public function store(PartnerRequest $request)
+    {
+        $partner = new Partner;
+        $partner->name = $request->name;
+        $partner->image = $request->image;
+        $partner->rate = $request->rate;
+        $partner->min = $request->min;
+        $partner->max = $request->max;
+        $partner->min_age = $request->min_age;
+        $partner->max_age = $request->max_age;
+        $partner->link = $request->link;
+        $partner->save();
+
+        return new PartnerResource($partner);
+    }
+
+    /**
+     * @param Partner $partner
+     * @return PartnerResource
+     */
+    public function show(Partner $partner)
+    {
+        return new PartnerResource($partner);
+    }
+
+    /**
+     * @param PartnerRequest $request
+     * @param Partner $partner
+     * @return PartnerResource
+     */
+    public function update(PartnerRequest $request, Partner $partner)
+    {
+        $partner->name = $request->name;
+        $partner->image = $request->image;
+        $partner->rate = $request->rate;
+        $partner->min = $request->min;
+        $partner->max = $request->max;
+        $partner->min_age = $request->min_age;
+        $partner->max_age = $request->max_age;
+        $partner->link = $request->link;
+        $partner->save();
+
+        return new PartnerResource($partner);
+    }
+
+    /**
+     * @param Partner $partner
+     * @throws \Exception
+     */
+    public function destroy(Partner $partner)
+    {
+        $partner->delete();
+    }
+}

@@ -1,0 +1,419 @@
+<template>
+    <div>
+        <div class="d-flex mb-3">
+            <b-button variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPartner()">
+                <icon class="mr-2">plus</icon>
+                Добавить партнёра
+            </b-button>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <icon class="mr-3">book</icon> Партнёры
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped" width="100%">
+                    <thead>
+                    <tr>
+                        <th width="40">№</th>
+                        <th>Картинка</th>
+                        <th width="600">Название</th>
+                        <th width="100" class="text-right">Кликов</th>
+                        <th>Даты</th>
+                        <th class="text-center">Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="(item, i) in items" :key="item.id">
+                        <td>{{ item.id }}</td>
+                        <td>
+                            <img :src="item.image" class="rounded" style="max-width:60px">
+                        </td>
+                        <td>
+                            <span>{{ item.name }}</span>
+                            <div class="small">
+                                <a :href="item.link" target="_blank">{{ item.link }}</a>
+                            </div>
+                        </td>
+                        <td class="text-right">{{ item.clicks_counter }}</td>
+                        <td>
+                            <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
+                            <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
+                        </td>
+                        <td class="text-center">
+                            <a href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPost(item)">
+                                <icon>pencil-alt</icon>
+                            </a>
+                            <a href="#" title="Удалить" class="text-danger" @click.prevent.stop="confirmRemoving(item)">
+                                <icon>trash-alt</icon>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-body" v-if="$store.state.partners.total > $store.state.partners.perPage">
+                <b-pagination v-model="page" :total-rows="$store.state.partners.total" :per-page="$store.state.partners.perPage"></b-pagination>
+            </div>
+        </div>
+
+        <validation-observer v-slot="{ handleSubmit }">
+            <b-modal v-model="modal" size="lg">
+                <template v-slot:modal-title>
+                    <template v-if="modalType == 'create'">
+                        <icon class="mr-3">plus</icon>
+                        Создание партнёра
+                    </template>
+                    <template v-else>
+                        <icon class="mr-3">pencil-alt</icon>
+                        Редактирование партнёра
+                    </template>
+                </template>
+
+                <validation-provider rules="required" v-slot="{ errors }">
+                    <b-form-group
+                            label="Название"
+                            label-for="name"
+                            :invalid-feedback="errors.length ? errors[0] : null"
+                            :state="errors.length ? false : null"
+                    >
+                        <b-form-input id="name"
+                                      v-model="modalItem.name"
+                                      name="name"
+                                      placeholder="Название"
+                                      :state="errors.length ? false : null"
+                        ></b-form-input>
+                    </b-form-group>
+                </validation-provider>
+
+                <validation-provider rules="required" v-slot="{ errors }">
+                    <image-input
+                            v-model="modalItem.image"
+                            :error="errors.length ? errors[0] : null"
+                            type="partner"
+                    ></image-input>
+                </validation-provider>
+
+                <validation-provider rules="required" v-slot="{ errors }">
+                    <b-form-group
+                            label="Ставка"
+                            label-for="rate"
+                            :invalid-feedback="errors.length ? errors[0] : null"
+                            :state="errors.length ? false : null"
+                    >
+                        <percent-input id="rate"
+                                       v-model="modalItem.rate"
+                                       name="rate"
+                                       placeholder="Ставка"
+                                       :class="{'form-control': true, 'is-invalid': errors.length > 0}"
+                        ></percent-input>
+                    </b-form-group>
+                </validation-provider>
+
+                <div class="row">
+                    <div class="col-6">
+                        <validation-provider rules="required" v-slot="{ errors }">
+                            <b-form-group
+                                    label="Минимальная сумма кредита"
+                                    label-for="min"
+                                    :invalid-feedback="errors.length ? errors[0] : null"
+                                    :state="errors.length ? false : null"
+                            >
+                                <vue-number-input v-model="modalItem.min"
+                                                  :attrs="{id: 'min', name: 'min'}"
+                                                  :min="0"
+                                                  :step="100"
+                                                  controls
+                                ></vue-number-input>
+                            </b-form-group>
+                        </validation-provider>
+                    </div>
+                    <div class="col-6">
+                        <validation-provider rules="required" v-slot="{ errors }">
+                            <b-form-group
+                                    label="Максимальная сумма кредита"
+                                    label-for="max"
+                                    :invalid-feedback="errors.length ? errors[0] : null"
+                                    :state="errors.length ? false : null"
+                            >
+                                <vue-number-input v-model="modalItem.max"
+                                                  :attrs="{id: 'max', name: 'max'}"
+                                                  :min="0"
+                                                  :step="100"
+                                                  controls
+                                ></vue-number-input>
+                            </b-form-group>
+                        </validation-provider>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6">
+                        <b-form-group label="Минимальный возраст" label-for="min_age">
+                            <vue-number-input v-model="modalItem.min_age"
+                                              :attrs="{id: 'min_age', name: 'min_age'}"
+                                              :min="0"
+                                              controls
+                            ></vue-number-input>
+                        </b-form-group>
+                    </div>
+                    <div class="col-6">
+                        <b-form-group label="Максимальный возраст" label-for="max_age">
+                            <vue-number-input v-model="modalItem.max_age"
+                                              :attrs="{id: 'max_age', name: 'max_age'}"
+                                              :min="0"
+                                              controls
+                            ></vue-number-input>
+                        </b-form-group>
+                    </div>
+                </div>
+
+                <validation-provider rules="required" v-slot="{ errors }">
+                    <b-form-group
+                            label="Ссылка"
+                            label-for="link"
+                            :invalid-feedback="errors.length ? errors[0] : null"
+                            :state="errors.length ? false : null"
+                    >
+                        <b-form-input id="link"
+                                      v-model="modalItem.link"
+                                      name="link"
+                                      placeholder="Ссылка"
+                                      :state="errors.length ? false : null"
+                        ></b-form-input>
+                    </b-form-group>
+                </validation-provider>
+
+                <template v-slot:modal-footer="{ ok, cancel, hide }">
+                    <b-button variant="secondary" @click.prevent.stop="hide()">
+                        Закрыть
+                    </b-button>
+                    <b-button variant="primary" @click.prevent.stop="handleSubmit(savePartner)">
+                        Сохранить
+                    </b-button>
+                </template>
+            </b-modal>
+        </validation-observer>
+
+        <b-modal v-model="removeModal" title="">
+            <template v-slot:modal-title>
+                <icon class="mr-3">trash-alt</icon>
+                Удаление партнёра
+            </template>
+
+            <p class="mb-0">Вы действительно хотите удалить партнёра?</p>
+
+            <template v-slot:modal-footer="{ ok, cancel, hide }">
+                <b-button variant="secondary" @click.prevent.stop="hide()">
+                    Нет, не удалять
+                </b-button>
+                <b-button variant="danger" @click.prevent.stop="removePartner()">
+                    Да, удалить
+                </b-button>
+            </template>
+        </b-modal>
+    </div>
+</template>
+
+<script>
+    import Icon from '../components/Icon'
+    import dateTime from '../filters/dateTime'
+    import lower from '../filters/lower'
+    import Alert from '../Alert'
+    import { PercentInput } from 'vue-percent-input'
+    import ImageInput from '../components/ImageInput'
+    import VueNumberInput from '@chenfengyuan/vue-number-input'
+
+    export default {
+        components: {Icon, ImageInput, PercentInput, VueNumberInput},
+        filters: {dateTime, lower},
+        metaInfo: {
+            title: 'Партнёры',
+        },
+        data() {
+            return {
+                page: this.$route.query.page || 1,
+                modal: false,
+                confirmHideModal: false,
+                modalType: 'create',
+                modalItem: {
+                    name: '',
+                    image: null,
+                    rate: null,
+                    min: null,
+                    max: null,
+                    min_age: null,
+                    max_age: null,
+                    link: '',
+                },
+                items: [],
+                removeModal: false,
+                toRemove: null,
+            }
+        },
+        mounted() {
+            this.update().then(items => {
+                if (typeof this.$route.query.action !== 'undefined') {
+                    if (this.$route.query.action == 'create') {
+                        this.modal = true
+                        this.modalType = 'create'
+                        this.modalItem = {
+                            name: '',
+                            image: null,
+                            rate: null,
+                            min: null,
+                            max: null,
+                            min_age: null,
+                            max_age: null,
+                            link: '',
+                        }
+                    } else {
+                        let page = null
+                        for(let item of items) {
+                            if (item.id == this.$route.query.id) {
+                                page = item
+                                break
+                            }
+                        }
+                        if (page !== null) {
+                            if (this.$route.query.action == 'edit') {
+                                this.modalItem = page
+                                this.modalType = 'edit'
+                                this.modal = true
+                            } else if (this.$route.query.action == 'remove') {
+                                this.toRemove = page
+                                this.removeModal = true
+                            }
+                        }
+                    }
+                }
+            })
+        },
+        watch: {
+            page(page) {
+                this.$router.push({
+                    name: 'partners',
+                    query: {
+                        page,
+                    },
+                });
+                this.$nextTick(() => this.update())
+            },
+            modal(modal) {
+                if (modal == false) {
+                    this.resetQuery()
+                }
+            },
+            removeModal(modal) {
+                if (modal == false) {
+                    this.resetQuery()
+                }
+            },
+
+        },
+        methods: {
+            update() {
+                return new Promise(resolve => {
+                    this.$store
+                        .dispatch('partners/page', { page: this.page })
+                        .then(items => {
+                            this.items = items
+                            resolve(items)
+                        })
+                })
+            },
+            createPartner() {
+                this.$router.push({
+                    name: 'partners',
+                    query: {
+                        page: this.page,
+                        action: 'create',
+                    },
+                })
+                this.modalItem = {
+                    title: '',
+                    name: '',
+                    image: null,
+                    rate: null,
+                    min: null,
+                    max: null,
+                    min_age: null,
+                    max_age: null,
+                    link: '',
+                }
+                this.modalType = 'create'
+                this.modal = true
+            },
+            editPost(post) {
+                this.$router.push({
+                    name: 'partners',
+                    query: {
+                        page: this.page,
+                        action: 'edit',
+                        id: post.id,
+                    },
+                })
+                this.modalItem = Object.assign({}, post)
+                this.modalType = 'edit'
+                this.modal = true
+            },
+            resetQuery() {
+                if (typeof this.$route.query.action == 'undefined' &&
+                    typeof this.$route.query.id == 'undefined' &&
+                    this.$route.query.page == this.page) {
+                    return
+                }
+
+                this.$router.push({
+                    name: 'partners',
+                    query: {
+                        page: this.page,
+                    },
+                })
+            },
+            savePartner() {
+                if (this.modalType == 'create') {
+                    this.$store.dispatch('partners/create', this.modalItem)
+                        .then(() => {
+                            this.modal = false
+                            Alert.success('Партнёр создан')
+                            this.update()
+                            this.resetQuery()
+                        })
+                        .catch(Alert.unknownError)
+                } else {
+                    this.$store.dispatch('partners/update', this.modalItem)
+                        .then(() => {
+                            this.modal = false
+                            Alert.success('Данные обновлены')
+                            this.update()
+                            this.resetQuery()
+                        })
+                        .catch(Alert.unknownError)
+                }
+            },
+            confirmRemoving(page) {
+                this.$router.push({
+                    name: 'partners',
+                    query: {
+                        page: this.page,
+                        action: 'remove',
+                        id: page.id,
+                    },
+                })
+                this.toRemove = page
+                this.removeModal = true
+            },
+            removePartner() {
+                this.$store.dispatch('partners/remove', this.toRemove)
+                    .then(() => {
+                        this.removeModal = false
+                        Alert.success('Партнёр удалён')
+                        this.update()
+                        this.resetQuery()
+                    })
+                    .catch(Alert.unknownError)
+            },
+        }
+    }
+</script>

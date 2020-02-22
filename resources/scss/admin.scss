@@ -1,0 +1,18 @@
+@import "purpose.scss";
+@import "purpose/libs/_quill.scss";
+@import "~animate.css/animate.css";
+@import "~@fortawesome/fontawesome-free/scss/fontawesome";
+@import "~@fortawesome/fontawesome-free/scss/solid";
+@import "~cropperjs/dist/cropper.css";
+
+.modal-backdrop {
+  opacity: 0.5;
+}
+
+.custom-select {
+  -webkit-appearance: none;
+}
+
+textarea.form-control {
+  overflow-y: auto !important;
+}

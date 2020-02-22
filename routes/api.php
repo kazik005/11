@@ -1,0 +1,41 @@
+<?php
+
+use Illuminate\Http\Request;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| is assigned the "api" middleware group. Enjoy building your API!
+|
+*/
+
+Route::prefix('auth')->group(function() {
+    Route::post('login', 'LoginController@login')->name('login');
+    Route::post('refresh', 'LoginController@refresh')->name('refresh');
+
+    Route::middleware('auth:api')->group(function() {
+        Route::get('user', 'LoginController@user')->name('user');
+        Route::post('logout', 'LoginController@logout')->name('logout');
+    });
+});
+
+Route::post('validate/is-unique-slug', 'ValidationController@isUniqueSlug')->name('validate.is-unique-slug');
+
+Route::middleware('admin')->group(function() {
+    Route::apiResource('pages', 'PagesController');
+    Route::apiResource('posts', 'PostsController');
+    Route::apiResource('faq', 'FaqController');
+    Route::apiResource('reviews', 'ReviewsController');
+    Route::get('categories/select', 'CategoriesController@select')->name('categories.select');
+    Route::apiResource('categories', 'CategoriesController');
+    Route::apiResource('partners', 'PartnersController');
+
+    Route::post('uploads/crop', 'UploadsController@crop');
+
+    Route::post('settings/get', 'SettingsController@get');
+    Route::post('settings/set', 'SettingsController@set');
+});
