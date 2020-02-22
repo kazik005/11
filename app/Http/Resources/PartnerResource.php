@@ -28,6 +28,8 @@ class PartnerResource extends JsonResource
             'clicks_counter' => $this->resource->clicks()->count(),
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
+            'min_term' => $this->resource->min_term,
+            'max_term' => $this->resource->max_term,
         ];
     }
 }

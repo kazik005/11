@@ -14,6 +14,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read null|int $max
  * @property-read null|int $min_age
  * @property-read null|int $max_age
+ * @property-read null|int $min_term
+ * @property-read null|int $max_term
  * @property-read string $link
  */
 class PartnerRequest extends FormRequest
@@ -43,7 +45,9 @@ class PartnerRequest extends FormRequest
             'max' => 'nullable|integer|min:0',
             'min_age' => 'nullable|integer|min:0',
             'max_age' => 'nullable|integer|min:0',
-            'link' => 'required|string'
+            'link' => 'required|string',
+            'min_term' => 'nullable|integer|min:0',
+            'max_term' => 'nullable|integer|min:0',
         ];
     }
 }

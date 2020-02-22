@@ -25,6 +25,7 @@ class CreatePagesTable extends Migration
             $table->boolean('robots_nofollow')->default(false);
             $table->boolean('is_system')->default(false);
             $table->boolean('is_contentable')->default(true);
+            $table->string('renderer')->default(str_replace('\\', '\\\\', \App\Http\PageRenderers\SimpleRenderer::class));
             $table->timestamps();
         });
     }

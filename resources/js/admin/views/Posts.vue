@@ -29,12 +29,7 @@
                                 <img :src="item.image" class="rounded" style="max-width:60px">
                             </td>
                             <td>
-                                <span>
-                                    <template v-if="item.category">
-                                        {{ item.category.title }} >
-                                    </template>
-                                    {{ item.title }}
-                                </span>
+                                <span>{{ item.title }}</span>
                                 <div class="small">{{ item.slug }}<br>{{ item.seo_title }}</div>
                             </td>
                             <td>
@@ -87,10 +82,6 @@
                         ></b-form-input>
                     </b-form-group>
                 </validation-provider>
-
-                <b-form-group label="Категория" label-for="category_id">
-                    <b-form-select v-model="modalItem.category_id" :options="categoriesSelectOptions"></b-form-select>
-                </b-form-group>
 
                 <validation-provider :rules="'required|slug|is-unique-slug:posts,slug' + (typeof modalItem.id !== 'undefined' ? ',' + modalItem.id : '')" v-slot="{ errors }">
                     <b-form-group
@@ -210,7 +201,6 @@
                     image: null,
                     robots_noindex: false,
                     robots_nofollow: false,
-                    category_id: null,
                 },
                 items: [],
                 quillConfig: {
@@ -229,20 +219,7 @@
                 toRemove: null,
             }
         },
-        computed: {
-            categoriesSelectOptions() {
-                if (this.$store.state.categories.select == null) {
-                    return []
-                }
-
-                return this.$store.state.categories.select.map(el => ({
-                    value: el.id,
-                    text: el.title,
-                }))
-            },
-        },
         mounted() {
-            this.$store.dispatch('categories/select');
             this.update().then(items => {
                 if (typeof this.$route.query.action !== 'undefined') {
                     if (this.$route.query.action == 'create') {
@@ -260,7 +237,6 @@
                             content: '',
                             robots_noindex: false,
                             robots_nofollow: false,
-                            category_id: null,
                         }
                     } else {
                         let page = null
@@ -342,7 +318,6 @@
                     content: '',
                     robots_noindex: false,
                     robots_nofollow: false,
-                    category_id: null,
                 }
                 this.modalType = 'create'
                 this.modalSlugTouched = false

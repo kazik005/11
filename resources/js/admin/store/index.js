@@ -5,9 +5,9 @@ import pages from './pages'
 import posts from './posts'
 import faq from './faq'
 import reviews from './reviews'
-import categories from './categories'
 import settings from './settings'
 import partners from './partners'
+import messages from './messages'
 
 Vue.use(Vuex)
 
@@ -18,8 +18,8 @@ export default new Vuex.Store({
         posts,
         faq,
         reviews,
-        categories,
         settings,
         partners,
+        messages,
     }
 })

@@ -55,10 +55,6 @@
                         title: 'Страницы',
                     },
                     {
-                        route: 'categories',
-                        title: 'Категории',
-                    },
-                    {
                         route: 'posts',
                         title: 'Блог',
                     },
@@ -73,6 +69,10 @@
                     {
                         route: 'partners',
                         title: 'Партнёры',
+                    },
+                    {
+                        route: 'messages',
+                        title: 'Строки',
                     },
                     {
                         route: 'settings',

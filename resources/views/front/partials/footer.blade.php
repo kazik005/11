@@ -5,31 +5,21 @@
     <div class="container pt-5">
         <div class="row pt-md">
             <div class="col-lg-4 mb-5 mb-lg-0">
-                <a href="{{ url('/') }}">
-                    <img src="{{ url('assets/images/brand/vpn.png') }}" alt="VPN Бобер" style="height: 50px;" class="mb-3">
-                </a>
                 <p>{!! App\Message::get('footer:description') !!}</p>
             </div>
-            <div class="col-lg-2 col-6 col-sm-4 ml-lg-auto mb-5 mb-lg-0">
-                <h6 class="heading mb-3">{{ App\Message::get('footer:apps-title') }}</h6>
-                <ul class="list-unstyled">
-                    <li><a href="{{ \App\Setting::get('link_android', '#') }}">{{ App\Message::get('footer:android') }}</a></li>
-                    <li><a href="{{ \App\Setting::get('link_ios', '#') }}">{{ App\Message::get('footer:ios') }}</a></li>
-                </ul>
-            </div>
+            <div class="col-lg-2 col-6 col-sm-4 ml-lg-auto mb-5 mb-lg-0"></div>
             <div class="col-lg-2 col-6 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">{{ App\Message::get('footer:about-title') }}</h6>
                 <ul class="list-unstyled text-small">
-                    <li><a href="{{ url(app()->getLocale() . '/blog') }}">{{ App\Message::get('footer:blog') }}</a></li>
-                    <li><a href="{{ url(app()->getLocale() . '/about') }}">{{ App\Message::get('footer:about') }}</a></li>
+                    <li><a href="{{ url('/blog') }}">{{ App\Message::get('footer:blog') }}</a></li>
+                    <li><a href="{{ url('/about') }}">{{ App\Message::get('footer:about') }}</a></li>
                 </ul>
             </div>
             <div class="col-lg-2 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">{{ App\Message::get('footer:info-title') }}</h6>
                 <ul class="list-unstyled">
-                    <li><a href="{{ url(app()->getLocale() . '/terms') }}">{{ App\Message::get('footer:terms') }}</a></li>
-                    <li><a href="{{ url(app()->getLocale() . '/privacy') }}">{{ App\Message::get('footer:privacy') }}</a></li>
-                    <li><a href="{{ url(app()->getLocale() . '/support') }}">{{ App\Message::get('footer:support') }}</a></li>
+                    <li><a href="{{ url('/partners') }}">{{ App\Message::get('footer:partners') }}</a></li>
+                    <li><a href="{{ url('/faq') }}">{{ App\Message::get('footer:faq') }}</a></li>
                 </ul>
             </div>
         </div>

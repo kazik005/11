@@ -15,7 +15,7 @@
             <div class="container pt-6">
                 <div class="row justify-content-center">
                     <div class="col-md-9">
-                        <h1 class="lh-150 mb-3"><a href="{{ url(app()->getLocale() . '/blog') }}">{{ App\Message::get('blog:title') }}</a> → {{ $post->title }}</h1>
+                        <h1 class="lh-150 mb-3"><a href="{{ url('/blog') }}">{{ App\Message::get('blog:title') }}</a> → {{ $post->title }}</h1>
                     </div>
                 </div>
             </div>
@@ -31,10 +31,8 @@
                                 <img alt="Image placeholder" src="{{ $post->image }}" class="img-fluid rounded">
                             </figure>
 
-                            {!! str_replace('<p>', '<p class="lead">', $post->content) !!}
+                            {!! $post->content !!}
                         </article>
-                        <hr>
-
                     </div>
                 </div>
             </div>
@@ -66,9 +64,9 @@
                     </div>
                 </div>
                 <div class="mt-4 text-center">
-                    <a href="{{ url(app()->getLocale() . '/blog') }}" class="btn btn-primary rounded-pill btn-icon mt-5">
+                    <a href="{{ url('/blog') }}" class="btn btn-primary rounded-pill btn-icon mt-5">
                         <span class="btn-inner--icon"><i class="fas fa-angle-right"></i></span>
-                        <span class="btn-inner--text">{{ App\Message::get('blog:read-blog') }}</span>
+                        <span class="btn-inner--text">{{ App\Message::get('blog:view-all') }}</span>
                     </a>
                 </div>
             </section>

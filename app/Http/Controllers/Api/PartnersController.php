@@ -34,6 +34,8 @@ class PartnersController extends Controller
         $partner->max = $request->max;
         $partner->min_age = $request->min_age;
         $partner->max_age = $request->max_age;
+        $partner->min_term = $request->min_term;
+        $partner->max_term = $request->max_term;
         $partner->link = $request->link;
         $partner->save();
 
@@ -63,6 +65,8 @@ class PartnersController extends Controller
         $partner->max = $request->max;
         $partner->min_age = $request->min_age;
         $partner->max_age = $request->max_age;
+        $partner->min_term = $request->min_term;
+        $partner->max_term = $request->max_term;
         $partner->link = $request->link;
         $partner->save();
 

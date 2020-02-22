@@ -19,6 +19,5 @@ class DummySeeder extends Seeder
         factory(Post::class, 30)->create();
         factory(Faq::class, 10)->create();
         factory(Review::class, 10)->create();
-        factory(Category::class, 10)->create();
     }
 }

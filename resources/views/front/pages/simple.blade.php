@@ -15,25 +15,24 @@
             <div class="container pt-6">
                 <div class="row justify-content-center">
                     <div class="col-md-9">
-                        <h1 class="lh-150 mb-3">{{ $page->title }}</h1>
+                        <h1 class="lh-150 mb-3 text-center">{{ $page->title }}</h1>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="slice">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-9">
-                        <!-- Article body -->
-                        <article>
-                            {!! str_replace('<p>', '<p class="lead">', $page->content) !!}
-                        </article>
-                        <hr>
-
+        @if($page->content)
+            <section class="slice">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-9">
+                            <article>
+                                {!! $page->content !!}
+                            </article>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        @endif
     </div>
 @endsection

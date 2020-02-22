@@ -2935,9 +2935,6 @@ __webpack_require__.r(__webpack_exports__);
         route: 'pages',
         title: 'Страницы'
       }, {
-        route: 'categories',
-        title: 'Категории'
-      }, {
         route: 'posts',
         title: 'Блог'
       }, {
@@ -2949,6 +2946,9 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         route: 'partners',
         title: 'Партнёры'
+      }, {
+        route: 'messages',
+        title: 'Строки'
       }, {
         route: 'settings',
         title: 'Настройки'
@@ -3013,437 +3013,11 @@ __webpack_require__.r(__webpack_exports__);
       menu: [{
         route: 'settingsScripts',
         title: 'Скрипты'
+      }, {
+        route: 'settingsSocial',
+        title: 'Социальные сети'
       }]
     };
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Categories.vue?vue&type=script&lang=js&":
-/*!**********************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Categories.vue?vue&type=script&lang=js& ***!
-  \**********************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _components_Icon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/Icon */ "./resources/js/admin/components/Icon.vue");
-/* harmony import */ var _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../filters/dateTime */ "./resources/js/admin/filters/dateTime.js");
-/* harmony import */ var _filters_lower__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../filters/lower */ "./resources/js/admin/filters/lower.js");
-/* harmony import */ var slugify__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! slugify */ "./node_modules/slugify/slugify.js");
-/* harmony import */ var slugify__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(slugify__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Alert */ "./resources/js/admin/Alert.js");
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"]
-  },
-  filters: {
-    dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__["default"],
-    lower: _filters_lower__WEBPACK_IMPORTED_MODULE_2__["default"]
-  },
-  metaInfo: {
-    title: 'Категории'
-  },
-  data: function data() {
-    return {
-      page: this.$route.query.page || 1,
-      modal: false,
-      confirmHideModal: false,
-      modalType: 'create',
-      modalSlugTouched: false,
-      modalItem: {
-        title: '',
-        slug: '',
-        seo_title: '',
-        seo_description: '',
-        seo_keywords: '',
-        content: '',
-        robots_noindex: false,
-        robots_nofollow: false
-      },
-      items: [],
-      quillConfig: {
-        modules: {
-          toolbar: [[{
-            header: 1
-          }, {
-            header: 2
-          }], ['bold', 'italic', 'strike', 'underline', 'code'], ['link', 'blockquote', 'code-block', 'image'], [{
-            list: 'ordered'
-          }, {
-            list: 'bullet'
-          }], ['clean']]
-        },
-        theme: 'snow'
-      },
-      removeModal: false,
-      toRemove: null
-    };
-  },
-  mounted: function mounted() {
-    var _this = this;
-
-    this.update().then(function (items) {
-      if (typeof _this.$route.query.action !== 'undefined') {
-        if (_this.$route.query.action == 'create') {
-          _this.modal = true;
-          _this.modalType = 'create';
-          _this.modalSlugTouched = false;
-          _this.modalItem = {
-            title: '',
-            slug: '',
-            seo_title: '',
-            seo_description: '',
-            seo_keywords: '',
-            content: '',
-            robots_noindex: false,
-            robots_nofollow: false
-          };
-        } else {
-          var page = null;
-          var _iteratorNormalCompletion = true;
-          var _didIteratorError = false;
-          var _iteratorError = undefined;
-
-          try {
-            for (var _iterator = items[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
-              var item = _step.value;
-
-              if (item.id == _this.$route.query.id) {
-                page = item;
-                break;
-              }
-            }
-          } catch (err) {
-            _didIteratorError = true;
-            _iteratorError = err;
-          } finally {
-            try {
-              if (!_iteratorNormalCompletion && _iterator["return"] != null) {
-                _iterator["return"]();
-              }
-            } finally {
-              if (_didIteratorError) {
-                throw _iteratorError;
-              }
-            }
-          }
-
-          if (page !== null) {
-            if (_this.$route.query.action == 'edit') {
-              _this.modalItem = page;
-              _this.modalType = 'edit';
-              _this.modalSlugTouched = true;
-              _this.modal = true;
-            } else if (_this.$route.query.action == 'remove') {
-              _this.toRemove = page;
-              _this.removeModal = true;
-            }
-          }
-        }
-      }
-    });
-  },
-  watch: {
-    page: function page(_page) {
-      var _this2 = this;
-
-      this.$router.push({
-        name: 'categories',
-        query: {
-          page: _page
-        }
-      });
-      this.$nextTick(function () {
-        return _this2.update();
-      });
-    },
-    modal: function modal(_modal) {
-      if (_modal == false) {
-        this.resetQuery();
-      }
-    },
-    removeModal: function removeModal(modal) {
-      if (modal == false) {
-        this.resetQuery();
-      }
-    }
-  },
-  methods: {
-    update: function update() {
-      var _this3 = this;
-
-      return new Promise(function (resolve) {
-        _this3.$store.dispatch('categories/page', {
-          page: _this3.page
-        }).then(function (items) {
-          _this3.items = items;
-          resolve(items);
-        });
-      });
-    },
-    generateSlug: function generateSlug() {
-      if (this.modalSlugTouched == false) {
-        this.modalItem.slug = '/' + slugify__WEBPACK_IMPORTED_MODULE_3___default()(this.modalItem.title).trim('/').toLowerCase();
-      }
-    },
-    createCategory: function createCategory() {
-      this.$router.push({
-        name: 'categories',
-        query: {
-          page: this.page,
-          action: 'create'
-        }
-      });
-      this.modalItem = {
-        title: '',
-        slug: '',
-        seo_title: '',
-        seo_description: '',
-        seo_keywords: '',
-        content: '',
-        robots_noindex: false,
-        robots_nofollow: false
-      };
-      this.modalType = 'create';
-      this.modalSlugTouched = false;
-      this.modal = true;
-    },
-    editCategory: function editCategory(post) {
-      this.$router.push({
-        name: 'categories',
-        query: {
-          page: this.page,
-          action: 'edit',
-          id: post.id
-        }
-      });
-      this.modalItem = Object.assign({}, post);
-      this.modalType = 'edit';
-      this.modalSlugTouched = true;
-      this.modal = true;
-    },
-    resetQuery: function resetQuery() {
-      if (typeof this.$route.query.action == 'undefined' && typeof this.$route.query.id == 'undefined' && this.$route.query.page == this.page) {
-        return;
-      }
-
-      this.$router.push({
-        name: 'categories',
-        query: {
-          page: this.page
-        }
-      });
-    },
-    saveCategory: function saveCategory() {
-      var _this4 = this;
-
-      if (this.modalType == 'create') {
-        this.$store.dispatch('categories/create', this.modalItem).then(function () {
-          _this4.modal = false;
-          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Категория создана');
-
-          _this4.update();
-
-          _this4.resetQuery();
-        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
-      } else {
-        this.$store.dispatch('categories/update', this.modalItem).then(function () {
-          _this4.modal = false;
-          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Данные обновлены');
-
-          _this4.update();
-
-          _this4.resetQuery();
-        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
-      }
-    },
-    confirmRemoving: function confirmRemoving(page) {
-      this.$router.push({
-        name: 'categories',
-        query: {
-          page: this.page,
-          action: 'remove',
-          id: page.id
-        }
-      });
-      this.toRemove = page;
-      this.removeModal = true;
-    },
-    removeCategory: function removeCategory() {
-      var _this5 = this;
-
-      this.$store.dispatch('categories/remove', this.toRemove).then(function () {
-        _this5.removeModal = false;
-        _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Категория удалена');
-
-        _this5.update();
-
-        _this5.resetQuery();
-      })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
-    }
   }
 });
 
@@ -3937,6 +3511,374 @@ __webpack_require__.r(__webpack_exports__);
       })["catch"](function () {
         return _Alert__WEBPACK_IMPORTED_MODULE_0__["default"].danger('Неверный логин или пароль');
       });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Messages.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _components_Icon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/Icon */ "./resources/js/admin/components/Icon.vue");
+/* harmony import */ var _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../filters/dateTime */ "./resources/js/admin/filters/dateTime.js");
+/* harmony import */ var _filters_lower__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../filters/lower */ "./resources/js/admin/filters/lower.js");
+/* harmony import */ var _filters_maxLength__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../filters/maxLength */ "./resources/js/admin/filters/maxLength.js");
+/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Alert */ "./resources/js/admin/Alert.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
+  filters: {
+    dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__["default"],
+    maxLength: _filters_maxLength__WEBPACK_IMPORTED_MODULE_3__["default"],
+    lower: _filters_lower__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  metaInfo: {
+    title: 'Локализация - VPN'
+  },
+  data: function data() {
+    return {
+      page: this.$route.query.page || 1,
+      modal: false,
+      modalType: 'create',
+      modalItem: {
+        key: '',
+        message: '',
+        is_system: false
+      },
+      items: [],
+      removeModal: false,
+      toRemove: null
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    this.update().then(function (items) {
+      if (typeof _this.$route.query.action !== 'undefined') {
+        if (_this.$route.query.action === 'create') {
+          _this.modal = true;
+          _this.modalType = 'create';
+          _this.modalItem = {
+            key: '',
+            message: '',
+            is_system: false
+          };
+        } else {
+          var message = null;
+          var _iteratorNormalCompletion = true;
+          var _didIteratorError = false;
+          var _iteratorError = undefined;
+
+          try {
+            for (var _iterator = items[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+              var item = _step.value;
+
+              if (item.id == _this.$route.query.id) {
+                message = item;
+                break;
+              }
+            }
+          } catch (err) {
+            _didIteratorError = true;
+            _iteratorError = err;
+          } finally {
+            try {
+              if (!_iteratorNormalCompletion && _iterator["return"] != null) {
+                _iterator["return"]();
+              }
+            } finally {
+              if (_didIteratorError) {
+                throw _iteratorError;
+              }
+            }
+          }
+
+          if (message !== null) {
+            if (_this.$route.query.action === 'edit') {
+              _this.modalItem = message;
+              _this.modalType = 'edit';
+              _this.modal = true;
+            } else if (_this.$route.query.action === 'remove') {
+              _this.toRemove = message;
+              _this.removeModal = true;
+            }
+          }
+        }
+      }
+    });
+  },
+  watch: {
+    page: function page(_page) {
+      var _this2 = this;
+
+      this.$router.push({
+        name: 'messages',
+        query: {
+          page: _page
+        }
+      });
+      this.$nextTick(function () {
+        return _this2.update();
+      });
+    },
+    modal: function modal(_modal) {
+      if (_modal == false) {
+        this.resetQuery();
+      }
+    },
+    removeModal: function removeModal(modal) {
+      if (modal == false) {
+        this.resetQuery();
+      }
+    }
+  },
+  methods: {
+    update: function update() {
+      var _this3 = this;
+
+      return new Promise(function (resolve) {
+        _this3.$store.dispatch('messages/page', {
+          page: _this3.page
+        }).then(function (items) {
+          _this3.items = items;
+          resolve(items);
+        });
+      });
+    },
+    createMessage: function createMessage() {
+      this.$router.push({
+        name: 'messages',
+        query: {
+          page: this.page,
+          action: 'create'
+        }
+      });
+      this.modalItem = {
+        key: '',
+        message: '',
+        is_system: false
+      };
+      this.modalType = 'create';
+      this.modal = true;
+    },
+    editMessage: function editMessage(message) {
+      this.$router.push({
+        name: 'messages',
+        query: {
+          page: this.page,
+          action: 'edit',
+          id: message.id
+        }
+      });
+      this.modalItem = Object.assign({}, message);
+      this.modalType = 'edit';
+      this.modal = true;
+    },
+    resetQuery: function resetQuery() {
+      if (typeof this.$route.query.action == 'undefined' && typeof this.$route.query.id == 'undefined' && this.$route.query.page == this.page) {
+        return;
+      }
+
+      this.$router.push({
+        name: 'messages',
+        query: {
+          page: this.page
+        }
+      });
+    },
+    saveMessage: function saveMessage() {
+      var _this4 = this;
+
+      if (this.modalType == 'create') {
+        this.$store.dispatch('messages/create', this.modalItem).then(function () {
+          _this4.modal = false;
+          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Строка создана');
+
+          _this4.update();
+
+          _this4.resetQuery();
+        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+      } else {
+        this.$store.dispatch('messages/update', this.modalItem).then(function () {
+          _this4.modal = false;
+          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Данные обновлены');
+
+          _this4.update();
+
+          _this4.resetQuery();
+        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+      }
+    },
+    confirmRemoving: function confirmRemoving(message) {
+      this.$router.push({
+        name: 'messages',
+        query: {
+          page: this.page,
+          action: 'remove',
+          id: message.id
+        }
+      });
+      this.toRemove = message;
+      this.removeModal = true;
+    },
+    removeMessage: function removeMessage() {
+      var _this5 = this;
+
+      this.$store.dispatch('messages/remove', this.toRemove).then(function () {
+        _this5.removeModal = false;
+        _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Строка удалёна');
+
+        _this5.update();
+
+        _this5.resetQuery();
+      })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
     }
   }
 });
@@ -4614,6 +4556,27 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4649,6 +4612,8 @@ __webpack_require__.r(__webpack_exports__);
         max: null,
         min_age: null,
         max_age: null,
+        min_term: null,
+        max_term: null,
         link: ''
       },
       items: [],
@@ -4672,6 +4637,8 @@ __webpack_require__.r(__webpack_exports__);
             max: null,
             min_age: null,
             max_age: null,
+            min_term: null,
+            max_term: null,
             link: ''
           };
         } else {
@@ -4773,6 +4740,8 @@ __webpack_require__.r(__webpack_exports__);
         max: null,
         min_age: null,
         max_age: null,
+        min_term: null,
+        max_term: null,
         link: ''
       };
       this.modalType = 'create';
@@ -5042,15 +5011,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -5086,8 +5046,7 @@ __webpack_require__.r(__webpack_exports__);
         content: '',
         image: null,
         robots_noindex: false,
-        robots_nofollow: false,
-        category_id: null
+        robots_nofollow: false
       },
       items: [],
       quillConfig: {
@@ -5108,24 +5067,9 @@ __webpack_require__.r(__webpack_exports__);
       toRemove: null
     };
   },
-  computed: {
-    categoriesSelectOptions: function categoriesSelectOptions() {
-      if (this.$store.state.categories.select == null) {
-        return [];
-      }
-
-      return this.$store.state.categories.select.map(function (el) {
-        return {
-          value: el.id,
-          text: el.title
-        };
-      });
-    }
-  },
   mounted: function mounted() {
     var _this = this;
 
-    this.$store.dispatch('categories/select');
     this.update().then(function (items) {
       if (typeof _this.$route.query.action !== 'undefined') {
         if (_this.$route.query.action == 'create') {
@@ -5142,8 +5086,7 @@ __webpack_require__.r(__webpack_exports__);
             image: null,
             content: '',
             robots_noindex: false,
-            robots_nofollow: false,
-            category_id: null
+            robots_nofollow: false
           };
         } else {
           var page = null;
@@ -5251,8 +5194,7 @@ __webpack_require__.r(__webpack_exports__);
         image: null,
         content: '',
         robots_noindex: false,
-        robots_nofollow: false,
-        category_id: null
+        robots_nofollow: false
       };
       this.modalType = 'create';
       this.modalSlugTouched = false;
@@ -5793,6 +5735,149 @@ __webpack_require__.r(__webpack_exports__);
         head_append: this.head_append,
         body_append: this.body_append
       }).then(function () {
+        _this2.updated_at = new Date();
+        _Alert__WEBPACK_IMPORTED_MODULE_2__["default"].success('Настройки сохранены');
+      })["catch"](function () {
+        _Alert__WEBPACK_IMPORTED_MODULE_2__["default"].danger('Ошибка сервера');
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/settings/Social.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/settings/Social.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _filters_dateTime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../filters/dateTime */ "./resources/js/admin/filters/dateTime.js");
+/* harmony import */ var _filters_lower__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../filters/lower */ "./resources/js/admin/filters/lower.js");
+/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../Alert */ "./resources/js/admin/Alert.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+var KEYS = ['social_telegram', 'social_vk', 'social_facebook'];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  filters: {
+    dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_0__["default"],
+    lower: _filters_lower__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    this.$store.dispatch('settings/get', KEYS).then(function (result) {
+      var _iteratorNormalCompletion = true;
+      var _didIteratorError = false;
+      var _iteratorError = undefined;
+
+      try {
+        for (var _iterator = KEYS[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+          var key = _step.value;
+          _this[key] = result[key];
+        }
+      } catch (err) {
+        _didIteratorError = true;
+        _iteratorError = err;
+      } finally {
+        try {
+          if (!_iteratorNormalCompletion && _iterator["return"] != null) {
+            _iterator["return"]();
+          }
+        } finally {
+          if (_didIteratorError) {
+            throw _iteratorError;
+          }
+        }
+      }
+
+      _this.updated_at = result.updated_at;
+    });
+  },
+  data: function data() {
+    var result = {
+      updated_at: null
+    };
+    var _iteratorNormalCompletion2 = true;
+    var _didIteratorError2 = false;
+    var _iteratorError2 = undefined;
+
+    try {
+      for (var _iterator2 = KEYS[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
+        var key = _step2.value;
+        this[key] = null;
+      }
+    } catch (err) {
+      _didIteratorError2 = true;
+      _iteratorError2 = err;
+    } finally {
+      try {
+        if (!_iteratorNormalCompletion2 && _iterator2["return"] != null) {
+          _iterator2["return"]();
+        }
+      } finally {
+        if (_didIteratorError2) {
+          throw _iteratorError2;
+        }
+      }
+    }
+
+    return result;
+  },
+  methods: {
+    save: function save() {
+      var _this2 = this;
+
+      var data = {};
+      var _iteratorNormalCompletion3 = true;
+      var _didIteratorError3 = false;
+      var _iteratorError3 = undefined;
+
+      try {
+        for (var _iterator3 = KEYS[Symbol.iterator](), _step3; !(_iteratorNormalCompletion3 = (_step3 = _iterator3.next()).done); _iteratorNormalCompletion3 = true) {
+          var key = _step3.value;
+          data[key] = this[key];
+        }
+      } catch (err) {
+        _didIteratorError3 = true;
+        _iteratorError3 = err;
+      } finally {
+        try {
+          if (!_iteratorNormalCompletion3 && _iterator3["return"] != null) {
+            _iterator3["return"]();
+          }
+        } finally {
+          if (_didIteratorError3) {
+            throw _iteratorError3;
+          }
+        }
+      }
+
+      this.$store.dispatch('settings/set', data).then(function () {
         _this2.updated_at = new Date();
         _Alert__WEBPACK_IMPORTED_MODULE_2__["default"].success('Настройки сохранены');
       })["catch"](function () {
@@ -61682,6 +61767,25 @@ exports.push([module.i, "\n.login-page {\n    min-height: 100vh;\n    display: f
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--7-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--7-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.white-space-normal {\n    white-space: normal !important;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/lib/css-base.js":
 /*!*************************************************!*\
   !*** ./node_modules/css-loader/lib/css-base.js ***!
@@ -114571,6 +114675,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--7-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--7-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--7-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--7-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./Messages.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/lib/addStyles.js":
 /*!****************************************************!*\
   !*** ./node_modules/style-loader/lib/addStyles.js ***!
@@ -119426,640 +119560,6 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Categories.vue?vue&type=template&id=447898bb&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Categories.vue?vue&type=template&id=447898bb& ***!
-  \**************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    [
-      _c(
-        "div",
-        { staticClass: "d-flex mb-3" },
-        [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createCategory()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить категорию\n        ")
-            ],
-            1
-          )
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("book")]),
-            _vm._v(" Категории\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
-        _c("div", { staticClass: "table-responsive" }, [
-          _c(
-            "table",
-            { staticClass: "table table-striped", attrs: { width: "100%" } },
-            [
-              _vm._m(0),
-              _vm._v(" "),
-              _c(
-                "tbody",
-                _vm._l(_vm.items, function(item, i) {
-                  return _c("tr", { key: item.id }, [
-                    _c("td", [_vm._v(_vm._s(item.id))]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("span", [_vm._v(_vm._s(item.title))]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "small" }, [
-                        _vm._v(_vm._s(item.slug)),
-                        _c("br"),
-                        _vm._v(_vm._s(item.seo_title))
-                      ])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("div", { staticClass: "small" }, [
-                        _vm._v(
-                          "Изменено " +
-                            _vm._s(
-                              _vm._f("lower")(
-                                _vm._f("dateTime")(item.updated_at)
-                              )
-                            )
-                        )
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "small" }, [
-                        _vm._v(
-                          "Создано " +
-                            _vm._s(
-                              _vm._f("lower")(
-                                _vm._f("dateTime")(item.created_at)
-                              )
-                            )
-                        )
-                      ])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass: "mr-3",
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editCategory(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "a",
-                        {
-                          staticClass: "text-danger",
-                          attrs: { href: "#", title: "Удалить" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.confirmRemoving(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("trash-alt")])],
-                        1
-                      )
-                    ])
-                  ])
-                }),
-                0
-              )
-            ]
-          )
-        ]),
-        _vm._v(" "),
-        _vm.$store.state.posts.total > _vm.$store.state.posts.perPage
-          ? _c(
-              "div",
-              { staticClass: "card-body" },
-              [
-                _c("b-pagination", {
-                  attrs: {
-                    "total-rows": _vm.$store.state.posts.total,
-                    "per-page": _vm.$store.state.posts.perPage
-                  },
-                  model: {
-                    value: _vm.page,
-                    callback: function($$v) {
-                      _vm.page = $$v
-                    },
-                    expression: "page"
-                  }
-                })
-              ],
-              1
-            )
-          : _vm._e()
-      ]),
-      _vm._v(" "),
-      _c("validation-observer", {
-        scopedSlots: _vm._u([
-          {
-            key: "default",
-            fn: function(ref) {
-              var handleSubmit = ref.handleSubmit
-              return [
-                _c(
-                  "b-modal",
-                  {
-                    attrs: { size: "lg" },
-                    scopedSlots: _vm._u(
-                      [
-                        {
-                          key: "modal-title",
-                          fn: function() {
-                            return [
-                              _vm.modalType == "create"
-                                ? [
-                                    _c("icon", { staticClass: "mr-3" }, [
-                                      _vm._v("plus")
-                                    ]),
-                                    _vm._v(
-                                      "\n                    Создание категории\n                "
-                                    )
-                                  ]
-                                : [
-                                    _c("icon", { staticClass: "mr-3" }, [
-                                      _vm._v("pencil-alt")
-                                    ]),
-                                    _vm._v(
-                                      "\n                    Редактирование категории\n                "
-                                    )
-                                  ]
-                            ]
-                          },
-                          proxy: true
-                        },
-                        {
-                          key: "modal-footer",
-                          fn: function(ref) {
-                            var ok = ref.ok
-                            var cancel = ref.cancel
-                            var hide = ref.hide
-                            return [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { variant: "secondary" },
-                                  on: {
-                                    click: function($event) {
-                                      $event.preventDefault()
-                                      $event.stopPropagation()
-                                      return hide()
-                                    }
-                                  }
-                                },
-                                [
-                                  _vm._v(
-                                    "\n                    Закрыть\n                "
-                                  )
-                                ]
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { variant: "primary" },
-                                  on: {
-                                    click: function($event) {
-                                      $event.preventDefault()
-                                      $event.stopPropagation()
-                                      return handleSubmit(_vm.saveCategory)
-                                    }
-                                  }
-                                },
-                                [
-                                  _vm._v(
-                                    "\n                    Сохранить\n                "
-                                  )
-                                ]
-                              )
-                            ]
-                          }
-                        }
-                      ],
-                      null,
-                      true
-                    ),
-                    model: {
-                      value: _vm.modal,
-                      callback: function($$v) {
-                        _vm.modal = $$v
-                      },
-                      expression: "modal"
-                    }
-                  },
-                  [
-                    _vm._v(" "),
-                    _c("validation-provider", {
-                      attrs: { rules: "required" },
-                      scopedSlots: _vm._u(
-                        [
-                          {
-                            key: "default",
-                            fn: function(ref) {
-                              var errors = ref.errors
-                              return [
-                                _c(
-                                  "b-form-group",
-                                  {
-                                    attrs: {
-                                      label: "Название",
-                                      "label-for": "title",
-                                      "invalid-feedback": errors.length
-                                        ? errors[0]
-                                        : null,
-                                      state: errors.length ? false : null
-                                    }
-                                  },
-                                  [
-                                    _c("b-form-input", {
-                                      attrs: {
-                                        id: "title",
-                                        name: "title",
-                                        placeholder: "Имя категории",
-                                        state: errors.length ? false : null
-                                      },
-                                      on: { input: _vm.generateSlug },
-                                      model: {
-                                        value: _vm.modalItem.title,
-                                        callback: function($$v) {
-                                          _vm.$set(_vm.modalItem, "title", $$v)
-                                        },
-                                        expression: "modalItem.title"
-                                      }
-                                    })
-                                  ],
-                                  1
-                                )
-                              ]
-                            }
-                          }
-                        ],
-                        null,
-                        true
-                      )
-                    }),
-                    _vm._v(" "),
-                    _c("validation-provider", {
-                      attrs: {
-                        rules:
-                          "required|slug|is-unique-slug:categories,slug" +
-                          (typeof _vm.modalItem.id !== "undefined"
-                            ? "," + _vm.modalItem.id
-                            : "")
-                      },
-                      scopedSlots: _vm._u(
-                        [
-                          {
-                            key: "default",
-                            fn: function(ref) {
-                              var errors = ref.errors
-                              return [
-                                _c(
-                                  "b-form-group",
-                                  {
-                                    attrs: {
-                                      label: "URL",
-                                      "label-for": "slug",
-                                      "invalid-feedback": errors.length
-                                        ? errors[0]
-                                        : null,
-                                      state: errors.length ? false : null
-                                    }
-                                  },
-                                  [
-                                    _c("b-form-input", {
-                                      attrs: {
-                                        id: "slug",
-                                        name: "slug",
-                                        placeholder: "URL",
-                                        state: errors.length ? false : null
-                                      },
-                                      on: {
-                                        input: function($event) {
-                                          _vm.modalSlugTouched = true
-                                        }
-                                      },
-                                      model: {
-                                        value: _vm.modalItem.slug,
-                                        callback: function($$v) {
-                                          _vm.$set(_vm.modalItem, "slug", $$v)
-                                        },
-                                        expression: "modalItem.slug"
-                                      }
-                                    })
-                                  ],
-                                  1
-                                )
-                              ]
-                            }
-                          }
-                        ],
-                        null,
-                        true
-                      )
-                    }),
-                    _vm._v(" "),
-                    _c(
-                      "b-form-group",
-                      { attrs: { label: "Title", "label-for": "seo_title" } },
-                      [
-                        _c("b-form-input", {
-                          attrs: {
-                            id: "seo_title",
-                            name: "seo_title",
-                            placeholder: "Meta Title категории"
-                          },
-                          model: {
-                            value: _vm.modalItem.seo_title,
-                            callback: function($$v) {
-                              _vm.$set(_vm.modalItem, "seo_title", $$v)
-                            },
-                            expression: "modalItem.seo_title"
-                          }
-                        })
-                      ],
-                      1
-                    ),
-                    _vm._v(" "),
-                    _c(
-                      "b-form-group",
-                      {
-                        attrs: {
-                          label: "Description",
-                          "label-for": "seo_description"
-                        }
-                      },
-                      [
-                        _c("b-form-input", {
-                          attrs: {
-                            id: "seo_description",
-                            name: "seo_description",
-                            placeholder: "Meta Description категории"
-                          },
-                          model: {
-                            value: _vm.modalItem.seo_description,
-                            callback: function($$v) {
-                              _vm.$set(_vm.modalItem, "seo_description", $$v)
-                            },
-                            expression: "modalItem.seo_description"
-                          }
-                        })
-                      ],
-                      1
-                    ),
-                    _vm._v(" "),
-                    _c(
-                      "b-form-group",
-                      {
-                        attrs: {
-                          label: "Keywords",
-                          "label-for": "seo_keywords"
-                        }
-                      },
-                      [
-                        _c("b-form-input", {
-                          attrs: {
-                            id: "seo_keywords",
-                            name: "seo_keywords",
-                            placeholder: "Meta Keywords категории"
-                          },
-                          model: {
-                            value: _vm.modalItem.seo_keywords,
-                            callback: function($$v) {
-                              _vm.$set(_vm.modalItem, "seo_keywords", $$v)
-                            },
-                            expression: "modalItem.seo_keywords"
-                          }
-                        })
-                      ],
-                      1
-                    ),
-                    _vm._v(" "),
-                    _c(
-                      "div",
-                      { staticClass: "form-group" },
-                      [
-                        _c(
-                          "b-form-checkbox",
-                          {
-                            attrs: {
-                              id: "robots_noindex",
-                              name: "robots_noindex"
-                            },
-                            model: {
-                              value: _vm.modalItem.robots_noindex,
-                              callback: function($$v) {
-                                _vm.$set(_vm.modalItem, "robots_noindex", $$v)
-                              },
-                              expression: "modalItem.robots_noindex"
-                            }
-                          },
-                          [
-                            _vm._v(
-                              "\n                    Robots noindex\n                "
-                            )
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "b-form-checkbox",
-                          {
-                            attrs: {
-                              id: "robots_nofollow",
-                              name: "robots_nofollow"
-                            },
-                            model: {
-                              value: _vm.modalItem.robots_nofollow,
-                              callback: function($$v) {
-                                _vm.$set(_vm.modalItem, "robots_nofollow", $$v)
-                              },
-                              expression: "modalItem.robots_nofollow"
-                            }
-                          },
-                          [
-                            _vm._v(
-                              "\n                    Robots nofollow\n                "
-                            )
-                          ]
-                        )
-                      ],
-                      1
-                    ),
-                    _vm._v(" "),
-                    _c(
-                      "b-form-group",
-                      { attrs: { label: "Текст", "label-for": "content" } },
-                      [
-                        _c("quill", {
-                          attrs: {
-                            id: "content",
-                            config: _vm.quillConfig,
-                            output: "html"
-                          },
-                          model: {
-                            value: _vm.modalItem.content,
-                            callback: function($$v) {
-                              _vm.$set(_vm.modalItem, "content", $$v)
-                            },
-                            expression: "modalItem.content"
-                          }
-                        })
-                      ],
-                      1
-                    )
-                  ],
-                  1
-                )
-              ]
-            }
-          }
-        ])
-      }),
-      _vm._v(" "),
-      _c(
-        "b-modal",
-        {
-          attrs: { title: "" },
-          scopedSlots: _vm._u([
-            {
-              key: "modal-title",
-              fn: function() {
-                return [
-                  _c("icon", { staticClass: "mr-3" }, [_vm._v("trash-alt")]),
-                  _vm._v("\n            Удаление категории\n        ")
-                ]
-              },
-              proxy: true
-            },
-            {
-              key: "modal-footer",
-              fn: function(ref) {
-                var ok = ref.ok
-                var cancel = ref.cancel
-                var hide = ref.hide
-                return [
-                  _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "secondary" },
-                      on: {
-                        click: function($event) {
-                          $event.preventDefault()
-                          $event.stopPropagation()
-                          return hide()
-                        }
-                      }
-                    },
-                    [_vm._v("\n                Нет, не удалять\n            ")]
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "danger" },
-                      on: {
-                        click: function($event) {
-                          $event.preventDefault()
-                          $event.stopPropagation()
-                          return _vm.removeCategory()
-                        }
-                      }
-                    },
-                    [_vm._v("\n                Да, удалить\n            ")]
-                  )
-                ]
-              }
-            }
-          ]),
-          model: {
-            value: _vm.removeModal,
-            callback: function($$v) {
-              _vm.removeModal = $$v
-            },
-            expression: "removeModal"
-          }
-        },
-        [
-          _vm._v(" "),
-          _c("p", { staticClass: "mb-0" }, [
-            _vm._v("Вы действительно хотите удалить категорию?")
-          ])
-        ]
-      )
-    ],
-    1
-  )
-}
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
-render._withStripped = true
-
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Faq.vue?vue&type=template&id=51cf42f2&":
 /*!*******************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Faq.vue?vue&type=template&id=51cf42f2& ***!
@@ -120753,6 +120253,488 @@ var render = function() {
   )
 }
 var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=template&id=2a9f11ab&":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Messages.vue?vue&type=template&id=2a9f11ab& ***!
+  \************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "div",
+        { staticClass: "d-flex mb-3" },
+        [
+          _c(
+            "b-button",
+            {
+              staticClass: "ml-auto",
+              attrs: { variant: "primary", size: "sm" },
+              on: {
+                click: function($event) {
+                  $event.preventDefault()
+                  $event.stopPropagation()
+                  return _vm.createMessage()
+                }
+              }
+            },
+            [
+              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+              _vm._v("\n            Добавить строку\n        ")
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "card" }, [
+        _c(
+          "div",
+          { staticClass: "card-header" },
+          [
+            _c("icon", { staticClass: "mr-3" }, [_vm._v("align-justify")]),
+            _vm._v(" Строки\n        ")
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _c("div", { staticClass: "table-responsive" }, [
+          _c(
+            "table",
+            { staticClass: "table table-striped", attrs: { width: "100%" } },
+            [
+              _vm._m(0),
+              _vm._v(" "),
+              _c(
+                "tbody",
+                _vm._l(_vm.items, function(item, i) {
+                  return _c("tr", { key: item.id }, [
+                    _c("td", [_vm._v(_vm._s(item.id))]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("div", [_vm._v(_vm._s(item.key))]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "white-space-normal small" }, [
+                        _vm._v(_vm._s(item.message))
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("div", { staticClass: "small" }, [
+                        _vm._v(
+                          "Изменено " +
+                            _vm._s(
+                              _vm._f("lower")(
+                                _vm._f("dateTime")(item.updated_at)
+                              )
+                            )
+                        )
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "small" }, [
+                        _vm._v(
+                          "Создано " +
+                            _vm._s(
+                              _vm._f("lower")(
+                                _vm._f("dateTime")(item.created_at)
+                              )
+                            )
+                        )
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c("td", { staticClass: "text-center" }, [
+                      _c(
+                        "a",
+                        {
+                          class: { "mr-3": !item.is_system },
+                          attrs: { href: "#", title: "Редактировать" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              $event.stopPropagation()
+                              return _vm.editMessage(item)
+                            }
+                          }
+                        },
+                        [_c("icon", [_vm._v("pencil-alt")])],
+                        1
+                      ),
+                      _vm._v(" "),
+                      !item.is_system
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "text-danger",
+                              attrs: { href: "#", title: "Удалить" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.confirmRemoving(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("trash-alt")])],
+                            1
+                          )
+                        : _vm._e()
+                    ])
+                  ])
+                }),
+                0
+              )
+            ]
+          )
+        ]),
+        _vm._v(" "),
+        _vm.$store.state.messages.total > _vm.$store.state.messages.perPage
+          ? _c(
+              "div",
+              { staticClass: "card-body" },
+              [
+                _c("b-pagination", {
+                  attrs: {
+                    "total-rows": _vm.$store.state.messages.total,
+                    "per-page": _vm.$store.state.messages.perPage
+                  },
+                  model: {
+                    value: _vm.page,
+                    callback: function($$v) {
+                      _vm.page = $$v
+                    },
+                    expression: "page"
+                  }
+                })
+              ],
+              1
+            )
+          : _vm._e()
+      ]),
+      _vm._v(" "),
+      _c("validation-observer", {
+        scopedSlots: _vm._u([
+          {
+            key: "default",
+            fn: function(ref) {
+              var handleSubmit = ref.handleSubmit
+              return [
+                _c(
+                  "b-modal",
+                  {
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "modal-title",
+                          fn: function() {
+                            return [
+                              _vm.modalType == "create"
+                                ? [
+                                    _c("icon", { staticClass: "mr-3" }, [
+                                      _vm._v("plus")
+                                    ]),
+                                    _vm._v(
+                                      "\n                    Создание строки\n                "
+                                    )
+                                  ]
+                                : [
+                                    _c("icon", { staticClass: "mr-3" }, [
+                                      _vm._v("pencil-alt")
+                                    ]),
+                                    _vm._v(
+                                      "\n                    Редактирование строки\n                "
+                                    )
+                                  ]
+                            ]
+                          },
+                          proxy: true
+                        },
+                        {
+                          key: "modal-footer",
+                          fn: function(ref) {
+                            var ok = ref.ok
+                            var cancel = ref.cancel
+                            var hide = ref.hide
+                            return [
+                              _c(
+                                "b-button",
+                                {
+                                  attrs: { variant: "secondary" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return hide()
+                                    }
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                    Закрыть\n                "
+                                  )
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "b-button",
+                                {
+                                  attrs: { variant: "primary" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return handleSubmit(_vm.saveMessage)
+                                    }
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                    Сохранить\n                "
+                                  )
+                                ]
+                              )
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      true
+                    ),
+                    model: {
+                      value: _vm.modal,
+                      callback: function($$v) {
+                        _vm.modal = $$v
+                      },
+                      expression: "modal"
+                    }
+                  },
+                  [
+                    _vm._v(" "),
+                    _c("validation-provider", {
+                      attrs: {
+                        rules:
+                          "required|is-unique-message-key" +
+                          (_vm.modalType == "create"
+                            ? ""
+                            : ":" + _vm.modalItem.id)
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "default",
+                            fn: function(ref) {
+                              var errors = ref.errors
+                              return [
+                                _c(
+                                  "b-form-group",
+                                  {
+                                    attrs: {
+                                      label: "Ключ",
+                                      "label-for": "key",
+                                      "invalid-feedback": errors.length
+                                        ? errors[0]
+                                        : null,
+                                      state: errors.length ? false : null
+                                    }
+                                  },
+                                  [
+                                    _c("b-form-input", {
+                                      attrs: {
+                                        id: "key",
+                                        name: "key",
+                                        readonly: _vm.modalItem.is_system,
+                                        state: errors.length ? false : null
+                                      },
+                                      model: {
+                                        value: _vm.modalItem.key,
+                                        callback: function($$v) {
+                                          _vm.$set(_vm.modalItem, "key", $$v)
+                                        },
+                                        expression: "modalItem.key"
+                                      }
+                                    })
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    }),
+                    _vm._v(" "),
+                    _c("validation-provider", {
+                      attrs: { rules: "required" },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "default",
+                            fn: function(ref) {
+                              var errors = ref.errors
+                              return [
+                                _c(
+                                  "b-form-group",
+                                  {
+                                    attrs: {
+                                      label: "Значение",
+                                      "label-for": "message",
+                                      "invalid-feedback": errors.length
+                                        ? errors[0]
+                                        : null,
+                                      state: errors.length ? false : null
+                                    }
+                                  },
+                                  [
+                                    _c("b-form-textarea", {
+                                      attrs: {
+                                        id: "message",
+                                        name: "message",
+                                        rows: "3",
+                                        "max-rows": "1000"
+                                      },
+                                      model: {
+                                        value: _vm.modalItem.message,
+                                        callback: function($$v) {
+                                          _vm.$set(
+                                            _vm.modalItem,
+                                            "message",
+                                            $$v
+                                          )
+                                        },
+                                        expression: "modalItem.message"
+                                      }
+                                    })
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    })
+                  ],
+                  1
+                )
+              ]
+            }
+          }
+        ])
+      }),
+      _vm._v(" "),
+      _c(
+        "b-modal",
+        {
+          attrs: { title: "" },
+          scopedSlots: _vm._u([
+            {
+              key: "modal-title",
+              fn: function() {
+                return [
+                  _c("icon", { staticClass: "mr-3" }, [_vm._v("trash-alt")]),
+                  _vm._v("\n            Удаление строки\n        ")
+                ]
+              },
+              proxy: true
+            },
+            {
+              key: "modal-footer",
+              fn: function(ref) {
+                var ok = ref.ok
+                var cancel = ref.cancel
+                var hide = ref.hide
+                return [
+                  _c(
+                    "b-button",
+                    {
+                      attrs: { variant: "secondary" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          $event.stopPropagation()
+                          return hide()
+                        }
+                      }
+                    },
+                    [_vm._v("\n                Нет, не удалять\n            ")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "b-button",
+                    {
+                      attrs: { variant: "danger" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          $event.stopPropagation()
+                          return _vm.removeMessage()
+                        }
+                      }
+                    },
+                    [_vm._v("\n                Да, удалить\n            ")]
+                  )
+                ]
+              }
+            }
+          ]),
+          model: {
+            value: _vm.removeModal,
+            callback: function($$v) {
+              _vm.removeModal = $$v
+            },
+            expression: "removeModal"
+          }
+        },
+        [
+          _vm._v(" "),
+          _c("p", { staticClass: "mb-0" }, [
+            _vm._v("Вы действительно хотите удалить строку?")
+          ])
+        ]
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Ключ / Значение")]),
+        _vm._v(" "),
+        _c("th", { attrs: { width: "130" } }, [_vm._v("Дата")]),
+        _vm._v(" "),
+        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
+      ])
+    ])
+  }
+]
 render._withStripped = true
 
 
@@ -122005,6 +121987,76 @@ var render = function() {
                       )
                     ]),
                     _vm._v(" "),
+                    _c("div", { staticClass: "row" }, [
+                      _c(
+                        "div",
+                        { staticClass: "col-6" },
+                        [
+                          _c(
+                            "b-form-group",
+                            {
+                              attrs: {
+                                label: "Минимальный срок (дни)",
+                                "label-for": "min_term"
+                              }
+                            },
+                            [
+                              _c("vue-number-input", {
+                                attrs: {
+                                  attrs: { id: "min_term", name: "min_term" },
+                                  min: 0,
+                                  controls: ""
+                                },
+                                model: {
+                                  value: _vm.modalItem.min_term,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.modalItem, "min_term", $$v)
+                                  },
+                                  expression: "modalItem.min_term"
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        { staticClass: "col-6" },
+                        [
+                          _c(
+                            "b-form-group",
+                            {
+                              attrs: {
+                                label: "Максимальный срок (дни)",
+                                "label-for": "max_term"
+                              }
+                            },
+                            [
+                              _c("vue-number-input", {
+                                attrs: {
+                                  attrs: { id: "max_term", name: "max_term" },
+                                  min: 0,
+                                  controls: ""
+                                },
+                                model: {
+                                  value: _vm.modalItem.max_term,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.modalItem, "max_term", $$v)
+                                  },
+                                  expression: "modalItem.max_term"
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ]),
+                    _vm._v(" "),
                     _c("validation-provider", {
                       attrs: { rules: "required" },
                       scopedSlots: _vm._u(
@@ -122244,26 +122296,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", [
-                      _c(
-                        "span",
-                        [
-                          item.category
-                            ? [
-                                _vm._v(
-                                  "\n                                    " +
-                                    _vm._s(item.category.title) +
-                                    " >\n                                "
-                                )
-                              ]
-                            : _vm._e(),
-                          _vm._v(
-                            "\n                                " +
-                              _vm._s(item.title) +
-                              "\n                            "
-                          )
-                        ],
-                        2
-                      ),
+                      _c("span", [_vm._v(_vm._s(item.title))]),
                       _vm._v(" "),
                       _c("div", { staticClass: "small" }, [
                         _vm._v(_vm._s(item.slug)),
@@ -122511,29 +122544,6 @@ var render = function() {
                         true
                       )
                     }),
-                    _vm._v(" "),
-                    _c(
-                      "b-form-group",
-                      {
-                        attrs: {
-                          label: "Категория",
-                          "label-for": "category_id"
-                        }
-                      },
-                      [
-                        _c("b-form-select", {
-                          attrs: { options: _vm.categoriesSelectOptions },
-                          model: {
-                            value: _vm.modalItem.category_id,
-                            callback: function($$v) {
-                              _vm.$set(_vm.modalItem, "category_id", $$v)
-                            },
-                            expression: "modalItem.category_id"
-                          }
-                        })
-                      ],
-                      1
-                    ),
                     _vm._v(" "),
                     _c("validation-provider", {
                       attrs: {
@@ -123658,6 +123668,130 @@ var render = function() {
                 _vm.body_append = $$v
               },
               expression: "body_append"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "b-button",
+        {
+          attrs: { variant: "primary" },
+          on: {
+            click: function($event) {
+              $event.preventDefault()
+              $event.stopPropagation()
+              return _vm.save($event)
+            }
+          }
+        },
+        [_vm._v("Сохранить")]
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/settings/Social.vue?vue&type=template&id=bc51a0ec&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/settings/Social.vue?vue&type=template&id=bc51a0ec& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _vm.updated_at
+        ? _c("p", { staticClass: "text-muted" }, [
+            _vm._v(
+              "Последнее обновление " +
+                _vm._s(_vm._f("lower")(_vm._f("dateTime")(_vm.updated_at)))
+            )
+          ])
+        : _vm._e(),
+      _c("p"),
+      _c(
+        "div",
+        { staticClass: "form-group" },
+        [
+          _c(
+            "label",
+            { staticClass: "form-label", attrs: { for: "social_telegram" } },
+            [_vm._v("Ссылка Telegram")]
+          ),
+          _vm._v(" "),
+          _c("b-form-input", {
+            attrs: { id: "social_telegram" },
+            model: {
+              value: _vm.social_telegram,
+              callback: function($$v) {
+                _vm.social_telegram = $$v
+              },
+              expression: "social_telegram"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "form-group" },
+        [
+          _c(
+            "label",
+            { staticClass: "form-label", attrs: { for: "social_vk" } },
+            [_vm._v("Ссылка ВКонтакте")]
+          ),
+          _vm._v(" "),
+          _c("b-form-input", {
+            attrs: { id: "social_vk" },
+            model: {
+              value: _vm.social_vk,
+              callback: function($$v) {
+                _vm.social_vk = $$v
+              },
+              expression: "social_vk"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "form-group" },
+        [
+          _c(
+            "label",
+            { staticClass: "form-label", attrs: { for: "social_facebook" } },
+            [_vm._v("Ссылка Facebook")]
+          ),
+          _vm._v(" "),
+          _c("b-form-input", {
+            attrs: { id: "social_facebook" },
+            model: {
+              value: _vm.social_facebook,
+              callback: function($$v) {
+                _vm.social_facebook = $$v
+              },
+              expression: "social_facebook"
             }
           })
         ],
@@ -142891,17 +143025,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _layouts_Error__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./layouts/Error */ "./resources/js/admin/layouts/Error.vue");
 /* harmony import */ var _layouts_Settings__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./layouts/Settings */ "./resources/js/admin/layouts/Settings.vue");
 /* harmony import */ var _views_Pages_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./views/Pages.vue */ "./resources/js/admin/views/Pages.vue");
-/* harmony import */ var _views_Categories_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./views/Categories.vue */ "./resources/js/admin/views/Categories.vue");
-/* harmony import */ var _views_Posts_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./views/Posts.vue */ "./resources/js/admin/views/Posts.vue");
-/* harmony import */ var _views_Faq_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./views/Faq.vue */ "./resources/js/admin/views/Faq.vue");
-/* harmony import */ var _views_Reviews_vue__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./views/Reviews.vue */ "./resources/js/admin/views/Reviews.vue");
+/* harmony import */ var _views_Posts_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./views/Posts.vue */ "./resources/js/admin/views/Posts.vue");
+/* harmony import */ var _views_Faq_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./views/Faq.vue */ "./resources/js/admin/views/Faq.vue");
+/* harmony import */ var _views_Reviews_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./views/Reviews.vue */ "./resources/js/admin/views/Reviews.vue");
+/* harmony import */ var _views_Messages__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./views/Messages */ "./resources/js/admin/views/Messages.vue");
 /* harmony import */ var _views_Partners__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./views/Partners */ "./resources/js/admin/views/Partners.vue");
 /* harmony import */ var _views_settings_Scripts__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./views/settings/Scripts */ "./resources/js/admin/views/settings/Scripts.vue");
-/* harmony import */ var _views_errors_403__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./views/errors/403 */ "./resources/js/admin/views/errors/403.vue");
-/* harmony import */ var _views_errors_404__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./views/errors/404 */ "./resources/js/admin/views/errors/404.vue");
-/* harmony import */ var _views_errors_500__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./views/errors/500 */ "./resources/js/admin/views/errors/500.vue");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_16__);
+/* harmony import */ var _views_settings_Social__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./views/settings/Social */ "./resources/js/admin/views/settings/Social.vue");
+/* harmony import */ var _views_errors_403__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./views/errors/403 */ "./resources/js/admin/views/errors/403.vue");
+/* harmony import */ var _views_errors_404__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./views/errors/404 */ "./resources/js/admin/views/errors/404.vue");
+/* harmony import */ var _views_errors_500__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./views/errors/500 */ "./resources/js/admin/views/errors/500.vue");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_17___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_17__);
+
 
 
 
@@ -142936,20 +143072,20 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
       component: _views_Pages_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
       name: 'pages'
     }, {
-      path: 'categories',
-      component: _views_Categories_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
-      name: 'categories'
+      path: 'messages',
+      component: _views_Messages__WEBPACK_IMPORTED_MODULE_10__["default"],
+      name: 'messages'
     }, {
       path: 'posts',
-      component: _views_Posts_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
+      component: _views_Posts_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
       name: 'posts'
     }, {
       path: 'faq',
-      component: _views_Faq_vue__WEBPACK_IMPORTED_MODULE_9__["default"],
+      component: _views_Faq_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
       name: 'faq'
     }, {
       path: 'reviews',
-      component: _views_Reviews_vue__WEBPACK_IMPORTED_MODULE_10__["default"],
+      component: _views_Reviews_vue__WEBPACK_IMPORTED_MODULE_9__["default"],
       name: 'reviews'
     }, {
       path: 'partners',
@@ -142968,6 +143104,10 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
         path: 'scripts',
         name: 'settingsScripts',
         component: _views_settings_Scripts__WEBPACK_IMPORTED_MODULE_12__["default"]
+      }, {
+        path: 'social',
+        name: 'settingsSocial',
+        component: _views_settings_Social__WEBPACK_IMPORTED_MODULE_13__["default"]
       }]
     }]
   }, {
@@ -142980,15 +143120,15 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
     children: [{
       path: '403',
       name: 'error403',
-      component: _views_errors_403__WEBPACK_IMPORTED_MODULE_13__["default"]
+      component: _views_errors_403__WEBPACK_IMPORTED_MODULE_14__["default"]
     }, {
       path: '404',
       name: 'error404',
-      component: _views_errors_404__WEBPACK_IMPORTED_MODULE_14__["default"]
+      component: _views_errors_404__WEBPACK_IMPORTED_MODULE_15__["default"]
     }, {
       path: '500',
       name: 'error500',
-      component: _views_errors_500__WEBPACK_IMPORTED_MODULE_15__["default"]
+      component: _views_errors_500__WEBPACK_IMPORTED_MODULE_16__["default"]
     }]
   }, {
     path: '*',
@@ -142997,7 +143137,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
     }
   }]
 });
-axios__WEBPACK_IMPORTED_MODULE_16___default.a.interceptors.response.use(function (response) {
+axios__WEBPACK_IMPORTED_MODULE_17___default.a.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
   if (error.response.status === 401) {
@@ -143174,138 +143314,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/admin/store/categories.js":
-/*!************************************************!*\
-  !*** ./resources/js/admin/store/categories.js ***!
-  \************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _resource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resource */ "./resources/js/admin/store/resource.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_1__);
-
-
-var module = Object(_resource__WEBPACK_IMPORTED_MODULE_0__["default"])('categories');
-
-module.state = function () {
-  return {
-    select: null,
-    total: null,
-    perPage: null,
-    items: {}
-  };
-};
-
-module.mutations.ADD_ITEM = function (state, added) {
-  if (state.select !== null) {
-    state.select.unshift({
-      id: added.id,
-      title: added.title
-    });
-  }
-
-  var keys = Object.keys(state.items).sort(function (a, b) {
-    return a < b ? -1 : 1;
-  });
-  var toRemove = [];
-
-  for (var i = 0; i < keys.length; i++) {
-    if (keys[i] != i + 1) {
-      toRemove = keys.splice(i);
-      break;
-    }
-  }
-
-  var _iteratorNormalCompletion = true;
-  var _didIteratorError = false;
-  var _iteratorError = undefined;
-
-  try {
-    for (var _iterator = toRemove[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
-      var _i2 = _step.value;
-      delete state.items[_i2];
-    }
-  } catch (err) {
-    _didIteratorError = true;
-    _iteratorError = err;
-  } finally {
-    try {
-      if (!_iteratorNormalCompletion && _iterator["return"] != null) {
-        _iterator["return"]();
-      }
-    } finally {
-      if (_didIteratorError) {
-        throw _iteratorError;
-      }
-    }
-  }
-
-  if (keys.length > 0) {
-    var _i;
-
-    var _iteratorNormalCompletion2 = true;
-    var _didIteratorError2 = false;
-    var _iteratorError2 = undefined;
-
-    try {
-      for (var _iterator2 = keys[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
-        _i = _step2.value;
-
-        state.items[_i].unshift(added);
-
-        added = state.items[_i].pop();
-      }
-    } catch (err) {
-      _didIteratorError2 = true;
-      _iteratorError2 = err;
-    } finally {
-      try {
-        if (!_iteratorNormalCompletion2 && _iterator2["return"] != null) {
-          _iterator2["return"]();
-        }
-      } finally {
-        if (_didIteratorError2) {
-          throw _iteratorError2;
-        }
-      }
-    }
-
-    if (state.items[_i].length < state.perPage) {
-      state.items[_i].push(added);
-    }
-  }
-
-  state.total++;
-};
-
-module.mutations.SET_SELECT = function (state, select) {
-  state.select = select;
-};
-
-module.actions.select = function (_ref) {
-  var commit = _ref.commit,
-      state = _ref.state,
-      dispatch = _ref.dispatch;
-  return new Promise(function (resolve) {
-    if (state.select !== null) {
-      resolve(state.select);
-    } else {
-      axios__WEBPACK_IMPORTED_MODULE_1___default.a.get('/api/categories/select').then(function (_ref2) {
-        var data = _ref2.data;
-        commit('SET_SELECT', data);
-        resolve(data);
-      });
-    }
-  });
-};
-
-/* harmony default export */ __webpack_exports__["default"] = (module);
-
-/***/ }),
-
 /***/ "./resources/js/admin/store/faq.js":
 /*!*****************************************!*\
   !*** ./resources/js/admin/store/faq.js ***!
@@ -143338,9 +143346,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _posts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./posts */ "./resources/js/admin/store/posts.js");
 /* harmony import */ var _faq__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./faq */ "./resources/js/admin/store/faq.js");
 /* harmony import */ var _reviews__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./reviews */ "./resources/js/admin/store/reviews.js");
-/* harmony import */ var _categories__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./categories */ "./resources/js/admin/store/categories.js");
-/* harmony import */ var _settings__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./settings */ "./resources/js/admin/store/settings.js");
-/* harmony import */ var _partners__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./partners */ "./resources/js/admin/store/partners.js");
+/* harmony import */ var _settings__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./settings */ "./resources/js/admin/store/settings.js");
+/* harmony import */ var _partners__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./partners */ "./resources/js/admin/store/partners.js");
+/* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./messages */ "./resources/js/admin/store/messages.js");
 
 
 
@@ -143359,11 +143367,26 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_1__
     posts: _posts__WEBPACK_IMPORTED_MODULE_4__["default"],
     faq: _faq__WEBPACK_IMPORTED_MODULE_5__["default"],
     reviews: _reviews__WEBPACK_IMPORTED_MODULE_6__["default"],
-    categories: _categories__WEBPACK_IMPORTED_MODULE_7__["default"],
-    settings: _settings__WEBPACK_IMPORTED_MODULE_8__["default"],
-    partners: _partners__WEBPACK_IMPORTED_MODULE_9__["default"]
+    settings: _settings__WEBPACK_IMPORTED_MODULE_7__["default"],
+    partners: _partners__WEBPACK_IMPORTED_MODULE_8__["default"],
+    messages: _messages__WEBPACK_IMPORTED_MODULE_9__["default"]
   }
 }));
+
+/***/ }),
+
+/***/ "./resources/js/admin/store/messages.js":
+/*!**********************************************!*\
+  !*** ./resources/js/admin/store/messages.js ***!
+  \**********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _resource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resource */ "./resources/js/admin/store/resource.js");
+
+/* harmony default export */ __webpack_exports__["default"] = (Object(_resource__WEBPACK_IMPORTED_MODULE_0__["default"])('messages'));
 
 /***/ }),
 
@@ -143915,77 +143938,26 @@ Object(vee_validate__WEBPACK_IMPORTED_MODULE_1__["extend"])('is-unique-slug', {
     return 'Такой идентификатор уже существует';
   }
 });
+Object(vee_validate__WEBPACK_IMPORTED_MODULE_1__["extend"])('is-unique-message-key', {
+  validate: function validate(value, _ref3) {
+    var ignore = _ref3.ignore;
+    return new Promise(function (resolve) {
+      axios__WEBPACK_IMPORTED_MODULE_3___default.a.post('/api/validate/is-unique-message-key', {
+        ignore: ignore,
+        value: value
+      }).then(function (_ref4) {
+        var data = _ref4.data;
+        return resolve(data.result);
+      });
+    });
+  },
+  params: ['ignore'],
+  message: function message() {
+    return 'Такой ключ уже существует';
+  }
+});
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.component('ValidationProvider', vee_validate__WEBPACK_IMPORTED_MODULE_1__["ValidationProvider"]);
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.component('ValidationObserver', vee_validate__WEBPACK_IMPORTED_MODULE_1__["ValidationObserver"]);
-
-/***/ }),
-
-/***/ "./resources/js/admin/views/Categories.vue":
-/*!*************************************************!*\
-  !*** ./resources/js/admin/views/Categories.vue ***!
-  \*************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Categories_vue_vue_type_template_id_447898bb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Categories.vue?vue&type=template&id=447898bb& */ "./resources/js/admin/views/Categories.vue?vue&type=template&id=447898bb&");
-/* harmony import */ var _Categories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Categories.vue?vue&type=script&lang=js& */ "./resources/js/admin/views/Categories.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _Categories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Categories_vue_vue_type_template_id_447898bb___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _Categories_vue_vue_type_template_id_447898bb___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/admin/views/Categories.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/admin/views/Categories.vue?vue&type=script&lang=js&":
-/*!**************************************************************************!*\
-  !*** ./resources/js/admin/views/Categories.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Categories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./Categories.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Categories.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Categories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/admin/views/Categories.vue?vue&type=template&id=447898bb&":
-/*!********************************************************************************!*\
-  !*** ./resources/js/admin/views/Categories.vue?vue&type=template&id=447898bb& ***!
-  \********************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Categories_vue_vue_type_template_id_447898bb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./Categories.vue?vue&type=template&id=447898bb& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Categories.vue?vue&type=template&id=447898bb&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Categories_vue_vue_type_template_id_447898bb___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Categories_vue_vue_type_template_id_447898bb___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
 
 /***/ }),
 
@@ -144140,6 +144112,93 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_template_id_24f661cc___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_template_id_24f661cc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Messages.vue":
+/*!***********************************************!*\
+  !*** ./resources/js/admin/views/Messages.vue ***!
+  \***********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Messages_vue_vue_type_template_id_2a9f11ab___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Messages.vue?vue&type=template&id=2a9f11ab& */ "./resources/js/admin/views/Messages.vue?vue&type=template&id=2a9f11ab&");
+/* harmony import */ var _Messages_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Messages.vue?vue&type=script&lang=js& */ "./resources/js/admin/views/Messages.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Messages.vue?vue&type=style&index=0&lang=css& */ "./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Messages_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Messages_vue_vue_type_template_id_2a9f11ab___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Messages_vue_vue_type_template_id_2a9f11ab___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/admin/views/Messages.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Messages.vue?vue&type=script&lang=js&":
+/*!************************************************************************!*\
+  !*** ./resources/js/admin/views/Messages.vue?vue&type=script&lang=js& ***!
+  \************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./Messages.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css&":
+/*!********************************************************************************!*\
+  !*** ./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css& ***!
+  \********************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--7-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--7-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./Messages.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Messages.vue?vue&type=template&id=2a9f11ab&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/admin/views/Messages.vue?vue&type=template&id=2a9f11ab& ***!
+  \******************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_template_id_2a9f11ab___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./Messages.vue?vue&type=template&id=2a9f11ab& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Messages.vue?vue&type=template&id=2a9f11ab&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_template_id_2a9f11ab___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Messages_vue_vue_type_template_id_2a9f11ab___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -144644,6 +144703,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Scripts_vue_vue_type_template_id_006fd43b___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Scripts_vue_vue_type_template_id_006fd43b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/settings/Social.vue":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/views/settings/Social.vue ***!
+  \******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Social_vue_vue_type_template_id_bc51a0ec___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Social.vue?vue&type=template&id=bc51a0ec& */ "./resources/js/admin/views/settings/Social.vue?vue&type=template&id=bc51a0ec&");
+/* harmony import */ var _Social_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Social.vue?vue&type=script&lang=js& */ "./resources/js/admin/views/settings/Social.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Social_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Social_vue_vue_type_template_id_bc51a0ec___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Social_vue_vue_type_template_id_bc51a0ec___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/admin/views/settings/Social.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/settings/Social.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/admin/views/settings/Social.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Social_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Social.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/settings/Social.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Social_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/settings/Social.vue?vue&type=template&id=bc51a0ec&":
+/*!*************************************************************************************!*\
+  !*** ./resources/js/admin/views/settings/Social.vue?vue&type=template&id=bc51a0ec& ***!
+  \*************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Social_vue_vue_type_template_id_bc51a0ec___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Social.vue?vue&type=template&id=bc51a0ec& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/settings/Social.vue?vue&type=template&id=bc51a0ec&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Social_vue_vue_type_template_id_bc51a0ec___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Social_vue_vue_type_template_id_bc51a0ec___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

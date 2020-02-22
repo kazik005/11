@@ -14,16 +14,10 @@ class Post extends Model
         'id' => 'integer',
         'robots_noindex' => 'boolean',
         'robots_nofollow' => 'boolean',
-        'category_id' => 'integer',
     ];
 
     public function getUrlAttribute()
     {
         return url('/blog/' . ltrim($this->attributes['slug'], '/'));
-    }
-
-    public function category()
-    {
-        return $this->belongsTo(Category::class);
     }
 }

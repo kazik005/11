@@ -168,6 +168,27 @@
                     </div>
                 </div>
 
+                <div class="row">
+                    <div class="col-6">
+                        <b-form-group label="Минимальный срок (дни)" label-for="min_term">
+                            <vue-number-input v-model="modalItem.min_term"
+                                              :attrs="{id: 'min_term', name: 'min_term'}"
+                                              :min="0"
+                                              controls
+                            ></vue-number-input>
+                        </b-form-group>
+                    </div>
+                    <div class="col-6">
+                        <b-form-group label="Максимальный срок (дни)" label-for="max_term">
+                            <vue-number-input v-model="modalItem.max_term"
+                                              :attrs="{id: 'max_term', name: 'max_term'}"
+                                              :min="0"
+                                              controls
+                            ></vue-number-input>
+                        </b-form-group>
+                    </div>
+                </div>
+
                 <validation-provider rules="required" v-slot="{ errors }">
                     <b-form-group
                             label="Ссылка"
@@ -244,6 +265,8 @@
                     max: null,
                     min_age: null,
                     max_age: null,
+                    min_term: null,
+                    max_term: null,
                     link: '',
                 },
                 items: [],
@@ -265,6 +288,8 @@
                             max: null,
                             min_age: null,
                             max_age: null,
+                            min_term: null,
+                            max_term: null,
                             link: '',
                         }
                     } else {
@@ -339,6 +364,8 @@
                     max: null,
                     min_age: null,
                     max_age: null,
+                    min_term: null,
+                    max_term: null,
                     link: '',
                 }
                 this.modalType = 'create'

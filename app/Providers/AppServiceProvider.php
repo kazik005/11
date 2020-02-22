@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Page;
 use App\Post;
-use App\Category;
 use Illuminate\Support\Facades\URL;
 use App\Observers\GenerateSeoObserver;
 use Illuminate\Support\Facades\Schema;
@@ -31,7 +30,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Page::observe(GenerateSeoObserver::class);
         Post::observe(GenerateSeoObserver::class);
-        Category::observe(GenerateSeoObserver::class);
 
         Schema::defaultStringLength(191);
 

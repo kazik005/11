@@ -14,15 +14,6 @@
 Route::get('/admin', 'AdminController@index');
 Route::get('/admin/{slug}', 'AdminController@index')->where('slug', '.+');
 
-//Route::middleware('html-cache')->group(function() {
-    Route::get('/', 'FrontController@redirect');
-    Route::get('/blog', 'FrontController@redirect');
-    Route::prefix('{lang}')->group(function() {
-        Route::get('/', 'FrontController@index');
-        Route::get('/blog', 'FrontController@blog');
-        Route::get('/{slug}', 'FrontController@showPage');
-        Route::get('/blog/{slug}', 'FrontController@showPost');
-    });
-//});
-
-Route::pattern('lang', '(ru|en)');
+Route::get('/', 'PagesController@home');
+Route::get('/blog/{slug}', 'BlogController@post');
+Route::get('/{slug}', 'PagesController@show');

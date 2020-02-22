@@ -5,12 +5,13 @@ import AdminLayout from './layouts/Admin'
 import ErrorLayout from './layouts/Error'
 import SettingLayout from './layouts/Settings'
 import Pages from './views/Pages.vue'
-import Categories from './views/Categories.vue'
 import Posts from './views/Posts.vue'
 import Faq from './views/Faq.vue'
 import Reviews from './views/Reviews.vue'
+import Messages from './views/Messages'
 import Partners from './views/Partners'
 import SettingsScripts from './views/settings/Scripts'
+import SettingsSocial from './views/settings/Social'
 import Error403 from './views/errors/403'
 import Error404 from './views/errors/404'
 import Error500 from './views/errors/500'
@@ -36,9 +37,9 @@ const router = new Router({
                     name: 'pages',
                 },
                 {
-                    path: 'categories',
-                    component: Categories,
-                    name: 'categories',
+                    path: 'messages',
+                    component: Messages,
+                    name: 'messages',
                 },
                 {
                     path: 'posts',
@@ -73,6 +74,11 @@ const router = new Router({
                             path: 'scripts',
                             name: 'settingsScripts',
                             component: SettingsScripts,
+                        },
+                        {
+                            path: 'social',
+                            name: 'settingsSocial',
+                            component: SettingsSocial,
                         },
                     ],
                 },

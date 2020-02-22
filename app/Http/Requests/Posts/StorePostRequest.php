@@ -19,7 +19,6 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read string $image
  * @property-read boolean $robots_noindex
  * @property-read boolean $robots_nofollow
- * @property-read integer|null $category_id
  */
 class StorePostRequest extends FormRequest
 {
@@ -51,7 +50,6 @@ class StorePostRequest extends FormRequest
             'content' => 'nullable|string',
             'robots_noindex' => 'required|boolean',
             'robots_nofollow' => 'required|boolean',
-            'category_id' => 'nullable|integer|exists:categories,id',
         ];
     }
 }

@@ -24,15 +24,15 @@ Route::prefix('auth')->group(function() {
 });
 
 Route::post('validate/is-unique-slug', 'ValidationController@isUniqueSlug')->name('validate.is-unique-slug');
+Route::post('validate/is-unique-message-key', 'ValidationController@isUniqueMessageKey')->name('validate.is-unique-message-key');
 
 Route::middleware('admin')->group(function() {
     Route::apiResource('pages', 'PagesController');
     Route::apiResource('posts', 'PostsController');
     Route::apiResource('faq', 'FaqController');
     Route::apiResource('reviews', 'ReviewsController');
-    Route::get('categories/select', 'CategoriesController@select')->name('categories.select');
-    Route::apiResource('categories', 'CategoriesController');
     Route::apiResource('partners', 'PartnersController');
+    Route::apiResource('messages', 'MessagesController');
 
     Route::post('uploads/crop', 'UploadsController@crop');
 

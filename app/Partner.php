@@ -16,6 +16,8 @@ class Partner extends Model
         'rate' => 'float',
         'mix_age' => 'integer',
         'max_age' => 'integer',
+        'min_term' => 'integer',
+        'max_term' => 'integer',
     ];
 
     public static function boot()
@@ -39,5 +41,10 @@ class Partner extends Model
     public function clicks()
     {
         return $this->hasMany(Click::class);
+    }
+
+    public function getUrlAttribute()
+    {
+        return url('partners/' . $this->attributes['hash']);
     }
 }

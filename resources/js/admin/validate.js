@@ -31,6 +31,18 @@ extend('is-unique-slug', {
     params: ['table', 'column', 'ignore'],
     message: () => 'Такой идентификатор уже существует',
 })
+extend('is-unique-message-key', {
+    validate(value, { ignore }) {
+        return new Promise(resolve => {
+            axios.post('/api/validate/is-unique-message-key', {
+                ignore,
+                value,
+            }).then(({ data }) => resolve(data.result))
+        })
+    },
+    params: ['ignore'],
+    message: () => 'Такой ключ уже существует',
+})
 
 Vue.component('ValidationProvider', ValidationProvider)
 Vue.component('ValidationObserver', ValidationObserver)

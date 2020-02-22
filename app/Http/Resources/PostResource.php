@@ -28,8 +28,6 @@ class PostResource extends JsonResource
             'updated_at' => $this->resource->updated_at,
             'robots_noindex' => $this->resource->robots_noindex,
             'robots_nofollow' => $this->resource->robots_nofollow,
-            'category_id' => $this->resource->category_id,
-            'category' => $this->resource->category,
         ];
     }
 }

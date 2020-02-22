@@ -31265,3 +31265,7 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+.shape-container {
+  pointer-events: none;
+}

@@ -28,6 +28,7 @@
             return {
                 menu: [
                     { route: 'settingsScripts', title: 'Скрипты' },
+                    { route: 'settingsSocial', title: 'Социальные сети' },
                 ],
             }
         },

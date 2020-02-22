@@ -38,7 +38,6 @@ class PostsController extends Controller
         $post->seo_keywords = $request->seo_keywords;
         $post->robots_noindex = $request->robots_noindex;
         $post->robots_nofollow = $request->robots_nofollow;
-        $post->category_id = $request->category_id;
         $post->save();
 
         return new PostResource($post);
@@ -70,7 +69,6 @@ class PostsController extends Controller
         $post->seo_keywords = $request->seo_keywords;
         $post->robots_noindex = $request->robots_noindex;
         $post->robots_nofollow = $request->robots_nofollow;
-        $post->category_id = $request->category_id;
         $post->save();
 
         return new PostResource($post);
