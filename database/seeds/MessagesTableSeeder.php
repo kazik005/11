@@ -58,6 +58,9 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:info-title', 'Информация');
         $this->message('footer:partners', 'Банки');
         $this->message('footer:faq', 'FAQ');
+
+        $this->message('404-page:title', 'Страница не найдена');
+        $this->message('404-page:return-home', 'Вернуться домой?');
     }
 
     protected function message($key, $message)

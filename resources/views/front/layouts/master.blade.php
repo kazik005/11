@@ -6,14 +6,13 @@
         <meta name="author" content="VPN Beaver">
         @yield('meta')
 
-        <link rel="icon" href="{{ asset('assets/images/favicon.png') }}" type="image/png">
+        <link rel="icon" href="{{ asset('assets/images/brand/favicon.png') }}" type="image/png">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Shadows+Into+Light">
         <link rel="stylesheet" href="{{ asset('assets/css/front.css') }}">
+
+        {!! \App\Setting::get('head_append') !!}
     </head>
-
     <body class="bg-dark bg-noise">
-        {!! \App\Setting::get('body_prepend') !!}
-
         @yield('main')
 
         <script src="{{ asset('assets/js/front.js') }}"></script>

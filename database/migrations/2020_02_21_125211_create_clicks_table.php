@@ -15,9 +15,10 @@ class CreateClicksTable extends Migration
     {
         Schema::create('clicks', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('partner_id')->nullable();
+            $table->integer('partner_id');
             $table->string('ip')->nullable();
-            $table->string('user_agent')->nullable();
+            $table->text('user_agent')->nullable();
+            $table->text('referer')->nullable();
             $table->timestamps();
         });
     }

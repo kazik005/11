@@ -15,5 +15,6 @@ Route::get('/admin', 'AdminController@index');
 Route::get('/admin/{slug}', 'AdminController@index')->where('slug', '.+');
 
 Route::get('/', 'PagesController@home');
+Route::get('/c/{hash}', 'StatController@click');
 Route::get('/blog/{slug}', 'BlogController@post');
 Route::get('/{slug}', 'PagesController@show');

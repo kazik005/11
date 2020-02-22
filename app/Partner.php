@@ -45,6 +45,6 @@ class Partner extends Model
 
     public function getUrlAttribute()
     {
-        return url('partners/' . $this->attributes['hash']);
+        return url('c/' . $this->attributes['hash']);
     }
 }
