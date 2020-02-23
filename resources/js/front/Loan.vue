@@ -1,32 +1,8 @@
 <template>
     <div>
         <div class="row">
-            <div class="col-lg-6">
-                <div class="h5 text-center filter-header">
-                    <span class="filter-header-placeholder text-muted">Сумма микрозайма</span>
-                    <template v-if="amountFilter !== null">
-                        {{ amountFilter | currency }}
-                    </template>
-                </div>
-                <input type="range" class="custom-range" v-model="amountStep" min="0" :max="amountSteps.length - 1" step="1">
-                <div class="d-flex mb-5">
-                    <span class="text-muted small">{{ minAmount | currency }}</span>
-                    <span class="text-muted small ml-auto">{{ maxAmount | currency }}</span>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="h5 text-center filter-header">
-                    <span class="filter-header-placeholder text-muted">Срок микрозайма</span>
-                    <template v-if="termFilter !== null">
-                        {{ termFilter | days }}
-                    </template>
-                </div>
-                <input type="range" class="custom-range" v-model="termStep" min="0" :max="termSteps.length - 1" step="1">
-                <div class="d-flex mb-5">
-                    <span class="text-muted small">{{ minTerm | days }}</span>
-                    <span class="text-muted small ml-auto">{{ maxTerm | days }}</span>
-                </div>
-            </div>
+            <currency-range class="col-lg-6" placeholder="Сумма микрозайма" v-model="amountFilter" :min="minAmount" :max="maxAmount"></currency-range>
+            <term-range class="col-lg-6" placeholder="Срок микрозайма" v-model="termFilter" :min="minTerm" :max="maxTerm"></term-range>
         </div>
         <div class="table-responsive">
             <table class="table table-cards align-items-center">
@@ -54,75 +30,29 @@
     </div>
 </template>
 
-<style>
-    .filter-header {
-        height: 26px;
-        display: block;
-        position: relative;
-    }
-    .filter-header-placeholder {
-        position: absolute;
-        left: 0;
-    }
-</style>
-
 <script>
     import axios from 'axios'
     import plural from 'plural-ru'
+    import CurrencyRange from './components/CurrencyRange'
+    import TermRange from './components/TermRange'
 
     export default {
+        components: {
+            CurrencyRange,
+            TermRange,
+        },
         data() {
             return {
                 partners: [],
-                amountStep: null,
                 amountFilter: null,
-                termStep: null,
                 termFilter: null,
             }
-        },
-        filters: {
-            currency(value) {
-                return value.toLocaleString() + ' ₽'
-            },
-            days(term) {
-                let years = 0;
-                let weeks = 0;
-                let days = 0;
-                if (term >= 365) {
-                    years = Math.floor(term / 365);
-                    term = term - years * 365
-                }
-                if (term >= 7) {
-                    weeks = Math.floor(term / 7)
-                    term = term - weeks * 7
-                }
-                days = term
-                let result = '';
-                if (years > 0) {
-                    result += plural(years, '%d год', ' %d года', '%d лет') + ' '
-                }
-                if (weeks > 0) {
-                    result += plural(weeks, '%d неделя', ' %d недели', '%d недель') + ' '
-                }
-                if (days > 0) {
-                    result += plural(days, '%d день', ' %d дня', '%d дней') + ' '
-                }
-                return result.trim()
-            },
-        },
-        watch: {
-            amountStep(step) {
-                this.amountFilter = this.amountSteps[Number(step)]
-            },
-            termStep(step) {
-                this.termFilter = this.termSteps[Number(step)]
-            },
         },
         mounted() {
             axios.post('/ajax/partners', {
                 type: 'loan'
             }).then(({ data }) => {
-                this.partners = data
+                this.partners = data.data
             })
         },
         computed: {
@@ -140,52 +70,6 @@
                 for(let partner of this.partners) {
                     if (result == null || partner.max > result) {
                         result = partner.max
-                    }
-                }
-                return result
-            },
-            amountSteps() {
-                let lastStep = this.minAmount;
-                let result = [lastStep];
-                while(true) {
-                    if (lastStep < 1000) {
-                        lastStep += 100;
-                    } else if (lastStep < 10000) {
-                        lastStep += 1000;
-                    } else if (lastStep < 100000) {
-                        lastStep += 10000;
-                    } else if (lastStep < 1000000) {
-                        lastStep += 100000;
-                    } else {
-                        lastStep += 500000;
-                    }
-                    if (lastStep > this.maxAmount) {
-                        if (result[result.length - 1] < this.maxAmount) {
-                            result.push(this.maxAmount)
-                        }
-                        break
-                    } else {
-                        result.push(lastStep);
-                    }
-                }
-                return result
-            },
-            termSteps() {
-                let lastStep = this.minTerm;
-                let result = [lastStep];
-                while(true) {
-                    if (lastStep < 28) {
-                        lastStep += 1;
-                    } else {
-                        lastStep += 7;
-                    }
-                    if (lastStep > this.maxTerm) {
-                        if (result[result.length - 1] < this.maxTerm) {
-                            result.push(this.maxTerm)
-                        }
-                        break
-                    } else {
-                        result.push(lastStep);
                     }
                 }
                 return result

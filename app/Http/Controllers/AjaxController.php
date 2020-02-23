@@ -7,6 +7,7 @@ use App\PaymentSystem;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use App\Http\Resources\PartnerResource;
 
 class AjaxController extends Controller
 {
@@ -16,21 +17,9 @@ class AjaxController extends Controller
             'type' => ['required', 'string', Rule::in([Partner::TYPE_LOAN, Partner::TYPE_CARD, Partner::TYPE_CASH, Partner::TYPE_REFINANCE])],
         ]);
 
-        return Partner::query()
+        return PartnerResource::collection(Partner::query()
             ->where('type', $request->type)
-            ->get([
-                'id',
-                'name',
-                'image',
-                'rate',
-                'min',
-                'max',
-                'min_age',
-                'max_age',
-                'min_term',
-                'max_term',
-                'hash',
-            ]);
+            ->get());
     }
 
     public function paymentSystems()
