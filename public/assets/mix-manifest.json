@@ -1,3 +1,7 @@
 {
-    "/js/loan.js": "/js/loan.js"
+    "/js/admin.js": "/js/admin.js",
+    "/css/front.css": "/css/front.css",
+    "/css/admin.css": "/css/admin.css",
+    "/js/loan.js": "/js/loan.js",
+    "/js/front.js": "/js/front.js"
 }

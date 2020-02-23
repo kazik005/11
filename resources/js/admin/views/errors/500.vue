@@ -1,6 +1,7 @@
 <template>
-    <div class="m-auto">
-        <h1 class="display-1 text-center text-danger">500</h1>
-        <p class="text-center text-muted">Ошибка сервера</p>
+    <div class="row justify-content-center">
+        <div class="col-lg-7 text-center">
+            <h6 class="h1 mb-5 font-weight-400 text-white">Ошибка сервера</h6>
+        </div>
     </div>
 </template>
