@@ -27,20 +27,27 @@ class LoginController extends Controller
 
     /**
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Tymon\JWTAuth\Exceptions\JWTException
      */
     public function refresh()
     {
-        return $this->success([
-            'token' => JWTAuth::refresh(),
-            'expires_in' => config('jwt.ttl') * 60 + time(),
-        ]);
+        try {
+            JWTAuth::parseToken()->authenticate();
+        } catch (\Tymon\JWTAuth\Exceptions\TokenExpiredException $e) {
+            return $this->success([
+                'token' => JWTAuth::refresh(),
+                'expires_in' => config('jwt.ttl') * 60 + time(),
+            ]);
+        }
     }
 
     /**
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Tymon\JWTAuth\Exceptions\JWTException
      */
     public function logout()
     {
+        JWTAuth::parseToken()->authenticate();
         JWTAuth::invalidate();
 
         return $this->success('Successfully logged out');

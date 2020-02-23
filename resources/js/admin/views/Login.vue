@@ -1,70 +1,80 @@
 <template>
-    <div class="login-page">
-        <b-card class="login m-auto">
-            <img src="/assets/images/brand/favicon.png" class="login-logo">
-            <validation-observer v-slot="{ handleSubmit }">
-                <form @submit.prevent.stop="handleSubmit(submit)">
-                    <validation-provider rules="required|email" v-slot="{ errors }">
-                        <b-form-group
-                                label="Email"
-                                label-for="email"
-                                :invalid-feedback="errors.length ? errors[0] : null"
-                                :state="errors.length ? false : null"
-                        >
-                            <b-form-input id="email"
-                                          v-model="form.email"
-                                          name="email"
-                                          type="email"
-                                          :state="errors.length ? false : null"
-                            ></b-form-input>
-                        </b-form-group>
-                    </validation-provider>
+    <div class="main-content">
+        <div class="container h-100vh d-flex align-items-center">
+            <div class="col">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5 col-xl-4">
+                        <div>
+                            <div class="mb-5 text-center">
+                                <h6 class="h3">Вход</h6>
+                                <p class="text-muted mb-0">Войдите в свой аккаунт для продолжения.</p>
+                            </div>
+                            <span class="clearfix"></span>
+                            <validation-observer v-slot="{ handleSubmit }">
+                                <form @submit.prevent.stop="handleSubmit(submit)" autocomplete="off">
+                                    <input id="username" style="display:none" type="text" name="fakeusernameremembered">
+                                    <input id="password" style="display:none" type="password" name="fakepasswordremembered">
 
-                    <validation-provider rules="required" v-slot="{ errors }">
-                        <b-form-group
-                                label="Пароль"
-                                label-for="password"
-                                :invalid-feedback="errors.length ? errors[0] : null"
-                                :state="errors.length ? false : null"
-                        >
-                            <b-form-input id="password"
-                                          v-model="form.password"
-                                          name="password"
-                                          type="password"
-                                          :state="errors.length ? false : null"
-                            ></b-form-input>
-                        </b-form-group>
-                    </validation-provider>
+                                    <validation-provider rules="required|email" v-slot="{ errors }">
+                                        <b-form-group
+                                                label="Email"
+                                                label-for="real-username"
+                                                :invalid-feedback="errors.length ? errors[0] : null"
+                                                :state="errors.length ? false : null"
+                                        >
+                                            <b-input-group class="input-group-merge">
+                                                <b-input-group-prepend>
+                                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                                </b-input-group-prepend>
+                                                <b-form-input id="real-username"
+                                                              v-model="form.email"
+                                                              name="real-username"
+                                                              autocomplete="nope"
+                                                              type="email"
+                                                              placeholder="name@example.com"
+                                                              :state="errors.length ? false : null"
+                                                ></b-form-input>
+                                            </b-input-group>
+                                        </b-form-group>
+                                    </validation-provider>
 
-                    <b-button variant="primary" type="submit">Войти</b-button>
-                </form>
-            </validation-observer>
-        </b-card>
+                                    <validation-provider rules="required" v-slot="{ errors }">
+                                        <b-form-group
+                                                label="Пароль"
+                                                label-for="real-password"
+                                                :invalid-feedback="errors.length ? errors[0] : null"
+                                                :state="errors.length ? false : null"
+                                        >
+                                            <b-input-group class="input-group-merge">
+                                                <b-input-group-prepend>
+                                                    <span class="input-group-text"><i class="fas fa-key"></i></span>
+                                                </b-input-group-prepend>
+                                                <b-form-input id="real-password"
+                                                              v-model="form.password"
+                                                              name="real-password"
+                                                              :type="passwordType"
+                                                              autocomplete="new-password"
+                                                              placeholder="Пароль"
+                                                              :state="errors.length ? false : null"
+                                                ></b-form-input>
+                                                <b-input-group-append>
+                                                    <span class="input-group-text" style="cursor:pointer" @click.prevent.stop="passwordType = passwordType == 'password' ? 'text' : 'password'">
+                                                        <i :class="'fas fa-eye' + (passwordType != 'password' ? '-slash' : '')"></i>
+                                                    </span>
+                                                </b-input-group-append>
+                                            </b-input-group>
+                                        </b-form-group>
+                                    </validation-provider>
+                                    <b-button variant="primary" block type="submit" class="mt-4">Войти</b-button>
+                                </form>
+                            </validation-observer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
-
-<style>
-    .login-page {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-    }
-    .login {
-        max-width: 500px;
-        margin: auto;
-        width: 100%;
-    }
-    .login-logo {
-        max-width: 150px;
-        height: auto;
-        border: 1px solid #dce6f7;
-        border-radius: 50%;
-        margin-left: auto;
-        margin-top: -100px;
-        display: block;
-        margin-right: auto;
-    }
-</style>
 
 <script>
     import Alert from '../Alert'
@@ -78,7 +88,7 @@
             })
         },
         metaInfo: {
-            title: 'Вход - VPN',
+            title: 'Вход',
         },
         data() {
             return {
@@ -86,6 +96,7 @@
                     email: null,
                     password: null,
                 },
+                passwordType: 'password',
             }
         },
         methods: {

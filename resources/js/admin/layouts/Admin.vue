@@ -10,6 +10,9 @@
                             {{ item.title }}
                         </b-nav-item>
                     </b-navbar-nav>
+                    <b-navbar-nav class="ml-auto">
+                        <b-nav-item @click.prevent.stop="logout">Выход</b-nav-item>
+                    </b-navbar-nav>
                 </b-collapse>
             </b-container>
         </b-navbar>
@@ -96,7 +99,14 @@
                 }
 
                 return false;
-            }
+            },
+            logout() {
+                this.$store.dispatch('auth/logout').then(() => {
+                    this.$router.push({
+                        name: 'login'
+                    })
+                })
+            },
         }
     }
 </script>
