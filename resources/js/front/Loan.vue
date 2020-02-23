@@ -35,9 +35,6 @@
                         <tr :key="partner.id">
                             <th><img alt="Image placeholder" :src="partner.image"></th>
                             <td>
-                                <div class="h4 m-0" v-text="partner.name"></div>
-                            </td>
-                            <td>
                                 <div class="text-muted" v-text="amount(partner)"></div>
                                 <div class="text-muted" v-text="rate(partner)"></div>
                             </td>
