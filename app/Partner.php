@@ -18,7 +18,13 @@ class Partner extends Model
         'max_age' => 'integer',
         'min_term' => 'integer',
         'max_term' => 'integer',
+        'grace_period' => 'integer',
     ];
+
+    const TYPE_CASH = 'cash';
+    const TYPE_LOAN = 'loan';
+    const TYPE_CARD = 'card';
+    const TYPE_REFINANCE = 'refinance';
 
     public static function boot()
     {
@@ -46,5 +52,10 @@ class Partner extends Model
     public function getUrlAttribute()
     {
         return url('c/' . $this->attributes['hash']);
+    }
+
+    public function paymentSystems()
+    {
+        return $this->belongsToMany(PaymentSystem::class, 'partner_payment_systems');
     }
 }

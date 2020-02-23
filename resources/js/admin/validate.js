@@ -31,16 +31,18 @@ extend('is-unique-slug', {
     params: ['table', 'column', 'ignore'],
     message: () => 'Такой идентификатор уже существует',
 })
-extend('is-unique-message-key', {
-    validate(value, { ignore }) {
+extend('is-unique', {
+    validate(value, { table, column, ignore }) {
         return new Promise(resolve => {
-            axios.post('/api/validate/is-unique-message-key', {
+            axios.post('/api/validate/is-unique', {
+                table,
+                column,
                 ignore,
                 value,
             }).then(({ data }) => resolve(data.result))
         })
     },
-    params: ['ignore'],
+    params: ['table', 'column', 'ignore'],
     message: () => 'Такой ключ уже существует',
 })
 

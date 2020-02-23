@@ -27,7 +27,7 @@ class UploadsController extends Controller
                 break;
 
             case 'partner':
-                $img->resize(200, 200);
+                $img->resize(143, 59);
                 break;
         }
 

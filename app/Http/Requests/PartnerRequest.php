@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Partner;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Class PartnerRequest
  * @package App\Http\Requests
+ * @property-read string $type
  * @property-read string $name
  * @property-read string $image
  * @property-read float $rate
@@ -17,6 +20,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read null|int $min_term
  * @property-read null|int $max_term
  * @property-read string $link
+ * @property-read null|int $grace_period
+ * @property-read int[] $payment_systems
  */
 class PartnerRequest extends FormRequest
 {
@@ -38,6 +43,8 @@ class PartnerRequest extends FormRequest
     public function rules()
     {
         return [
+            'type' => ['required', 'string', Rule::in([Partner::TYPE_REFINANCE, Partner::TYPE_LOAN, Partner::TYPE_CASH, Partner::TYPE_CARD])],
+            'grace_period' => 'nullable|integer|min:0',
             'name' => 'required|string',
             'image' => 'required|string',
             'rate' => 'required|numeric|between:0.00,99.99',
@@ -48,6 +55,8 @@ class PartnerRequest extends FormRequest
             'link' => 'required|string',
             'min_term' => 'nullable|integer|min:0',
             'max_term' => 'nullable|integer|min:0',
+            'payment_systems' => 'array',
+            'payment_systems.*' => 'integer|exists:payment_systems,id',
         ];
     }
 }

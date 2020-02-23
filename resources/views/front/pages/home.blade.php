@@ -35,13 +35,11 @@
                                 {{ \App\Message::get('navbar:home') }}
                             </a>
                         </li>
-                        @if(count($partners) > 0)
-                            <li class="nav-item">
-                                <a class="nav-link" href="#sct-partners" data-scroll-to="">
-                                    {{ \App\Message::get('navbar:partners') }}
-                                </a>
-                            </li>
-                        @endif
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('loan') }}" data-scroll-to="">
+                                {{ \App\Message::get('navbar:loan') }}
+                            </a>
+                        </li>
                         @if(count($reviews) > 0)
                             <li class="nav-item">
                                 <a class="nav-link" href="#sct-reviews" data-scroll-to="">
@@ -78,11 +76,9 @@
                             <div class="py-lg-5 text-center">
                                 <h2 class="h1 text-white mb-3">{{ App\Message::get('call-to-action:title') }}</h2>
                                 <p class="lead lh-180 text-white">{{ App\Message::get('call-to-action:text') }}</p>
-                                @if(count($partners) > 0)
-                                    <a href="#sct-partners" class="btn btn-white btn-icon rounded-pill hover-translate-y-n3 mt-5">
-                                        {{ App\Message::get('call-to-action:button') }}
-                                    </a>
-                                @endif
+                                <a href="#sct-calculator" class="btn btn-white btn-icon rounded-pill hover-translate-y-n3 mt-5">
+                                    {{ App\Message::get('call-to-action:button') }}
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -108,77 +104,6 @@
                 </div>
             </div>
         </section>
-
-        @if(count($partners) > 0)
-            <section class="slice slice-lg" id="sct-partners">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <div class="table-responsive-lg">
-                                <table class="table table-hover table-scale--hover table-cards align-items-center">
-                                    <tbody>
-                                    @foreach($partners as $partner)
-                                        <tr>
-                                            <th scope="row">
-                                                <a href="{{ $partner->url }}" class="media align-items-center">
-                                                    <img alt="Image placeholder" src="{{ $partner->image }}" style="width: 80px;">
-                                                    <div class="media-body ml-4">
-                                                        <div class="h5 mb-0">{{ $partner->name }}</div>
-                                                    </div>
-                                                </a>
-                                            </th>
-                                            <th>
-                                                <a href="{{ $partner->url }}" class="h3">
-                                                    {{ $partner->rate }}%
-                                                </a>
-                                            </th>
-                                            <td>
-                                                <a href="{{ $partner->url }}">
-                                                    <div class="h6">
-                                                        {{ App\Message::get('partners:amount') }}
-                                                        {{ App\Message::get('partners:amount-from') }}
-                                                        {{ $partner->min }}
-                                                        {{ App\Message::get('partners:amount-suffix') }}
-                                                        {{ App\Message::get('partners:amount-to') }}
-                                                        {{ $partner->max }}
-                                                        {{ App\Message::get('partners:amount-suffix') }}
-                                                    </div>
-                                                    @if($partner->min_age || $partner->max_age)
-                                                        <div class="h6">
-                                                            {{ App\Message::get('partners:age') }}
-                                                            @if($partner->min_age)
-                                                                {{ App\Message::get('partners:age-from') }}
-                                                                {{ $partner->min_age }}
-                                                            @endif
-                                                            @if($partner->max_age)
-                                                                {{ App\Message::get('partners:age-to') }}
-                                                                {{ $partner->max_age }}
-                                                            @endif
-                                                        </div>
-                                                    @endif
-                                                </a>
-                                            </td>
-                                            <td class="text-right">
-                                                <a href="{{ $partner->url }}" class="btn btn-primary mr-3">
-                                                    {{ App\Message::get('partners:go') }}
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        <tr class="table-divider"></tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="text-center mt-5">
-                                <a href="{{ url('partners') }}">
-                                    {{ App\Message::get('partners:see-all') }}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        @endif
 
         @if(count($reviews) > 0)
             <section class="slice slice-lg" id="sct-reviews">

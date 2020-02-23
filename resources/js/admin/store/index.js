@@ -8,6 +8,7 @@ import reviews from './reviews'
 import settings from './settings'
 import partners from './partners'
 import messages from './messages'
+import paymentSystems from './paymentSystems';
 
 Vue.use(Vuex)
 
@@ -21,5 +22,6 @@ export default new Vuex.Store({
         settings,
         partners,
         messages,
+        paymentSystems,
     }
 })

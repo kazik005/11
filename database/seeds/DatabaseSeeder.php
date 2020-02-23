@@ -14,6 +14,10 @@ class DatabaseSeeder extends Seeder
         $this->call(UsersTableSeeder::class);
         $this->call(PagesTableSeeder::class);
         $this->call(MessagesTableSeeder::class);
+        $this->call(FaqTableSeeder::class);
+        $this->call(ReviewsTableSeeder::class);
+        $this->call(PaymentSystemsTableSeeder::class);
+        $this->call(PartnersTableSeeder::class);
         $this->call(DummySeeder::class);
     }
 }

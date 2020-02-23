@@ -23,15 +23,17 @@ class ValidationController extends Controller
         return $this->result((new SlugUniqueRule($request->table, $request->column, $request->ignore))->passes('__NONE__', $request->value));
     }
 
-    public function isUniqueMessageKey(Request $request)
+    public function isUnique(Request $request)
     {
         $this->validate($request, [
+            'table' => 'required|string|in:messages,payment_systems',
+            'column' => 'required|string|in:key,slug',
             'ignore' => 'nullable|integer',
             'value' => 'nullable|string',
         ]);
 
-        return $this->result(Message::query()
-                ->where('key', $request->value)
+        return $this->result(DB::table($request->table)
+                ->where($request->column, $request->value)
                 ->when($request->has('ignore'), function($query) use($request) {
                     return $query->where('id', '!=', $request->ignore);
                 })

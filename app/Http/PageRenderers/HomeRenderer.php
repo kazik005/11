@@ -27,11 +27,6 @@ class HomeRenderer extends AbstractPageRenderer
                 ->inRandomOrder()
                 ->limit(6)
                 ->get(),
-            'partners' => Partner::query()
-                ->orderBy('id', 'asc')
-                ->inRandomOrder()
-                ->limit(5)
-                ->get(),
         ]);
     }
 }

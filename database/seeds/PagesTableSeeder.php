@@ -16,10 +16,33 @@ class PagesTableSeeder extends Seeder
     {
         $this->page('Главная страница', '/', false, \App\Http\PageRenderers\HomeRenderer::class);
         $this->page('Блог', '/blog', false, \App\Http\PageRenderers\BlogRenderer::class);
-        $this->page('Кредитные организации', '/partners', true, \App\Http\PageRenderers\PartnersRenderer::class);
-        $this->page('FAQ', '/faq', true, \App\Http\PageRenderers\FaqRenderer::class);
-        $this->page('Отзывы', '/reviews', true, \App\Http\PageRenderers\ReviewsRenderer::class);
-        $this->page('О нас', '/about');
+        $this->page('Микрозаймы', '/loan', true, \App\Http\PageRenderers\LoanRenderer::class, function(Page $page) {
+            $page->content = <<<EOT
+<p>Наша уникальная система поможет вам подобрать наиболее подходящую организацию для заёма.</p>
+EOT;
+        });
+        $this->page('FAQ', '/faq', true, \App\Http\PageRenderers\FaqRenderer::class, function(Page $page) {
+            $page->content = <<<EOT
+<p>Здесь собраны все часто задаваемые вопросы наших пользователей, мы постарались на них ответить. Если у вас есть какие то вопросы ознакомтесь с эти списком
+быть может ваш вопрос здесь есть.</p>
+EOT;
+        });
+        $this->page('Отзывы', '/reviews', true, \App\Http\PageRenderers\ReviewsRenderer::class, function(Page $page) {
+            $page->content = <<<EOT
+<p>Здесь собраны отзывы пользователей нашего сервиса.</p>
+EOT;
+        });
+        $this->page('О нас', '/about', true, null, function(Page $page) {
+            $page->content = <<<EOT
+<p>Наш сервис помогаем подобрать кредитную огранизацию, помогает сравнить процентные ставки и сроки кредитования.</p>
+<p>Невкоем случае нельзя вестись на первую попавшуюся МФО, это могут оказаться машинники. Мы проверяем все кредитные организации перед
+добавление на сайт, дабы максимально обезопасить нашего пользователя.</p>
+<p>Наш уникальный <a href="/calculator">калькулятор</a> поможет вам выбрать организацию с подходящей суммой кредитования и сроками, а так 
+же сравнить несколько и выбрать организацию с минимальной процентной ставкой.</p>
+<p>Стоит реально оценивать свои силы и сроки, иначе можно легко влезть в долговую яму. Важно вовремя делать выплаты по кредиту
+иначе это может гразить штрафными санкциями.</p>
+EOT;
+        });
     }
 
     /**
@@ -27,8 +50,9 @@ class PagesTableSeeder extends Seeder
      * @param string $slug
      * @param bool [$hasContent]
      * @param string [$renderer]
+     * @param callable [$callback]
      */
-    protected function page($title, $slug, $hasContent = true, $renderer = null)
+    protected function page($title, $slug, $hasContent = true, $renderer = null, $callback = null)
     {
         $page = new Page;
         $page->title = $title;
@@ -38,6 +62,9 @@ class PagesTableSeeder extends Seeder
         $page->slug = $slug;
         if ($renderer !== null) {
             $page->renderer = $renderer;
+        }
+        if (is_callable($callback)) {
+            $callback($page);
         }
         $page->save();
     }

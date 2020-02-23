@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PartnerRequest;
 use App\Http\Resources\PartnerResource;
+use Illuminate\Support\Facades\DB;
 
 class PartnersController extends Controller
 {
@@ -37,7 +38,18 @@ class PartnersController extends Controller
         $partner->min_term = $request->min_term;
         $partner->max_term = $request->max_term;
         $partner->link = $request->link;
+        $partner->type = $request->type;
+        $partner->grace_period = $request->grace_period;
         $partner->save();
+
+        if (is_array($request->payment_systems)) {
+            DB::table('partner_payment_systems')->insert(array_map(function($paymentSystemId) use($partner) {
+                return [
+                    'partner_id' => $partner->id,
+                    'payment_system_id' => $paymentSystemId,
+                ];
+            }, $request->payment_systems));
+        }
 
         return new PartnerResource($partner);
     }
@@ -68,7 +80,20 @@ class PartnersController extends Controller
         $partner->min_term = $request->min_term;
         $partner->max_term = $request->max_term;
         $partner->link = $request->link;
+        $partner->type = $request->type;
+        $partner->grace_period = $request->grace_period;
         $partner->save();
+
+        DB::table('partner_payment_systems')->where('partner_id', $partner->id)->delete();
+
+        if (is_array($request->payment_systems)) {
+            DB::table('partner_payment_systems')->insert(array_map(function($paymentSystemId) use($partner) {
+                return [
+                    'partner_id' => $partner->id,
+                    'payment_system_id' => $paymentSystemId,
+                ];
+            }, $request->payment_systems));
+        }
 
         return new PartnerResource($partner);
     }

@@ -10,6 +10,7 @@ import Faq from './views/Faq.vue'
 import Reviews from './views/Reviews.vue'
 import Messages from './views/Messages'
 import Partners from './views/Partners'
+import PaymentSystems from './views/PaymentSystems';
 import SettingsScripts from './views/settings/Scripts'
 import SettingsSocial from './views/settings/Social'
 import Error403 from './views/errors/403'
@@ -60,6 +61,11 @@ const router = new Router({
                     path: 'partners',
                     component: Partners,
                     name: 'partners',
+                },
+                {
+                    path: 'paymentSystems',
+                    component: PaymentSystems,
+                    name: 'paymentSystems',
                 },
                 {
                     path: 'settings',

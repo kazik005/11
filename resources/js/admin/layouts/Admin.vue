@@ -71,6 +71,10 @@
                         title: 'Партнёры',
                     },
                     {
+                        route: 'paymentSystems',
+                        title: 'Способы оплаты',
+                    },
+                    {
                         route: 'messages',
                         title: 'Строки',
                     },

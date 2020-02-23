@@ -24,7 +24,7 @@ Route::prefix('auth')->group(function() {
 });
 
 Route::post('validate/is-unique-slug', 'ValidationController@isUniqueSlug')->name('validate.is-unique-slug');
-Route::post('validate/is-unique-message-key', 'ValidationController@isUniqueMessageKey')->name('validate.is-unique-message-key');
+Route::post('validate/is-unique', 'ValidationController@isUnique')->name('validate.is-unique');
 
 Route::middleware('admin')->group(function() {
     Route::apiResource('pages', 'PagesController');
@@ -33,6 +33,8 @@ Route::middleware('admin')->group(function() {
     Route::apiResource('reviews', 'ReviewsController');
     Route::apiResource('partners', 'PartnersController');
     Route::apiResource('messages', 'MessagesController');
+    Route::get('payment-systems/select', 'PaymentSystemsController@select');
+    Route::apiResource('payment-systems', 'PaymentSystemsController');
 
     Route::post('uploads/crop', 'UploadsController@crop');
 

@@ -12,7 +12,7 @@ class MessagesTableSeeder extends Seeder
     public function run()
     {
         $this->message('navbar:home', 'Главная');
-        $this->message('navbar:partners', 'Партнёры');
+        $this->message('navbar:loan', 'Микрозаймы');
         $this->message('navbar:reviews', 'Отзывы');
         $this->message('navbar:faq', 'FAQ');
         $this->message('navbar:blog', 'Блог');
@@ -22,21 +22,7 @@ class MessagesTableSeeder extends Seeder
 
         $this->message('call-to-action:title', 'Нужны деньги?');
         $this->message('call-to-action:text', 'Наш сайт поможет выбрыть вам выбрать подходящую организацию для оформления займа.');
-        $this->message('call-to-action:button', 'Сравнить');
-
-        $this->message('partners:see-all', 'Посмотреть всех');
-        $this->message('partners:go', 'Перейти');
-        $this->message('partners:amount', 'Сумма');
-        $this->message('partners:amount-from', 'от');
-        $this->message('partners:amount-to', 'до');
-        $this->message('partners:amount-suffix', '₽');
-        $this->message('partners:age', 'Возраст');
-        $this->message('partners:age-from', 'от');
-        $this->message('partners:age-to', 'до');
-        $this->message('partners:term', 'Срок');
-        $this->message('partners:term-from', 'от');
-        $this->message('partners:term-to', 'до');
-        $this->message('partners:term-suffix', 'мес.');
+        $this->message('call-to-action:button', 'Подобрать МФО');
 
         $this->message('reviews:title', 'Что говорят пользователи о нас?');
         $this->message('reviews:description', 'Сотни тысяч человек используют банковские услуги каждый день. Наш сайт помогает найти лучшее предложение среди великого множества. Несколько отзывов от наших постоянных пользователей.');
@@ -56,7 +42,7 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:blog', 'Блог');
         $this->message('footer:about', 'О нас');
         $this->message('footer:info-title', 'Информация');
-        $this->message('footer:partners', 'Банки');
+        $this->message('footer:loan', 'Микрозаймы');
         $this->message('footer:faq', 'FAQ');
 
         $this->message('404-page:title', 'Страница не найдена');

@@ -1,9 +1,9 @@
 <template>
     <div class="image-input">
-        <img :src="mutatedValue" v-if="type == 'post' && mutatedValue" style="max-width:200px" class="rounded mb-3">
+        <img :src="mutatedValue" v-if="type != 'avatar' && mutatedValue" style="max-width:200px" class="rounded mb-3">
         <div class="d-flex">
             <file-input @change="onChangeFile" @error="onError" image></file-input>
-            <img :src="mutatedValue" width="100" height="100" v-if="type != 'post' && mutatedValue" class="image-input-preview">
+            <img :src="mutatedValue" width="100" height="100" v-if="type == 'avatar' && mutatedValue" class="image-input-preview">
         </div>
         <p class="invalid-feedback d-block text-danger" v-if="mutatedError" v-text="mutatedError"></p>
 
@@ -101,6 +101,9 @@
             aspectRatio() {
                 if (this.type == 'post') {
                     return 800 / 600
+                }
+                if (this.type == 'partner') {
+                    return 143 / 59
                 }
                 return 1
             }

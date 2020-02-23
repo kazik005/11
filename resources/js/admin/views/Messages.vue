@@ -62,7 +62,7 @@
                     </template>
                 </template>
 
-                <validation-provider :rules="'required|is-unique-message-key' + (modalType == 'create' ? '' : ':' + modalItem.id)" v-slot="{ errors }">
+                <validation-provider :rules="'required|is-unique:messages,key' + (modalType == 'create' ? '' : ',' + modalItem.id)" v-slot="{ errors }">
                     <b-form-group
                             label="Ключ"
                             label-for="key"
@@ -143,7 +143,7 @@
         components: {Icon},
         filters: {dateTime, maxLength, lower},
         metaInfo: {
-            title: 'Локализация - VPN',
+            title: 'Строки',
         },
         data() {
             return {

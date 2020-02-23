@@ -16,6 +16,8 @@ class PartnerResource extends JsonResource
     {
         return [
             'id' => $this->resource->id,
+            'type' => $this->resource->type,
+            'grace_period' => $this->resource->grace_period,
             'name' => $this->resource->name,
             'image' => $this->resource->image,
             'rate' => $this->resource->rate,
@@ -30,6 +32,7 @@ class PartnerResource extends JsonResource
             'updated_at' => $this->resource->updated_at,
             'min_term' => $this->resource->min_term,
             'max_term' => $this->resource->max_term,
+            'payment_systems' => $this->resource->paymentSystems()->get(['payment_systems.id'])->pluck('id'),
         ];
     }
 }

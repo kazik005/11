@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
+use App\Partner;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreatePartnersTable extends Migration
 {
@@ -15,6 +16,7 @@ class CreatePartnersTable extends Migration
     {
         Schema::create('partners', function (Blueprint $table) {
             $table->increments('id');
+            $table->enum('type', [Partner::TYPE_CARD, Partner::TYPE_CASH, Partner::TYPE_LOAN, Partner::TYPE_REFINANCE]);
             $table->string('name');
             $table->string('image');
             $table->double('rate');
@@ -22,9 +24,10 @@ class CreatePartnersTable extends Migration
             $table->integer('max')->unsigned();
             $table->integer('min_age')->unsigned()->nullable();
             $table->integer('max_age')->unsigned()->nullable();
-            $table->integer('min_term')->unique()->nullable();
-            $table->integer('max_term')->unique()->nullable();
+            $table->integer('min_term')->unsigned()->nullable();
+            $table->integer('max_term')->unsigned()->nullable();
             $table->string('link');
+            $table->integer('grace_period')->unsigned()->nullable();
             $table->string('hash')->unique();
             $table->timestamps();
         });

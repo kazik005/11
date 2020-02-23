@@ -72,6 +72,23 @@
 
                 <validation-provider rules="required" v-slot="{ errors }">
                     <b-form-group
+                            label="Тип"
+                            label-for="type"
+                            :invalid-feedback="errors.length ? errors[0] : null"
+                            :state="errors.length ? false : null"
+                    >
+                        <custom-select
+                                id="type"
+                                v-model="modalItem.type"
+                                name="type"
+                                placeholder="Выберите тип"
+                                :options="typeOptions"
+                        ></custom-select>
+                    </b-form-group>
+                </validation-provider>
+
+                <validation-provider rules="required" v-slot="{ errors }">
+                    <b-form-group
                             label="Название"
                             label-for="name"
                             :invalid-feedback="errors.length ? errors[0] : null"
@@ -189,6 +206,14 @@
                     </div>
                 </div>
 
+                <b-form-group v-if="modalItem.type == 'card'" label="Льготный периуд" label-for="grace_period">
+                    <vue-number-input v-model="modalItem.grace_period"
+                                      :attrs="{id: 'grace_period', name: 'grace_period'}"
+                                      :min="0"
+                                      controls
+                    ></vue-number-input>
+                </b-form-group>
+
                 <validation-provider rules="required" v-slot="{ errors }">
                     <b-form-group
                             label="Ссылка"
@@ -204,6 +229,18 @@
                         ></b-form-input>
                     </b-form-group>
                 </validation-provider>
+
+                <b-form-group label="Способы получения денег" label-for="payment_systems">
+                    <custom-select
+                            :multiple="true"
+                            id="payment_systems"
+                            v-model="modalItem.payment_systems"
+                            name="payment_systems"
+                            :options="paymentSystemsOptions"
+                            :loading="loadingPaymentSystems"
+                            placeholder="Выберите способы получения денег"
+                    ></custom-select>
+                </b-form-group>
 
                 <template v-slot:modal-footer="{ ok, cancel, hide }">
                     <b-button variant="secondary" @click.prevent.stop="hide()">
@@ -244,9 +281,11 @@
     import { PercentInput } from 'vue-percent-input'
     import ImageInput from '../components/ImageInput'
     import VueNumberInput from '@chenfengyuan/vue-number-input'
+    import axios from 'axios'
+    import CustomSelect from '../components/CustomSelect'
 
     export default {
-        components: {Icon, ImageInput, PercentInput, VueNumberInput},
+        components: {Icon, ImageInput, PercentInput, VueNumberInput, CustomSelect},
         filters: {dateTime, lower},
         metaInfo: {
             title: 'Партнёры',
@@ -268,13 +307,31 @@
                     min_term: null,
                     max_term: null,
                     link: '',
+                    type: null,
+                    grace_period: null,
+                    payment_systems: [],
                 },
+                typeOptions: [
+                    { value: 'cash', text: 'Кредит наличными' },
+                    { value: 'loan', text: 'Микрозайм' },
+                    { value: 'card', text: 'Кредитная карта' },
+                    { value: 'refinance', text: 'Рефинансирование' },
+                ],
+                loadingPaymentSystems: true,
+                paymentSystemsOptions: [],
                 items: [],
                 removeModal: false,
                 toRemove: null,
             }
         },
         mounted() {
+            axios.get('/api/payment-systems/select').then(({ data }) => {
+                this.paymentSystemsOptions = data.map(el => ({
+                    value: el.id,
+                    text: el.name,
+                }))
+                this.loadingPaymentSystems = false
+            })
             this.update().then(items => {
                 if (typeof this.$route.query.action !== 'undefined') {
                     if (this.$route.query.action == 'create') {
@@ -291,6 +348,9 @@
                             min_term: null,
                             max_term: null,
                             link: '',
+                            type: null,
+                            grace_period: null,
+                            payment_systems: [],
                         }
                     } else {
                         let page = null
@@ -367,6 +427,9 @@
                     min_term: null,
                     max_term: null,
                     link: '',
+                    type: null,
+                    grace_period: null,
+                    payment_systems: [],
                 }
                 this.modalType = 'create'
                 this.modal = true
