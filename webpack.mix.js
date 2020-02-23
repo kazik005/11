@@ -2,7 +2,6 @@ let mix = require('laravel-mix');
 
 mix.setPublicPath('public/assets')
     .js('resources/js/admin/admin.js', 'js')
-/*
     .js('resources/js/front/loan.js', 'js')
     .sass('resources/scss/front.scss', 'css')
     .sass('resources/scss/admin.scss', 'css')
@@ -31,7 +30,7 @@ mix.setPublicPath('public/assets')
     ], 'public/assets/js/front.js')
     .copy('resources/img', 'public/assets/images')
     .copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/assets/webfonts');
-*/
+
 
 // Options
 
