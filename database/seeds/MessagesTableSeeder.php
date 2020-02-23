@@ -22,7 +22,6 @@ class MessagesTableSeeder extends Seeder
 
         $this->message('call-to-action:title', 'Нужны деньги?');
         $this->message('call-to-action:text', 'Наш сайт поможет выбрыть вам выбрать подходящую организацию для оформления займа.');
-        $this->message('call-to-action:button', 'Подобрать МФО');
 
         $this->message('reviews:title', 'Что говорят пользователи о нас?');
         $this->message('reviews:description', 'Сотни тысяч человек используют банковские услуги каждый день. Наш сайт помогает найти лучшее предложение среди великого множества. Несколько отзывов от наших постоянных пользователей.');
@@ -30,6 +29,7 @@ class MessagesTableSeeder extends Seeder
         $this->message('blog:title', 'Блог');
         $this->message('blog:view-all', 'Показать все');
         $this->message('blog:similar-title', 'Читайте также');
+        $this->message('blog:empty', 'Пока нет ни одной записи, подождите немного скоро что то появится.');
 
         $this->message('faq:title', 'Ваши вопросы');
         $this->message('faq:description', 'Здесь мы собрали самые частые вопросы о нашем сервисе');
@@ -44,6 +44,9 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:info-title', 'Информация');
         $this->message('footer:loan', 'Микрозаймы');
         $this->message('footer:faq', 'FAQ');
+
+        $this->message('loan:title', 'Микразаймы');
+        $this->message('loan:description', 'Нужен микрозайм? Мы поможем подобрать организацию.');
 
         $this->message('404-page:title', 'Страница не найдена');
         $this->message('404-page:return-home', 'Вернуться домой?');

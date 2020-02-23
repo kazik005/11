@@ -15,7 +15,7 @@ class PagesTableSeeder extends Seeder
     public function run()
     {
         $this->page('Главная страница', '/', false, \App\Http\PageRenderers\HomeRenderer::class);
-        $this->page('Блог', '/blog', false, \App\Http\PageRenderers\BlogRenderer::class);
+        $this->page('Блог', '/blog', true, \App\Http\PageRenderers\BlogRenderer::class);
         $this->page('Микрозаймы', '/loan', true, \App\Http\PageRenderers\LoanRenderer::class, function(Page $page) {
             $page->content = <<<EOT
 <p>Наша уникальная система поможет вам подобрать наиболее подходящую организацию для микрозайма. Введите в форме ниже необходимую сумму займа и 

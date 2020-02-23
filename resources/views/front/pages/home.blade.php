@@ -68,30 +68,79 @@
     </header>
 
     <div class="main-content">
-        <section class="slice slice-xl pb-250 bg-primary">
-            <div class="d-flex align-items-center">
-                <div class="container py-6 py-xl-9">
-                    <div class="row row-grid align-items-center justify-content-center">
-                        <div class="col-lg-6">
-                            <div class="py-lg-5 text-center">
-                                <h2 class="h1 text-white mb-3">{{ App\Message::get('call-to-action:title') }}</h2>
-                                <p class="lead lh-180 text-white">{{ App\Message::get('call-to-action:text') }}</p>
-                                <a href="{{ url('loan') }}" class="btn btn-white btn-icon rounded-pill hover-translate-y-n3 mt-5">
-                                    {{ App\Message::get('call-to-action:button') }}
-                                </a>
-                            </div>
+        <section class="slice slice-xl bg-cover bg-size--cover"
+                 data-offset-top="#header-main"
+                 style="background-image: url(/assets/images/backgrounds/img-16.jpg); background-position: center center; padding-top: 89px;">
+            <span class="mask bg-dark opacity-3"></span>
+            <div class="container py-5 pt-lg-7 position-relative zindex-100">
+                <div class="row">
+                    <div class="col-lg-6 text-center text-lg-left">
+                        <div class="">
+                            <h2 class="text-white my-4">
+                                <span class="display-4 font-weight-light">{{ App\Message::get('call-to-action:title') }}</span>
+                            </h2>
+                            <p class="lead text-white">{{ App\Message::get('call-to-action:text') }}</p>
                         </div>
                     </div>
                 </div>
+                <div class="row row-grid mt-6 d-none d-lg-flex">
+                    <div class="col-lg-4">
+                        <a href="{{ url('loan') }}" class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
+                            <div class="card-body py-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
+                                        <i class="fas fa-shipping-fast"></i>
+                                    </div>
+                                    <div class="icon-text pl-4">
+                                        <h5 class="ma-0  text-white">{{ App\Message::get('loan:title') }}</h5>
+                                        <p class="mb-0 text-muted">{{ App\Message::get('loan:description') }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    {{--
+                    <div class="col-lg-4">
+                        <div class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
+                            <div class="card-body py-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
+                                        <i class="far fa-credit-card"></i>
+                                    </div>
+                                    <div class="icon-text pl-4">
+                                        <h5 class="ma-0  text-white">Online payment</h5>
+                                        <p class="mb-0 text-muted">All you have to do is to bring your passion. We take care of the rest.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
+                            <div class="card-body py-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
+                                        <i class="far fa-hand-holding-usd"></i>
+                                    </div>
+                                    <div class="icon-text pl-4">
+                                        <h5 class="ma-0  text-white">Refund guarantee</h5>
+                                        <p class="mb-0 text-muted">All you have to do is to bring your passion. We take care of the rest.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    --}}
+                </div>
             </div>
-            <div class="shape-container" data-shape-position="bottom" style="height: 489.938px;">
-                <svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1437.24 372.58" class="ie-shape-clouds">
-                    <path class="fill-section-primary" d="M1.35,97.76.5-189l16,8.88s28.43-111.93,145.68-53.3c0,0,42.13-28.11,63.71,9.81,0,0,30.73-57.54,90.88-11.11,0,0,136-132.07,196.8,86.3,0,0,86.3-171.3,234.72,5.23,0,0,39.23-102.65,143.19-22.23,0,0,5.88-113.11,149.07-61.46,0,0,68.65-100,189-11.11,0,0,126.84-28.11,151.69,87,0,0,34.65-34.65,56.23-18.31l.33,267.1Z" transform="translate(-0.5 400)"></path>
-                    <path class="fill-section-primary opacity-5" d="M.56-113.82,1.35,97.76H1437.74l-.55-207.55s-62.35-102.82-192-23.19c0,0-50.05-64.84-110.35-5.69,0,0-22.75-37.54-52.33-13.65,0,0-18.2-75.08-87.59-30.71,0,0-29.58-18.2-36.4,8,0,0-101.25-122.86-167.23,18.2,0,0-78.49-60.29-137.65,12.51,0,0-35.27-26.16-52.33-1.14,0,0-2.28-27.3-36.4-11.38,0,0-31.85-52.33-91-21.61,0,0-48.92-64.84-111.48-6.83,0,0-62.88-21.69-72.81,29.58,0,0-44.91-23.4-43.23,19.34,0,0-39.82-51.19-81.91,4.55,0,0-54.6-44.37-94.42,9.1C70-122.74,17.56-154.95.56-113.82Z" transform="translate(-0.5 274.83)"></path>
-                </svg>
+            <div class="shape-container" data-shape-position="bottom" style="height: 567px;">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" x="0px" y="0px" viewBox="0 0 1000 300" style="enable-background:new 0 0 1000 300;" xml:space="preserve" class="ie-shape-wave-1 fill-section-secondary">
+                <path d="M 0 246.131 C 0 246.131 31.631 250.035 47.487 249.429 C 65.149 248.755 82.784 245.945 99.944 241.732 C 184.214 221.045 222.601 171.885 309.221 166.413 C 369.892 162.581 514.918 201.709 573.164 201.709 C 714.375 201.709 772.023 48.574 910.547 21.276 C 939.811 15.509 1000 24.025 1000 24.025 L 1000 300.559 L -0.002 300.559 L 0 246.131 Z"></path>
+              </svg>
             </div>
         </section>
 
+        {{--
         <section class="slice">
             <div class="container">
                 <div class="row">
@@ -104,6 +153,7 @@
                 </div>
             </div>
         </section>
+        --}}
 
         @if(count($reviews) > 0)
             <section class="slice slice-lg" id="sct-reviews">
