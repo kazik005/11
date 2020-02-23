@@ -25,7 +25,7 @@ class RobotsGenerator extends AbstractGenerator
         static::$lines = [];
     }
 
-    public static function disallowPages()
+    public static function getDisallowPages()
     {
         return Page::query()
             ->where('robots_noindex', true)
@@ -33,7 +33,7 @@ class RobotsGenerator extends AbstractGenerator
             ->get();
     }
 
-    public static function disallowPosts()
+    public static function getDisallowPosts()
     {
         return Post::query()
             ->where('robots_noindex', true)
@@ -41,22 +41,39 @@ class RobotsGenerator extends AbstractGenerator
             ->get();
     }
 
+    public static function userAgent($userAgent)
+    {
+        static::append('User-agent: ' . $userAgent);
+    }
+
+    public static function disallow($url)
+    {
+        static::append('Disallow: ' . str_replace(url('/'), '', $url));
+    }
+
+    public static function sitemap($url)
+    {
+        static::append('Sitemap: ' . $url);
+    }
+
     public static function generate()
     {
-        static::append('User-agent: *');
-        static::append('Disallow: /admin');
-        static::append('Disallow: /assets');
+        static::userAgent('*');
+        static::disallow('/admin');
+        static::disallow('/assets');
+        static::disallow('/ajax');
+        static::disallow('/c');
 
-        foreach(static::disallowPages() as $page) {
-            static::append('Disallow: ' . $page->slug);
+        foreach(static::getDisallowPages() as $page) {
+            static::disallow($page->url);
         }
 
-        foreach(static::disallowPosts() as $post) {
-            static::append('Disallow: /blog' . $post->slug);
+        foreach(static::getDisallowPosts() as $post) {
+            static::disallow($post->url);
         }
 
         if (SitemapGenerator::exists()) {
-            static::append('Sitemap: ' . SitemapGenerator::url());
+            static::sitemap(SitemapGenerator::url());
         }
 
         static::write();

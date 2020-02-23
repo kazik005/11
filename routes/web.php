@@ -14,6 +14,9 @@
 Route::get('/admin', 'AdminController@index');
 Route::get('/admin/{slug}', 'AdminController@index')->where('slug', '.+');
 
+Route::post('/ajax/partners', 'AjaxController@partners');
+Route::post('/ajax/payment-systems', 'AjaxController@paymentSystems');
+
 Route::get('/', 'PagesController@home');
 Route::get('/c/{hash}', 'StatController@click');
 Route::get('/blog/{slug}', 'BlogController@post');

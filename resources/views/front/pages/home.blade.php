@@ -76,7 +76,7 @@
                             <div class="py-lg-5 text-center">
                                 <h2 class="h1 text-white mb-3">{{ App\Message::get('call-to-action:title') }}</h2>
                                 <p class="lead lh-180 text-white">{{ App\Message::get('call-to-action:text') }}</p>
-                                <a href="#sct-calculator" class="btn btn-white btn-icon rounded-pill hover-translate-y-n3 mt-5">
+                                <a href="{{ url('loan') }}" class="btn btn-white btn-icon rounded-pill hover-translate-y-n3 mt-5">
                                     {{ App\Message::get('call-to-action:button') }}
                                 </a>
                             </div>

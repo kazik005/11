@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Click;
 use App\Partner;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
 
 class StatController extends Controller
 {

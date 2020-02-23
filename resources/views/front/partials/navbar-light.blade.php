@@ -26,8 +26,8 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('calculator') }}" data-scroll-to="">
-                            {{ \App\Message::get('navbar:calculator') }}
+                        <a class="nav-link" href="{{ url('loan') }}" data-scroll-to="">
+                            {{ \App\Message::get('navbar:loan') }}
                         </a>
                     </li>
                     <li class="nav-item">
