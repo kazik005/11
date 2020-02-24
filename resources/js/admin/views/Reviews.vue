@@ -17,7 +17,6 @@
                         <tr>
                             <th width="40">№</th>
                             <th width="100">Фото</th>
-                            <th width="130">Имя</th>
                             <th width="330">Оценка</th>
                             <th>Даты</th>
                             <th class="text-center">Действия</th>
@@ -29,8 +28,6 @@
                             <td><img :src="item.image" style="max-width:40px" class="rounded-circle"></td>
                             <td>
                                 <span>{{ item.name }}</span>
-                            </td>
-                            <td>
                                 <div class="stars text-warning">
                                     <i class="fas fa-star" v-for="i in item.rating" :key="i"></i>
                                 </div>

@@ -9,7 +9,7 @@
 
         <div class="card">
             <div class="card-header">
-                <icon class="mr-3">book</icon> Партнёры
+                <icon class="mr-3">piggy-bank</icon> Партнёры
             </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">

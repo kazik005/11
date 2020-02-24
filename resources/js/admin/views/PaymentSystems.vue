@@ -9,7 +9,7 @@
 
         <div class="card">
             <div class="card-header">
-                <icon class="mr-3">align-justify</icon> Способы оплаты
+                <icon class="mr-3">money-check-alt</icon> Способы оплаты
             </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">

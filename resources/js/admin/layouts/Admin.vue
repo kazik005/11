@@ -1,27 +1,44 @@
 <template>
     <div class="admin">
-        <b-navbar toggleable="lg" type="dark" variant="dark" class="mb-3">
-            <b-container>
-                <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
-
-                <b-collapse id="nav-collapse" is-nav>
-                    <b-navbar-nav>
-                        <b-nav-item v-for="item in menu" :key="item.route" :to="{ name: item.route }" :active="isRoute(item.route)">
-                            {{ item.title }}
-                        </b-nav-item>
-                    </b-navbar-nav>
-                    <b-navbar-nav class="ml-auto">
-                        <b-nav-item @click.prevent.stop="logout">Выход</b-nav-item>
-                    </b-navbar-nav>
-                </b-collapse>
-            </b-container>
-        </b-navbar>
-
         <b-container>
-            <router-view></router-view>
+            <div class="row row-grid pt-4">
+                <div class="col-lg-9 order-lg-2">
+                    <router-view></router-view>
+                </div>
+                <div class="col-lg-3 order-lg-1">
+                    <div ref="sticky">
+                        <div class="card">
+                            <div class="list-group list-group-sm list-group-flush">
+                                <router-link
+                                   v-for="item in menu"
+                                   :key="item.route"
+                                   :to="{ name: item.route }"
+                                   :class="'list-group-item list-group-item-action d-flex justify-content-between' + (isRoute(item.route) ? ' active' : '')">
+                                    <div>
+                                        <i :class="'fas fa-' + item.icon + ' mr-2'"></i>
+                                        <span v-text="item.title"></span>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </router-link>
+                                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between" @click.prevent.stop="logout">
+                                    <div>
+                                        <i class="fas fa-sign-out-alt mr-2"></i>
+                                        <span>Выход</span>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </b-container>
 
-        <footer class="admin-footer bg-dark mt-auto text-white p-3">
+        <footer class="admin-footer mt-auto text-muted p-3">
             <b-container>
                 &copy; {{ year }} - Все права защищены!
             </b-container>
@@ -38,6 +55,10 @@
 </style>
 
 <script>
+    import $ from 'jquery'
+    window.$ = window.jQuery = $
+    import 'jquery-sticky'
+
     export default {
         beforeRouteEnter(to, from, next) {
             next(vm => {
@@ -54,60 +75,70 @@
                     result.push({
                         route: 'users',
                         title: 'Пользователи',
+                        icon: 'users',
                     })
                 }
                 if (this.$permission('roles:browse')) {
                     result.push({
                         route: 'roles',
                         title: 'Роли',
+                        icon: 'award',
                     })
                 }
                 if (this.$permission('pages:browse')) {
                     result.push({
                         route: 'pages',
                         title: 'Страницы',
+                        icon: 'file',
                     })
                 }
                 if (this.$permission('posts:browse')) {
                     result.push({
                         route: 'posts',
                         title: 'Блог',
+                        icon: 'book',
                     })
                 }
                 if (this.$permission('faq:browse')) {
                     result.push({
                         route: 'faq',
                         title: 'FAQ',
+                        icon: 'question',
                     })
                 }
                 if (this.$permission('reviews:browse')) {
                     result.push({
                         route: 'reviews',
                         title: 'Отзывы',
+                        icon: 'thumbs-up',
                     })
                 }
                 if (this.$permission('partners:browse')) {
                     result.push({
                         route: 'partners',
                         title: 'Партнёры',
+                        icon: 'piggy-bank',
                     })
                 }
                 if (this.$permission('payment_systems:browse')) {
                     result.push({
                         route: 'paymentSystems',
                         title: 'Способы оплаты',
+                        icon: 'money-check-alt',
                     })
                 }
                 if (this.$permission('messages:browse')) {
                     result.push({
                         route: 'messages',
                         title: 'Строки',
+                        icon: 'align-justify',
                     })
                 }
                 if (this.$permission('settings:scripts') || this.$permission('settings:social')) {
                     result.push({
                         route: 'settings',
                         title: 'Настройки',
+                        icon: 'cogs',
                     })
                 }
                 return result
@@ -117,6 +148,11 @@
             return {
                 year: new Date().getFullYear(),
             }
+        },
+        mounted() {
+            $(this.$refs.sticky).sticky({
+                topSpacing: 20,
+            });
         },
         methods: {
             isRoute(name) {

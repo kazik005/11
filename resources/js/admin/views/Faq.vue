@@ -27,7 +27,7 @@
                             <td>
                                 <span :class="item.icon + ' mr-2'"></span>
                                 <span>{{ item.question }}</span>
-                                <div class="small">{{ item.answer | maxLength(100) }}</div>
+                                <div class="small">{{ item.answer | maxLength(50) }}</div>
                             </td>
                             <td>
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>

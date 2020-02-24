@@ -9,7 +9,7 @@
 
         <div class="card">
             <div class="card-header">
-                <icon class="mr-3">award</icon> Пользователи
+                <icon class="mr-3">users</icon> Пользователи
             </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">

@@ -3041,6 +3041,10 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var jquery_sticky__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! jquery-sticky */ "./node_modules/jquery-sticky/jquery.sticky.js");
+/* harmony import */ var jquery_sticky__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(jquery_sticky__WEBPACK_IMPORTED_MODULE_1__);
 //
 //
 //
@@ -3080,6 +3084,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+window.$ = window.jQuery = jquery__WEBPACK_IMPORTED_MODULE_0___default.a;
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   beforeRouteEnter: function beforeRouteEnter(to, from, next) {
     next(function (vm) {
@@ -3098,70 +3122,80 @@ __webpack_require__.r(__webpack_exports__);
       if (this.$permission('users:browse')) {
         result.push({
           route: 'users',
-          title: 'Пользователи'
+          title: 'Пользователи',
+          icon: 'users'
         });
       }
 
       if (this.$permission('roles:browse')) {
         result.push({
           route: 'roles',
-          title: 'Роли'
+          title: 'Роли',
+          icon: 'award'
         });
       }
 
       if (this.$permission('pages:browse')) {
         result.push({
           route: 'pages',
-          title: 'Страницы'
+          title: 'Страницы',
+          icon: 'file'
         });
       }
 
       if (this.$permission('posts:browse')) {
         result.push({
           route: 'posts',
-          title: 'Блог'
+          title: 'Блог',
+          icon: 'book'
         });
       }
 
       if (this.$permission('faq:browse')) {
         result.push({
           route: 'faq',
-          title: 'FAQ'
+          title: 'FAQ',
+          icon: 'question'
         });
       }
 
       if (this.$permission('reviews:browse')) {
         result.push({
           route: 'reviews',
-          title: 'Отзывы'
+          title: 'Отзывы',
+          icon: 'thumbs-up'
         });
       }
 
       if (this.$permission('partners:browse')) {
         result.push({
           route: 'partners',
-          title: 'Партнёры'
+          title: 'Партнёры',
+          icon: 'piggy-bank'
         });
       }
 
       if (this.$permission('payment_systems:browse')) {
         result.push({
           route: 'paymentSystems',
-          title: 'Способы оплаты'
+          title: 'Способы оплаты',
+          icon: 'money-check-alt'
         });
       }
 
       if (this.$permission('messages:browse')) {
         result.push({
           route: 'messages',
-          title: 'Строки'
+          title: 'Строки',
+          icon: 'align-justify'
         });
       }
 
       if (this.$permission('settings:scripts') || this.$permission('settings:social')) {
         result.push({
           route: 'settings',
-          title: 'Настройки'
+          title: 'Настройки',
+          icon: 'cogs'
         });
       }
 
@@ -3172,6 +3206,11 @@ __webpack_require__.r(__webpack_exports__);
     return {
       year: new Date().getFullYear()
     };
+  },
+  mounted: function mounted() {
+    jquery__WEBPACK_IMPORTED_MODULE_0___default()(this.$refs.sticky).sticky({
+      topSpacing: 20
+    });
   },
   methods: {
     isRoute: function isRoute(name) {
@@ -6049,9 +6088,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Alert */ "./resources/js/admin/Alert.js");
 /* harmony import */ var _components_ImageInput__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../components/ImageInput */ "./resources/js/admin/components/ImageInput.vue");
 /* harmony import */ var _components_RatingInput__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../components/RatingInput */ "./resources/js/admin/components/RatingInput.vue");
-//
-//
-//
 //
 //
 //
@@ -67326,6 +67362,288 @@ module.exports = Array.isArray || function (arr) {
 
 /***/ }),
 
+/***/ "./node_modules/jquery-sticky/jquery.sticky.js":
+/*!*****************************************************!*\
+  !*** ./node_modules/jquery-sticky/jquery.sticky.js ***!
+  \*****************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;// Sticky Plugin v1.0.4 for jQuery
+// =============
+// Author: Anthony Garand
+// Improvements by German M. Bravo (Kronuz) and Ruud Kamphuis (ruudk)
+// Improvements by Leonardo C. Daronco (daronco)
+// Created: 02/14/2011
+// Date: 07/20/2015
+// Website: http://stickyjs.com/
+// Description: Makes an element on the page stick on the screen as you scroll
+//              It will only set the 'top' and 'position' of your element, you
+//              might need to adjust the width in some cases.
+
+(function (factory) {
+    if (true) {
+        // AMD. Register as an anonymous module.
+        !(__WEBPACK_AMD_DEFINE_ARRAY__ = [__webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js")], __WEBPACK_AMD_DEFINE_FACTORY__ = (factory),
+				__WEBPACK_AMD_DEFINE_RESULT__ = (typeof __WEBPACK_AMD_DEFINE_FACTORY__ === 'function' ?
+				(__WEBPACK_AMD_DEFINE_FACTORY__.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__)) : __WEBPACK_AMD_DEFINE_FACTORY__),
+				__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));
+    } else {}
+}(function ($) {
+    var slice = Array.prototype.slice; // save ref to original slice()
+    var splice = Array.prototype.splice; // save ref to original slice()
+
+  var defaults = {
+      topSpacing: 0,
+      bottomSpacing: 0,
+      className: 'is-sticky',
+      wrapperClassName: 'sticky-wrapper',
+      center: false,
+      getWidthFrom: '',
+      widthFromWrapper: true, // works only when .getWidthFrom is empty
+      responsiveWidth: false,
+      zIndex: 'auto'
+    },
+    $window = $(window),
+    $document = $(document),
+    sticked = [],
+    windowHeight = $window.height(),
+    scroller = function() {
+      var scrollTop = $window.scrollTop(),
+        documentHeight = $document.height(),
+        dwh = documentHeight - windowHeight,
+        extra = (scrollTop > dwh) ? dwh - scrollTop : 0;
+
+      for (var i = 0, l = sticked.length; i < l; i++) {
+        var s = sticked[i],
+          elementTop = s.stickyWrapper.offset().top,
+          etse = elementTop - s.topSpacing - extra;
+
+        //update height in case of dynamic content
+        s.stickyWrapper.css('height', s.stickyElement.outerHeight());
+
+        if (scrollTop <= etse) {
+          if (s.currentTop !== null) {
+            s.stickyElement
+              .css({
+                'width': '',
+                'position': '',
+                'top': '',
+                'z-index': ''
+              });
+            s.stickyElement.parent().removeClass(s.className);
+            s.stickyElement.trigger('sticky-end', [s]);
+            s.currentTop = null;
+          }
+        }
+        else {
+          var newTop = documentHeight - s.stickyElement.outerHeight()
+            - s.topSpacing - s.bottomSpacing - scrollTop - extra;
+          if (newTop < 0) {
+            newTop = newTop + s.topSpacing;
+          } else {
+            newTop = s.topSpacing;
+          }
+          if (s.currentTop !== newTop) {
+            var newWidth;
+            if (s.getWidthFrom) {
+                newWidth = $(s.getWidthFrom).width() || null;
+            } else if (s.widthFromWrapper) {
+                newWidth = s.stickyWrapper.width();
+            }
+            if (newWidth == null) {
+                newWidth = s.stickyElement.width();
+            }
+            s.stickyElement
+              .css('width', newWidth)
+              .css('position', 'fixed')
+              .css('top', newTop)
+              .css('z-index', s.zIndex);
+
+            s.stickyElement.parent().addClass(s.className);
+
+            if (s.currentTop === null) {
+              s.stickyElement.trigger('sticky-start', [s]);
+            } else {
+              // sticky is started but it have to be repositioned
+              s.stickyElement.trigger('sticky-update', [s]);
+            }
+
+            if (s.currentTop === s.topSpacing && s.currentTop > newTop || s.currentTop === null && newTop < s.topSpacing) {
+              // just reached bottom || just started to stick but bottom is already reached
+              s.stickyElement.trigger('sticky-bottom-reached', [s]);
+            } else if(s.currentTop !== null && newTop === s.topSpacing && s.currentTop < newTop) {
+              // sticky is started && sticked at topSpacing && overflowing from top just finished
+              s.stickyElement.trigger('sticky-bottom-unreached', [s]);
+            }
+
+            s.currentTop = newTop;
+          }
+
+          // Check if sticky has reached end of container and stop sticking
+          var stickyWrapperContainer = s.stickyWrapper.parent();
+          var unstick = (s.stickyElement.offset().top + s.stickyElement.outerHeight() >= stickyWrapperContainer.offset().top + stickyWrapperContainer.outerHeight()) && (s.stickyElement.offset().top <= s.topSpacing);
+
+          if( unstick ) {
+            s.stickyElement
+              .css('position', 'absolute')
+              .css('top', '')
+              .css('bottom', 0)
+              .css('z-index', '');
+          } else {
+            s.stickyElement
+              .css('position', 'fixed')
+              .css('top', newTop)
+              .css('bottom', '')
+              .css('z-index', s.zIndex);
+          }
+        }
+      }
+    },
+    resizer = function() {
+      windowHeight = $window.height();
+
+      for (var i = 0, l = sticked.length; i < l; i++) {
+        var s = sticked[i];
+        var newWidth = null;
+        if (s.getWidthFrom) {
+            if (s.responsiveWidth) {
+                newWidth = $(s.getWidthFrom).width();
+            }
+        } else if(s.widthFromWrapper) {
+            newWidth = s.stickyWrapper.width();
+        }
+        if (newWidth != null) {
+            s.stickyElement.css('width', newWidth);
+        }
+      }
+    },
+    methods = {
+      init: function(options) {
+        var o = $.extend({}, defaults, options);
+        return this.each(function() {
+          var stickyElement = $(this);
+
+          var stickyId = stickyElement.attr('id');
+          var wrapperId = stickyId ? stickyId + '-' + defaults.wrapperClassName : defaults.wrapperClassName;
+          var wrapper = $('<div></div>')
+            .attr('id', wrapperId)
+            .addClass(o.wrapperClassName);
+
+          stickyElement.wrapAll(wrapper);
+
+          var stickyWrapper = stickyElement.parent();
+
+          if (o.center) {
+            stickyWrapper.css({width:stickyElement.outerWidth(),marginLeft:"auto",marginRight:"auto"});
+          }
+
+          if (stickyElement.css("float") === "right") {
+            stickyElement.css({"float":"none"}).parent().css({"float":"right"});
+          }
+
+          o.stickyElement = stickyElement;
+          o.stickyWrapper = stickyWrapper;
+          o.currentTop    = null;
+
+          sticked.push(o);
+
+          methods.setWrapperHeight(this);
+          methods.setupChangeListeners(this);
+        });
+      },
+
+      setWrapperHeight: function(stickyElement) {
+        var element = $(stickyElement);
+        var stickyWrapper = element.parent();
+        if (stickyWrapper) {
+          stickyWrapper.css('height', element.outerHeight());
+        }
+      },
+
+      setupChangeListeners: function(stickyElement) {
+        if (window.MutationObserver) {
+          var mutationObserver = new window.MutationObserver(function(mutations) {
+            if (mutations[0].addedNodes.length || mutations[0].removedNodes.length) {
+              methods.setWrapperHeight(stickyElement);
+            }
+          });
+          mutationObserver.observe(stickyElement, {subtree: true, childList: true});
+        } else {
+          stickyElement.addEventListener('DOMNodeInserted', function() {
+            methods.setWrapperHeight(stickyElement);
+          }, false);
+          stickyElement.addEventListener('DOMNodeRemoved', function() {
+            methods.setWrapperHeight(stickyElement);
+          }, false);
+        }
+      },
+      update: scroller,
+      unstick: function(options) {
+        return this.each(function() {
+          var that = this;
+          var unstickyElement = $(that);
+
+          var removeIdx = -1;
+          var i = sticked.length;
+          while (i-- > 0) {
+            if (sticked[i].stickyElement.get(0) === that) {
+                splice.call(sticked,i,1);
+                removeIdx = i;
+            }
+          }
+          if(removeIdx !== -1) {
+            unstickyElement.unwrap();
+            unstickyElement
+              .css({
+                'width': '',
+                'position': '',
+                'top': '',
+                'float': '',
+                'z-index': ''
+              })
+            ;
+          }
+        });
+      }
+    };
+
+  // should be more efficient than using $window.scroll(scroller) and $window.resize(resizer):
+  if (window.addEventListener) {
+    window.addEventListener('scroll', scroller, false);
+    window.addEventListener('resize', resizer, false);
+  } else if (window.attachEvent) {
+    window.attachEvent('onscroll', scroller);
+    window.attachEvent('onresize', resizer);
+  }
+
+  $.fn.sticky = function(method) {
+    if (methods[method]) {
+      return methods[method].apply(this, slice.call(arguments, 1));
+    } else if (typeof method === 'object' || !method ) {
+      return methods.init.apply( this, arguments );
+    } else {
+      $.error('Method ' + method + ' does not exist on jQuery.sticky');
+    }
+  };
+
+  $.fn.unstick = function(method) {
+    if (methods[method]) {
+      return methods[method].apply(this, slice.call(arguments, 1));
+    } else if (typeof method === 'object' || !method ) {
+      return methods.unstick.apply( this, arguments );
+    } else {
+      $.error('Method ' + method + ' does not exist on jQuery.sticky');
+    }
+  };
+  $(function() {
+    setTimeout(scroller, 0);
+  });
+}));
+
+
+/***/ }),
+
 /***/ "./node_modules/jquery/dist/jquery.js":
 /*!********************************************!*\
   !*** ./node_modules/jquery/dist/jquery.js ***!
@@ -121086,81 +121404,86 @@ var render = function() {
     "div",
     { staticClass: "admin" },
     [
-      _c(
-        "b-navbar",
-        {
-          staticClass: "mb-3",
-          attrs: { toggleable: "lg", type: "dark", variant: "dark" }
-        },
-        [
+      _c("b-container", [
+        _c("div", { staticClass: "row row-grid pt-4" }, [
           _c(
-            "b-container",
-            [
-              _c("b-navbar-toggle", { attrs: { target: "nav-collapse" } }),
-              _vm._v(" "),
-              _c(
-                "b-collapse",
-                { attrs: { id: "nav-collapse", "is-nav": "" } },
-                [
-                  _c(
-                    "b-navbar-nav",
+            "div",
+            { staticClass: "col-lg-9 order-lg-2" },
+            [_c("router-view")],
+            1
+          ),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 order-lg-1" }, [
+            _c("div", { ref: "sticky" }, [
+              _c("div", { staticClass: "card" }, [
+                _c(
+                  "div",
+                  { staticClass: "list-group list-group-sm list-group-flush" },
+                  [
                     _vm._l(_vm.menu, function(item) {
                       return _c(
-                        "b-nav-item",
+                        "router-link",
                         {
                           key: item.route,
-                          attrs: {
-                            to: { name: item.route },
-                            active: _vm.isRoute(item.route)
-                          }
+                          class:
+                            "list-group-item list-group-item-action d-flex justify-content-between" +
+                            (_vm.isRoute(item.route) ? " active" : ""),
+                          attrs: { to: { name: item.route } }
                         },
                         [
-                          _vm._v(
-                            "\n                        " +
-                              _vm._s(item.title) +
-                              "\n                    "
-                          )
+                          _c("div", [
+                            _c("i", { class: "fas fa-" + item.icon + " mr-2" }),
+                            _vm._v(" "),
+                            _c("span", {
+                              domProps: { textContent: _vm._s(item.title) }
+                            })
+                          ]),
+                          _vm._v(" "),
+                          _c("div", [
+                            _c("i", { staticClass: "fas fa-angle-right" })
+                          ])
                         ]
                       )
                     }),
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-navbar-nav",
-                    { staticClass: "ml-auto" },
-                    [
-                      _c(
-                        "b-nav-item",
-                        {
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.logout($event)
-                            }
+                    _vm._v(" "),
+                    _c(
+                      "a",
+                      {
+                        staticClass:
+                          "list-group-item list-group-item-action d-flex justify-content-between",
+                        attrs: { href: "#" },
+                        on: {
+                          click: function($event) {
+                            $event.preventDefault()
+                            $event.stopPropagation()
+                            return _vm.logout($event)
                           }
-                        },
-                        [_vm._v("Выход")]
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            ],
-            1
-          )
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c("b-container", [_c("router-view")], 1),
+                        }
+                      },
+                      [
+                        _c("div", [
+                          _c("i", { staticClass: "fas fa-sign-out-alt mr-2" }),
+                          _vm._v(" "),
+                          _c("span", [_vm._v("Выход")])
+                        ]),
+                        _vm._v(" "),
+                        _c("div", [
+                          _c("i", { staticClass: "fas fa-angle-right" })
+                        ])
+                      ]
+                    )
+                  ],
+                  2
+                )
+              ])
+            ])
+          ])
+        ])
+      ]),
       _vm._v(" "),
       _c(
         "footer",
-        { staticClass: "admin-footer bg-dark mt-auto text-white p-3" },
+        { staticClass: "admin-footer mt-auto text-muted p-3" },
         [
           _c("b-container", [
             _vm._v(
@@ -121411,7 +121734,7 @@ var render = function() {
                       _c("span", [_vm._v(_vm._s(item.question))]),
                       _vm._v(" "),
                       _c("div", { staticClass: "small" }, [
-                        _vm._v(_vm._s(_vm._f("maxLength")(item.answer, 100)))
+                        _vm._v(_vm._s(_vm._f("maxLength")(item.answer, 50)))
                       ])
                     ]),
                     _vm._v(" "),
@@ -123367,7 +123690,7 @@ var render = function() {
           "div",
           { staticClass: "card-header" },
           [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("book")]),
+            _c("icon", { staticClass: "mr-3" }, [_vm._v("piggy-bank")]),
             _vm._v(" Партнёры\n        ")
           ],
           1
@@ -124328,7 +124651,7 @@ var render = function() {
           "div",
           { staticClass: "card-header" },
           [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("align-justify")]),
+            _c("icon", { staticClass: "mr-3" }, [_vm._v("money-check-alt")]),
             _vm._v(" Способы оплаты\n        ")
           ],
           1
@@ -125539,9 +125862,9 @@ var render = function() {
                       })
                     ]),
                     _vm._v(" "),
-                    _c("td", [_c("span", [_vm._v(_vm._s(item.name))])]),
-                    _vm._v(" "),
                     _c("td", [
+                      _c("span", [_vm._v(_vm._s(item.name))]),
+                      _vm._v(" "),
                       _c(
                         "div",
                         { staticClass: "stars text-warning" },
@@ -126013,8 +126336,6 @@ var staticRenderFns = [
         _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
         _vm._v(" "),
         _c("th", { attrs: { width: "100" } }, [_vm._v("Фото")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "130" } }, [_vm._v("Имя")]),
         _vm._v(" "),
         _c("th", { attrs: { width: "330" } }, [_vm._v("Оценка")]),
         _vm._v(" "),
@@ -126635,7 +126956,7 @@ var render = function() {
           "div",
           { staticClass: "card-header" },
           [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("award")]),
+            _c("icon", { staticClass: "mr-3" }, [_vm._v("users")]),
             _vm._v(" Пользователи\n        ")
           ],
           1
