@@ -32,6 +32,10 @@ return [
     */
 
     'stores' => [
+        'html' => [
+            'driver' => 'file',
+            'path' => storage_path('framework/cache/html'),
+        ],
 
         'apc' => [
             'driver' => 'apc',
@@ -39,11 +43,6 @@ return [
 
         'array' => [
             'driver' => 'array',
-        ],
-
-        'html' => [
-            'driver' => 'file',
-            'path' => storage_path('framework/cache/html'),
         ],
 
         'database' => [

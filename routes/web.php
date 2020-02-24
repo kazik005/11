@@ -17,7 +17,7 @@ Route::get('/admin/{slug}', 'AdminController@index')->where('slug', '.+');
 Route::post('/ajax/partners', 'AjaxController@partners');
 Route::post('/ajax/payment-systems', 'AjaxController@paymentSystems');
 
-Route::get('/', 'PagesController@home');
+Route::get('/', 'PagesController@home')->middleware('html-cache');
 Route::get('/c/{hash}', 'StatController@click');
-Route::get('/blog/{slug}', 'BlogController@post');
-Route::get('/{slug}', 'PagesController@show');
+Route::get('/blog/{slug}', 'BlogController@post')->middleware('html-cache');
+Route::get('/{slug}', 'PagesController@show')->middleware('html-cache');
