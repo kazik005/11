@@ -34,6 +34,8 @@ Route::apiResource('partners', 'PartnersController');
 Route::apiResource('messages', 'MessagesController');
 Route::get('payment-systems/select', 'PaymentSystemsController@select');
 Route::apiResource('payment-systems', 'PaymentSystemsController');
+Route::apiResource('permissions', 'PermissionsController')->only(['index']);
+Route::apiResource('roles', 'RolesController');
 
 Route::post('uploads/crop', 'UploadsController@crop');
 

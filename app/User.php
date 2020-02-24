@@ -45,4 +45,18 @@ class User extends Authenticatable implements JWTSubject
         }
         return false;
     }
+
+    /**
+     * @return int|mixed
+     */
+    public function getLevelAttribute()
+    {
+        $level = 0;
+        foreach($this->roles as $role) {
+            if ($role->level > $level) {
+                $level = $role->level;
+            }
+        }
+        return $level;
+    }
 }

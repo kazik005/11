@@ -27,6 +27,7 @@ class UserResource extends JsonResource
             'email' => $this->resource->email,
             'roles' => $this->resource->roles()->get(['roles.id'])->pluck('id'),
             'permissions' => $permissions,
+            'level' => $this->resource->level,
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
         ];

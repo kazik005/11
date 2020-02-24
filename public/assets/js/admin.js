@@ -3095,6 +3095,13 @@ __webpack_require__.r(__webpack_exports__);
     menu: function menu() {
       var result = [];
 
+      if (this.$permission('roles:browse')) {
+        result.push({
+          route: 'roles',
+          title: 'Роли'
+        });
+      }
+
       if (this.$permission('pages:browse')) {
         result.push({
           route: 'pages',
@@ -6413,6 +6420,443 @@ __webpack_require__.r(__webpack_exports__);
       this.$store.dispatch('reviews/remove', this.toRemove).then(function () {
         _this5.removeModal = false;
         _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Отзыв удалён');
+
+        _this5.update();
+
+        _this5.resetQuery();
+      })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Roles.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Roles.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _components_Icon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/Icon */ "./resources/js/admin/components/Icon.vue");
+/* harmony import */ var _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../filters/dateTime */ "./resources/js/admin/filters/dateTime.js");
+/* harmony import */ var _filters_maxLength__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../filters/maxLength */ "./resources/js/admin/filters/maxLength.js");
+/* harmony import */ var _filters_lower__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../filters/lower */ "./resources/js/admin/filters/lower.js");
+/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Alert */ "./resources/js/admin/Alert.js");
+/* harmony import */ var _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chenfengyuan/vue-number-input */ "./node_modules/@chenfengyuan/vue-number-input/dist/vue-number-input.js");
+/* harmony import */ var _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'roles:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
+  components: {
+    Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"],
+    VueNumberInput: _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5___default.a
+  },
+  filters: {
+    dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__["default"],
+    maxLength: _filters_maxLength__WEBPACK_IMPORTED_MODULE_2__["default"],
+    lower: _filters_lower__WEBPACK_IMPORTED_MODULE_3__["default"]
+  },
+  metaInfo: {
+    title: 'Роли'
+  },
+  data: function data() {
+    return {
+      page: this.$route.query.page || 1,
+      modal: false,
+      modalType: 'create',
+      modalItem: {
+        slug: '',
+        name: '',
+        level: 0,
+        permissions: []
+      },
+      items: [],
+      removeModal: false,
+      toRemove: null,
+      permissions: {}
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    this.$store.dispatch('permissions/get').then(function (permissions) {
+      var result = {};
+      var _iteratorNormalCompletion = true;
+      var _didIteratorError = false;
+      var _iteratorError = undefined;
+
+      try {
+        for (var _iterator = permissions[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+          var permission = _step.value;
+
+          if (_this.$store.state.auth.user.permissions.includes(permission.slug)) {
+            if (typeof result[permission.group] == 'undefined') {
+              result[permission.group] = [];
+            }
+
+            result[permission.group].push(permission);
+          }
+        }
+      } catch (err) {
+        _didIteratorError = true;
+        _iteratorError = err;
+      } finally {
+        try {
+          if (!_iteratorNormalCompletion && _iterator["return"] != null) {
+            _iterator["return"]();
+          }
+        } finally {
+          if (_didIteratorError) {
+            throw _iteratorError;
+          }
+        }
+      }
+
+      _this.permissions = result;
+    });
+    this.update().then(function (items) {
+      if (typeof _this.$route.query.action !== 'undefined') {
+        if (_this.$route.query.action === 'create') {
+          _this.modal = true;
+          _this.modalType = 'create';
+          _this.modalItem = {
+            slug: '',
+            name: '',
+            level: 0,
+            permissions: []
+          };
+        } else {
+          var role = null;
+          var _iteratorNormalCompletion2 = true;
+          var _didIteratorError2 = false;
+          var _iteratorError2 = undefined;
+
+          try {
+            for (var _iterator2 = items[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
+              var item = _step2.value;
+
+              if (item.id == _this.$route.query.id) {
+                role = item;
+                break;
+              }
+            }
+          } catch (err) {
+            _didIteratorError2 = true;
+            _iteratorError2 = err;
+          } finally {
+            try {
+              if (!_iteratorNormalCompletion2 && _iterator2["return"] != null) {
+                _iterator2["return"]();
+              }
+            } finally {
+              if (_didIteratorError2) {
+                throw _iteratorError2;
+              }
+            }
+          }
+
+          if (role !== null) {
+            if (_this.$route.query.action === 'edit') {
+              _this.modalItem = role;
+              _this.modalType = 'edit';
+              _this.modal = true;
+            } else if (_this.$route.query.action === 'remove') {
+              _this.toRemove = role;
+              _this.removeModal = true;
+            }
+          }
+        }
+      }
+    });
+  },
+  watch: {
+    page: function page(_page) {
+      var _this2 = this;
+
+      this.$router.push({
+        name: 'roles',
+        query: {
+          page: _page
+        }
+      });
+      this.$nextTick(function () {
+        return _this2.update();
+      });
+    },
+    modal: function modal(_modal) {
+      if (_modal == false) {
+        this.resetQuery();
+      }
+    },
+    removeModal: function removeModal(modal) {
+      if (modal == false) {
+        this.resetQuery();
+      }
+    }
+  },
+  methods: {
+    update: function update() {
+      var _this3 = this;
+
+      return new Promise(function (resolve) {
+        _this3.$store.dispatch('roles/page', {
+          page: _this3.page
+        }).then(function (items) {
+          _this3.items = items;
+          resolve(items);
+        });
+      });
+    },
+    createRole: function createRole() {
+      this.$router.push({
+        name: 'roles',
+        query: {
+          page: this.page,
+          action: 'create'
+        }
+      });
+      this.modalItem = {
+        slug: '',
+        name: '',
+        level: 0,
+        permissions: []
+      };
+      this.modalType = 'create';
+      this.modal = true;
+    },
+    editRole: function editRole(faq) {
+      this.$router.push({
+        name: 'roles',
+        query: {
+          page: this.page,
+          action: 'edit',
+          id: faq.id
+        }
+      });
+      this.modalItem = Object.assign({}, faq);
+      this.modalType = 'edit';
+      this.modal = true;
+    },
+    resetQuery: function resetQuery() {
+      if (typeof this.$route.query.action == 'undefined' && typeof this.$route.query.id == 'undefined' && this.$route.query.page == this.page) {
+        return;
+      }
+
+      this.$router.push({
+        name: 'roles',
+        query: {
+          page: this.page
+        }
+      });
+    },
+    saveRole: function saveRole() {
+      var _this4 = this;
+
+      if (this.modalType == 'create') {
+        this.$store.dispatch('roles/create', this.modalItem).then(function () {
+          _this4.modal = false;
+          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Роль создана');
+
+          _this4.update();
+
+          _this4.resetQuery();
+        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+      } else {
+        this.$store.dispatch('roles/update', this.modalItem).then(function () {
+          _this4.modal = false;
+          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Данные обновлены');
+
+          _this4.update();
+
+          _this4.resetQuery();
+        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+      }
+    },
+    confirmRemoving: function confirmRemoving(page) {
+      this.$router.push({
+        name: 'roles',
+        query: {
+          page: this.page,
+          action: 'remove',
+          id: page.id
+        }
+      });
+      this.toRemove = page;
+      this.removeModal = true;
+    },
+    removeFaq: function removeFaq() {
+      var _this5 = this;
+
+      this.$store.dispatch('roles/remove', this.toRemove).then(function () {
+        _this5.removeModal = false;
+        _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Роль удалёна');
 
         _this5.update();
 
@@ -125114,6 +125558,558 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Roles.vue?vue&type=template&id=6911a46e&":
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/Roles.vue?vue&type=template&id=6911a46e& ***!
+  \*********************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "div",
+        { staticClass: "d-flex mb-3" },
+        [
+          _vm.$permission("roles:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createRole()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить роль\n        ")
+                ],
+                1
+              )
+            : _vm._e()
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "card" }, [
+        _c(
+          "div",
+          { staticClass: "card-header" },
+          [
+            _c("icon", { staticClass: "mr-3" }, [_vm._v("award")]),
+            _vm._v(" Роли\n        ")
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _c("div", { staticClass: "table-responsive" }, [
+          _c(
+            "table",
+            { staticClass: "table table-striped", attrs: { width: "100%" } },
+            [
+              _vm._m(0),
+              _vm._v(" "),
+              _c(
+                "tbody",
+                _vm._l(_vm.items, function(item, i) {
+                  return _c("tr", { key: item.id }, [
+                    _c("td", [_vm._v(_vm._s(item.id))]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", [_vm._v(_vm._s(item.name))]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "small" }, [
+                        _vm._v(_vm._s(item.slug))
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("div", { staticClass: "small" }, [
+                        _vm._v(
+                          "Изменено " +
+                            _vm._s(
+                              _vm._f("lower")(
+                                _vm._f("dateTime")(item.updated_at)
+                              )
+                            )
+                        )
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "small" }, [
+                        _vm._v(
+                          "Создано " +
+                            _vm._s(
+                              _vm._f("lower")(
+                                _vm._f("dateTime")(item.created_at)
+                              )
+                            )
+                        )
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c("td", { staticClass: "text-center" }, [
+                      _vm.$permission("roles:update") &&
+                      item.level < _vm.$store.state.auth.user.level
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "mr-3",
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editRole(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
+                      _vm._v(" "),
+                      _vm.$permission("roles:delete") &&
+                      item.level < _vm.$store.state.auth.user.level
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "text-danger",
+                              attrs: { href: "#", title: "Удалить" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.confirmRemoving(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("trash-alt")])],
+                            1
+                          )
+                        : _vm._e()
+                    ])
+                  ])
+                }),
+                0
+              )
+            ]
+          )
+        ]),
+        _vm._v(" "),
+        _vm.$store.state.roles.total > _vm.$store.state.roles.perPage
+          ? _c(
+              "div",
+              { staticClass: "card-body" },
+              [
+                _c("b-pagination", {
+                  attrs: {
+                    "total-rows": _vm.$store.state.roles.total,
+                    "per-page": _vm.$store.state.roles.perPage
+                  },
+                  model: {
+                    value: _vm.page,
+                    callback: function($$v) {
+                      _vm.page = $$v
+                    },
+                    expression: "page"
+                  }
+                })
+              ],
+              1
+            )
+          : _vm._e()
+      ]),
+      _vm._v(" "),
+      _c("validation-observer", {
+        scopedSlots: _vm._u([
+          {
+            key: "default",
+            fn: function(ref) {
+              var handleSubmit = ref.handleSubmit
+              return [
+                _c(
+                  "b-modal",
+                  {
+                    attrs: { size: "lg" },
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "modal-title",
+                          fn: function() {
+                            return [
+                              _vm.modalType == "create"
+                                ? [
+                                    _c("icon", { staticClass: "mr-3" }, [
+                                      _vm._v("plus")
+                                    ]),
+                                    _vm._v(
+                                      "\n                    Создание роли\n                "
+                                    )
+                                  ]
+                                : [
+                                    _c("icon", { staticClass: "mr-3" }, [
+                                      _vm._v("pencil-alt")
+                                    ]),
+                                    _vm._v(
+                                      "\n                    Редактирование роли\n                "
+                                    )
+                                  ]
+                            ]
+                          },
+                          proxy: true
+                        },
+                        {
+                          key: "modal-footer",
+                          fn: function(ref) {
+                            var ok = ref.ok
+                            var cancel = ref.cancel
+                            var hide = ref.hide
+                            return [
+                              _c(
+                                "b-button",
+                                {
+                                  attrs: { variant: "secondary" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return hide()
+                                    }
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                    Закрыть\n                "
+                                  )
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "b-button",
+                                {
+                                  attrs: { variant: "primary" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return handleSubmit(_vm.saveRole)
+                                    }
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                    Сохранить\n                "
+                                  )
+                                ]
+                              )
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      true
+                    ),
+                    model: {
+                      value: _vm.modal,
+                      callback: function($$v) {
+                        _vm.modal = $$v
+                      },
+                      expression: "modal"
+                    }
+                  },
+                  [
+                    _vm._v(" "),
+                    _c("validation-provider", {
+                      attrs: { rules: "required" },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "default",
+                            fn: function(ref) {
+                              var errors = ref.errors
+                              return [
+                                _c(
+                                  "b-form-group",
+                                  {
+                                    attrs: {
+                                      label: "Название",
+                                      "label-for": "name",
+                                      "invalid-feedback": errors.length
+                                        ? errors[0]
+                                        : null,
+                                      state: errors.length ? false : null
+                                    }
+                                  },
+                                  [
+                                    _c("b-form-input", {
+                                      attrs: {
+                                        id: "name",
+                                        name: "name",
+                                        state: errors.length ? false : null
+                                      },
+                                      model: {
+                                        value: _vm.modalItem.name,
+                                        callback: function($$v) {
+                                          _vm.$set(_vm.modalItem, "name", $$v)
+                                        },
+                                        expression: "modalItem.name"
+                                      }
+                                    })
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    }),
+                    _vm._v(" "),
+                    _c("validation-provider", {
+                      attrs: {
+                        rules:
+                          "required|is-unique:roles,slug" +
+                          (_vm.modalType == "create"
+                            ? ""
+                            : "," + _vm.modalItem.id)
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "default",
+                            fn: function(ref) {
+                              var errors = ref.errors
+                              return [
+                                _c(
+                                  "b-form-group",
+                                  {
+                                    attrs: {
+                                      label: "Идентификатор",
+                                      "label-for": "slug",
+                                      "invalid-feedback": errors.length
+                                        ? errors[0]
+                                        : null,
+                                      state: errors.length ? false : null
+                                    }
+                                  },
+                                  [
+                                    _c("b-form-input", {
+                                      attrs: {
+                                        id: "slug",
+                                        name: "slug",
+                                        state: errors.length ? false : null
+                                      },
+                                      model: {
+                                        value: _vm.modalItem.slug,
+                                        callback: function($$v) {
+                                          _vm.$set(_vm.modalItem, "slug", $$v)
+                                        },
+                                        expression: "modalItem.slug"
+                                      }
+                                    })
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    }),
+                    _vm._v(" "),
+                    _c(
+                      "b-form-group",
+                      { attrs: { label: "Уровень", "label-for": "level" } },
+                      [
+                        _c("vue-number-input", {
+                          attrs: {
+                            attrs: { id: "level", name: "level" },
+                            min: 0,
+                            max: _vm.$store.state.auth.user.level - 1,
+                            controls: ""
+                          },
+                          model: {
+                            value: _vm.modalItem.level,
+                            callback: function($$v) {
+                              _vm.$set(_vm.modalItem, "level", $$v)
+                            },
+                            expression: "modalItem.level"
+                          }
+                        })
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      { staticClass: "row" },
+                      _vm._l(_vm.permissions, function(p, group) {
+                        return _c(
+                          "div",
+                          { key: group, staticClass: "col-4 mb-3" },
+                          [
+                            _c("h4", {
+                              domProps: { textContent: _vm._s(group) }
+                            }),
+                            _vm._v(" "),
+                            _vm._l(p, function(permission) {
+                              return _c(
+                                "b-form-checkbox",
+                                {
+                                  key: permission.id,
+                                  attrs: { value: permission.id },
+                                  model: {
+                                    value: _vm.modalItem.permissions,
+                                    callback: function($$v) {
+                                      _vm.$set(
+                                        _vm.modalItem,
+                                        "permissions",
+                                        $$v
+                                      )
+                                    },
+                                    expression: "modalItem.permissions"
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                        " +
+                                      _vm._s(permission.name) +
+                                      "\n                    "
+                                  )
+                                ]
+                              )
+                            })
+                          ],
+                          2
+                        )
+                      }),
+                      0
+                    )
+                  ],
+                  1
+                )
+              ]
+            }
+          }
+        ])
+      }),
+      _vm._v(" "),
+      _c(
+        "b-modal",
+        {
+          attrs: { title: "" },
+          scopedSlots: _vm._u([
+            {
+              key: "modal-title",
+              fn: function() {
+                return [
+                  _c("icon", { staticClass: "mr-3" }, [_vm._v("trash-alt")]),
+                  _vm._v("\n            Удаление роли\n        ")
+                ]
+              },
+              proxy: true
+            },
+            {
+              key: "modal-footer",
+              fn: function(ref) {
+                var ok = ref.ok
+                var cancel = ref.cancel
+                var hide = ref.hide
+                return [
+                  _c(
+                    "b-button",
+                    {
+                      attrs: { variant: "secondary" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          $event.stopPropagation()
+                          return hide()
+                        }
+                      }
+                    },
+                    [_vm._v("\n                Нет, не удалять\n            ")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "b-button",
+                    {
+                      attrs: { variant: "danger" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          $event.stopPropagation()
+                          return _vm.removeFaq()
+                        }
+                      }
+                    },
+                    [_vm._v("\n                Да, удалить\n            ")]
+                  )
+                ]
+              }
+            }
+          ]),
+          model: {
+            value: _vm.removeModal,
+            callback: function($$v) {
+              _vm.removeModal = $$v
+            },
+            expression: "removeModal"
+          }
+        },
+        [
+          _vm._v(" "),
+          _c("p", { staticClass: "mb-0" }, [
+            _vm._v("Вы действительно хотите удалить роль?")
+          ])
+        ]
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+        _vm._v(" "),
+        _c("th", { attrs: { width: "600" } }, [_vm._v("Имя")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Даты")]),
+        _vm._v(" "),
+        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
+      ])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/errors/403.vue?vue&type=template&id=2ad65b92&":
 /*!**************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/admin/views/errors/403.vue?vue&type=template&id=2ad65b92& ***!
@@ -144805,13 +145801,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _views_Messages__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./views/Messages */ "./resources/js/admin/views/Messages.vue");
 /* harmony import */ var _views_Partners__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./views/Partners */ "./resources/js/admin/views/Partners.vue");
 /* harmony import */ var _views_PaymentSystems__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./views/PaymentSystems */ "./resources/js/admin/views/PaymentSystems.vue");
-/* harmony import */ var _views_settings_Scripts__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./views/settings/Scripts */ "./resources/js/admin/views/settings/Scripts.vue");
-/* harmony import */ var _views_settings_Social__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./views/settings/Social */ "./resources/js/admin/views/settings/Social.vue");
-/* harmony import */ var _views_errors_403__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./views/errors/403 */ "./resources/js/admin/views/errors/403.vue");
-/* harmony import */ var _views_errors_404__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./views/errors/404 */ "./resources/js/admin/views/errors/404.vue");
-/* harmony import */ var _views_errors_500__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./views/errors/500 */ "./resources/js/admin/views/errors/500.vue");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_18___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_18__);
+/* harmony import */ var _views_Roles__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./views/Roles */ "./resources/js/admin/views/Roles.vue");
+/* harmony import */ var _views_settings_Scripts__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./views/settings/Scripts */ "./resources/js/admin/views/settings/Scripts.vue");
+/* harmony import */ var _views_settings_Social__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./views/settings/Social */ "./resources/js/admin/views/settings/Social.vue");
+/* harmony import */ var _views_errors_403__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./views/errors/403 */ "./resources/js/admin/views/errors/403.vue");
+/* harmony import */ var _views_errors_404__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./views/errors/404 */ "./resources/js/admin/views/errors/404.vue");
+/* harmony import */ var _views_errors_500__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./views/errors/500 */ "./resources/js/admin/views/errors/500.vue");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_19___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_19__);
+
 
 
 
@@ -144843,6 +145841,10 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
       redirect: {
         name: 'pages'
       }
+    }, {
+      path: 'roles',
+      component: _views_Roles__WEBPACK_IMPORTED_MODULE_13__["default"],
+      name: 'roles'
     }, {
       path: 'pages',
       component: _views_Pages_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
@@ -144883,11 +145885,11 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
       }, {
         path: 'scripts',
         name: 'settingsScripts',
-        component: _views_settings_Scripts__WEBPACK_IMPORTED_MODULE_13__["default"]
+        component: _views_settings_Scripts__WEBPACK_IMPORTED_MODULE_14__["default"]
       }, {
         path: 'social',
         name: 'settingsSocial',
-        component: _views_settings_Social__WEBPACK_IMPORTED_MODULE_14__["default"]
+        component: _views_settings_Social__WEBPACK_IMPORTED_MODULE_15__["default"]
       }]
     }]
   }, {
@@ -144900,15 +145902,15 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
     children: [{
       path: '403',
       name: 'error403',
-      component: _views_errors_403__WEBPACK_IMPORTED_MODULE_15__["default"]
+      component: _views_errors_403__WEBPACK_IMPORTED_MODULE_16__["default"]
     }, {
       path: '404',
       name: 'error404',
-      component: _views_errors_404__WEBPACK_IMPORTED_MODULE_16__["default"]
+      component: _views_errors_404__WEBPACK_IMPORTED_MODULE_17__["default"]
     }, {
       path: '500',
       name: 'error500',
-      component: _views_errors_500__WEBPACK_IMPORTED_MODULE_17__["default"]
+      component: _views_errors_500__WEBPACK_IMPORTED_MODULE_18__["default"]
     }]
   }, {
     path: '*',
@@ -144917,7 +145919,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
     }
   }]
 });
-axios__WEBPACK_IMPORTED_MODULE_18___default.a.interceptors.response.use(function (response) {
+axios__WEBPACK_IMPORTED_MODULE_19___default.a.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
   if (error.response.status === 401) {
@@ -145165,6 +146167,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _partners__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./partners */ "./resources/js/admin/store/partners.js");
 /* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./messages */ "./resources/js/admin/store/messages.js");
 /* harmony import */ var _paymentSystems__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./paymentSystems */ "./resources/js/admin/store/paymentSystems.js");
+/* harmony import */ var _permissions__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./permissions */ "./resources/js/admin/store/permissions.js");
+/* harmony import */ var _roles__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./roles */ "./resources/js/admin/store/roles.js");
+
+
 
 
 
@@ -145187,7 +146193,9 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_1__
     settings: _settings__WEBPACK_IMPORTED_MODULE_7__["default"],
     partners: _partners__WEBPACK_IMPORTED_MODULE_8__["default"],
     messages: _messages__WEBPACK_IMPORTED_MODULE_9__["default"],
-    paymentSystems: _paymentSystems__WEBPACK_IMPORTED_MODULE_10__["default"]
+    paymentSystems: _paymentSystems__WEBPACK_IMPORTED_MODULE_10__["default"],
+    permissions: _permissions__WEBPACK_IMPORTED_MODULE_11__["default"],
+    roles: _roles__WEBPACK_IMPORTED_MODULE_12__["default"]
   }
 }));
 
@@ -145250,6 +146258,51 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _resource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resource */ "./resources/js/admin/store/resource.js");
 
 /* harmony default export */ __webpack_exports__["default"] = (Object(_resource__WEBPACK_IMPORTED_MODULE_0__["default"])('payment-systems'));
+
+/***/ }),
+
+/***/ "./resources/js/admin/store/permissions.js":
+/*!*************************************************!*\
+  !*** ./resources/js/admin/store/permissions.js ***!
+  \*************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  namespaced: true,
+  state: function state() {
+    return {
+      permissions: null
+    };
+  },
+  mutations: {
+    SET_PERMISSIONS: function SET_PERMISSIONS(state, permissions) {
+      state.permissions = permissions;
+    }
+  },
+  actions: {
+    get: function get(_ref) {
+      var commit = _ref.commit,
+          dispatch = _ref.dispatch;
+      return new Promise(function (resolve) {
+        dispatch('auth/withAuthorized', null, {
+          root: true
+        }).then(function () {
+          axios__WEBPACK_IMPORTED_MODULE_0___default.a.get('/api/permissions').then(function (_ref2) {
+            var data = _ref2.data;
+            commit('SET_PERMISSIONS', data.data);
+            resolve(data.data);
+          });
+        });
+      });
+    }
+  }
+});
 
 /***/ }),
 
@@ -145509,19 +146562,23 @@ __webpack_require__.r(__webpack_exports__);
           if (typeof state.items[_page] !== 'undefined') {
             resolve(state.items[_page]);
           } else {
-            axios__WEBPACK_IMPORTED_MODULE_0___default.a.get('/api/' + resourceName, {
-              params: {
-                page: _page
-              }
-            }).then(function (_ref4) {
-              var data = _ref4.data;
-              commit('SET_PAGINATION', {
-                page: _page,
-                data: data.data,
-                total: data.meta.total,
-                perPage: data.meta.per_page
+            dispatch('auth/withAuthorized', null, {
+              root: true
+            }).then(function () {
+              axios__WEBPACK_IMPORTED_MODULE_0___default.a.get('/api/' + resourceName, {
+                params: {
+                  page: _page
+                }
+              }).then(function (_ref4) {
+                var data = _ref4.data;
+                commit('SET_PAGINATION', {
+                  page: _page,
+                  data: data.data,
+                  total: data.meta.total,
+                  perPage: data.meta.per_page
+                });
+                resolve(data.data);
               });
-              resolve(data.data);
             });
           }
         });
@@ -145531,29 +146588,43 @@ __webpack_require__.r(__webpack_exports__);
             state = _ref5.state,
             dispatch = _ref5.dispatch;
         return new Promise(function (resolve) {
-          axios__WEBPACK_IMPORTED_MODULE_0___default.a.post('/api/' + resourceName, item).then(function (_ref6) {
-            var data = _ref6.data;
-            commit('ADD_ITEM', data.data);
-            resolve(data.data);
+          dispatch('auth/withAuthorized', null, {
+            root: true
+          }).then(function () {
+            axios__WEBPACK_IMPORTED_MODULE_0___default.a.post('/api/' + resourceName, item).then(function (_ref6) {
+              var data = _ref6.data;
+              commit('ADD_ITEM', data.data);
+              resolve(data.data);
+            });
           });
         });
       },
       update: function update(_ref7, item) {
-        var commit = _ref7.commit;
+        var commit = _ref7.commit,
+            dispatch = _ref7.dispatch;
         return new Promise(function (resolve) {
-          axios__WEBPACK_IMPORTED_MODULE_0___default.a.put('/api/' + resourceName + '/' + item.id, item).then(function (_ref8) {
-            var data = _ref8.data;
-            commit('RESET_PAGINATION');
-            resolve(data.data);
+          dispatch('auth/withAuthorized', null, {
+            root: true
+          }).then(function () {
+            axios__WEBPACK_IMPORTED_MODULE_0___default.a.put('/api/' + resourceName + '/' + item.id, item).then(function (_ref8) {
+              var data = _ref8.data;
+              commit('RESET_PAGINATION');
+              resolve(data.data);
+            });
           });
         });
       },
       remove: function remove(_ref9, item) {
-        var commit = _ref9.commit;
+        var commit = _ref9.commit,
+            dispatch = _ref9.dispatch;
         return new Promise(function (resolve) {
-          axios__WEBPACK_IMPORTED_MODULE_0___default.a["delete"]('/api/' + resourceName + '/' + item.id).then(function () {
-            commit('REMOVE_ITEM', item);
-            resolve(true);
+          dispatch('auth/withAuthorized', null, {
+            root: true
+          }).then(function () {
+            axios__WEBPACK_IMPORTED_MODULE_0___default.a["delete"]('/api/' + resourceName + '/' + item.id).then(function () {
+              commit('REMOVE_ITEM', item);
+              resolve(true);
+            });
           });
         });
       }
@@ -145575,6 +146646,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _resource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resource */ "./resources/js/admin/store/resource.js");
 
 /* harmony default export */ __webpack_exports__["default"] = (Object(_resource__WEBPACK_IMPORTED_MODULE_0__["default"])('reviews'));
+
+/***/ }),
+
+/***/ "./resources/js/admin/store/roles.js":
+/*!*******************************************!*\
+  !*** ./resources/js/admin/store/roles.js ***!
+  \*******************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _resource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resource */ "./resources/js/admin/store/resource.js");
+
+/* harmony default export */ __webpack_exports__["default"] = (Object(_resource__WEBPACK_IMPORTED_MODULE_0__["default"])('roles'));
 
 /***/ }),
 
@@ -145615,7 +146701,8 @@ __webpack_require__.r(__webpack_exports__);
   actions: {
     get: function get(_ref, keys) {
       var commit = _ref.commit,
-          state = _ref.state;
+          state = _ref.state,
+          dispatch = _ref.dispatch;
       return new Promise(function (resolve) {
         var result = {};
         var remoteKeys = [];
@@ -145650,39 +146737,43 @@ __webpack_require__.r(__webpack_exports__);
         }
 
         if (remoteKeys.length) {
-          axios__WEBPACK_IMPORTED_MODULE_0___default.a.post('/api/settings/get', {
-            settings: remoteKeys
-          }).then(function (_ref2) {
-            var data = _ref2.data;
-            var updated_at = null;
-            var _iteratorNormalCompletion2 = true;
-            var _didIteratorError2 = false;
-            var _iteratorError2 = undefined;
+          dispatch('auth/withAuthorized', null, {
+            root: true
+          }).then(function () {
+            axios__WEBPACK_IMPORTED_MODULE_0___default.a.post('/api/settings/get', {
+              settings: remoteKeys
+            }).then(function (_ref2) {
+              var data = _ref2.data;
+              var updated_at = null;
+              var _iteratorNormalCompletion2 = true;
+              var _didIteratorError2 = false;
+              var _iteratorError2 = undefined;
 
-            try {
-              for (var _iterator2 = data.data[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
-                var item = _step2.value;
-                result[item.key] = item.value;
-                updated_at = item.updated_at;
-              }
-            } catch (err) {
-              _didIteratorError2 = true;
-              _iteratorError2 = err;
-            } finally {
               try {
-                if (!_iteratorNormalCompletion2 && _iterator2["return"] != null) {
-                  _iterator2["return"]();
+                for (var _iterator2 = data.data[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
+                  var item = _step2.value;
+                  result[item.key] = item.value;
+                  updated_at = item.updated_at;
                 }
+              } catch (err) {
+                _didIteratorError2 = true;
+                _iteratorError2 = err;
               } finally {
-                if (_didIteratorError2) {
-                  throw _iteratorError2;
+                try {
+                  if (!_iteratorNormalCompletion2 && _iterator2["return"] != null) {
+                    _iterator2["return"]();
+                  }
+                } finally {
+                  if (_didIteratorError2) {
+                    throw _iteratorError2;
+                  }
                 }
               }
-            }
 
-            commit('SET', data.data);
-            result.updated_at = updated_at;
-            resolve(result);
+              commit('SET', data.data);
+              result.updated_at = updated_at;
+              resolve(result);
+            });
           });
         } else {
           resolve(result);
@@ -145691,13 +146782,18 @@ __webpack_require__.r(__webpack_exports__);
     },
     set: function set(_ref3, data) {
       var commit = _ref3.commit,
-          state = _ref3.state;
+          state = _ref3.state,
+          dispatch = _ref3.dispatch;
       return new Promise(function (resolve) {
-        axios__WEBPACK_IMPORTED_MODULE_0___default.a.post('/api/settings/set', {
-          settings: data
+        dispatch('auth/withAuthorized', null, {
+          root: true
         }).then(function () {
-          commit('SET_VALUES', data);
-          resolve(true);
+          axios__WEBPACK_IMPORTED_MODULE_0___default.a.post('/api/settings/set', {
+            settings: data
+          }).then(function () {
+            commit('SET_VALUES', data);
+            resolve(true);
+          });
         });
       });
     }
@@ -146381,6 +147477,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Reviews_vue_vue_type_template_id_3b85aee8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Reviews_vue_vue_type_template_id_3b85aee8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Roles.vue":
+/*!********************************************!*\
+  !*** ./resources/js/admin/views/Roles.vue ***!
+  \********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Roles_vue_vue_type_template_id_6911a46e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Roles.vue?vue&type=template&id=6911a46e& */ "./resources/js/admin/views/Roles.vue?vue&type=template&id=6911a46e&");
+/* harmony import */ var _Roles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Roles.vue?vue&type=script&lang=js& */ "./resources/js/admin/views/Roles.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Roles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Roles_vue_vue_type_template_id_6911a46e___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Roles_vue_vue_type_template_id_6911a46e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/admin/views/Roles.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Roles.vue?vue&type=script&lang=js&":
+/*!*********************************************************************!*\
+  !*** ./resources/js/admin/views/Roles.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Roles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./Roles.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Roles.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Roles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/admin/views/Roles.vue?vue&type=template&id=6911a46e&":
+/*!***************************************************************************!*\
+  !*** ./resources/js/admin/views/Roles.vue?vue&type=template&id=6911a46e& ***!
+  \***************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Roles_vue_vue_type_template_id_6911a46e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./Roles.vue?vue&type=template&id=6911a46e& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/admin/views/Roles.vue?vue&type=template&id=6911a46e&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Roles_vue_vue_type_template_id_6911a46e___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Roles_vue_vue_type_template_id_6911a46e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

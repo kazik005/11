@@ -103,48 +103,56 @@ export default function(resourceName) {
                     if (typeof state.items[page] !== 'undefined') {
                         resolve(state.items[page])
                     } else {
-                        axios.get('/api/' + resourceName, {
-                            params: {
-                                page,
-                            },
-                        }).then(({ data }) => {
-                            commit('SET_PAGINATION', {
-                                page,
-                                data: data.data,
-                                total: data.meta.total,
-                                perPage: data.meta.per_page,
-                            })
+                        dispatch('auth/withAuthorized', null, { root: true }).then(() => {
+                            axios.get('/api/' + resourceName, {
+                                params: {
+                                    page,
+                                },
+                            }).then(({data}) => {
+                                commit('SET_PAGINATION', {
+                                    page,
+                                    data: data.data,
+                                    total: data.meta.total,
+                                    perPage: data.meta.per_page,
+                                })
 
-                            resolve(data.data)
+                                resolve(data.data)
+                            })
                         })
                     }
                 })
             },
             create({ commit, state, dispatch }, item) {
                 return new Promise((resolve) => {
-                    axios.post('/api/' + resourceName, item)
-                        .then(({ data }) => {
-                            commit('ADD_ITEM', data.data)
-                            resolve(data.data)
-                        })
+                    dispatch('auth/withAuthorized', null, { root: true }).then(() => {
+                        axios.post('/api/' + resourceName, item)
+                            .then(({data}) => {
+                                commit('ADD_ITEM', data.data)
+                                resolve(data.data)
+                            })
+                    })
                 })
             },
-            update({ commit }, item) {
+            update({ commit, dispatch }, item) {
                 return new Promise((resolve) => {
-                    axios.put('/api/' + resourceName + '/' + item.id, item)
-                        .then(({ data }) => {
-                            commit('RESET_PAGINATION')
-                            resolve(data.data)
-                        })
+                    dispatch('auth/withAuthorized', null, { root: true }).then(() => {
+                        axios.put('/api/' + resourceName + '/' + item.id, item)
+                            .then(({data}) => {
+                                commit('RESET_PAGINATION')
+                                resolve(data.data)
+                            })
+                    })
                 })
             },
-            remove({ commit }, item) {
+            remove({ commit, dispatch }, item) {
                 return new Promise((resolve) => {
-                    axios.delete('/api/' + resourceName + '/' + item.id)
-                        .then(() => {
-                            commit('REMOVE_ITEM', item)
-                            resolve(true)
-                        })
+                    dispatch('auth/withAuthorized', null, { root: true }).then(() => {
+                        axios.delete('/api/' + resourceName + '/' + item.id)
+                            .then(() => {
+                                commit('REMOVE_ITEM', item)
+                                resolve(true)
+                            })
+                    })
                 })
             },
         },

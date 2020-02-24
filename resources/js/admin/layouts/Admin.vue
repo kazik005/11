@@ -50,6 +50,12 @@
         computed: {
             menu() {
                 let result = [];
+                if (this.$permission('roles:browse')) {
+                    result.push({
+                        route: 'roles',
+                        title: 'Роли',
+                    })
+                }
                 if (this.$permission('pages:browse')) {
                     result.push({
                         route: 'pages',

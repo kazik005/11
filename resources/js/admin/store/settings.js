@@ -21,7 +21,7 @@ export default {
         },
     },
     actions: {
-        get({ commit, state }, keys) {
+        get({ commit, state, dispatch }, keys) {
             return new Promise(resolve => {
                 let result = {}
                 let remoteKeys = []
@@ -34,30 +34,34 @@ export default {
                     }
                 }
                 if (remoteKeys.length) {
-                    axios.post('/api/settings/get', {
-                        settings: remoteKeys,
-                    }).then(({ data }) => {
-                        let updated_at = null;
-                        for(let item of data.data) {
-                            result[item.key] = item.value;
-                            updated_at = item.updated_at;
-                        }
-                        commit('SET', data.data)
-                        result.updated_at = updated_at
-                        resolve(result)
+                    dispatch('auth/withAuthorized', null, { root: true }).then(() => {
+                        axios.post('/api/settings/get', {
+                            settings: remoteKeys,
+                        }).then(({data}) => {
+                            let updated_at = null;
+                            for (let item of data.data) {
+                                result[item.key] = item.value;
+                                updated_at = item.updated_at;
+                            }
+                            commit('SET', data.data)
+                            result.updated_at = updated_at
+                            resolve(result)
+                        })
                     })
                 } else {
                     resolve(result)
                 }
             })
         },
-        set({ commit, state }, data) {
+        set({ commit, state, dispatch }, data) {
             return new Promise(resolve => {
-                axios.post('/api/settings/set', { settings: data })
-                    .then(() => {
-                        commit('SET_VALUES', data)
-                        resolve(true)
-                    })
+                dispatch('auth/withAuthorized', null, { root: true }).then(() => {
+                    axios.post('/api/settings/set', {settings: data})
+                        .then(() => {
+                            commit('SET_VALUES', data)
+                            resolve(true)
+                        })
+                })
             })
         },
     },
