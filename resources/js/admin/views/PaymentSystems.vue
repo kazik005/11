@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">money-check-alt</icon> Способы оплаты
+                <span class="small text-muted" v-if="$store.state.paymentSystems.total !== null">
+                    {{ items.length | plural('Показан %d способ оплаты', 'Показано %d способа оплаты', 'Показано %d способов оплаты') }} из {{ $store.state.paymentSystems.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('payment_systems:create')" size="sm" class="ml-auto" @click.prevent.stop="createPaymentSystem()">
                 <icon class="mr-2">plus</icon>
@@ -134,6 +137,7 @@
     import lower from '../filters/lower'
     import maxLength from '../filters/maxLength'
     import Alert from '../Alert'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -146,7 +150,7 @@
             })
         },
         components: {Icon},
-        filters: {dateTime, maxLength, lower},
+        filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
             title: 'Способы оплаты',
         },

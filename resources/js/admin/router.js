@@ -13,6 +13,7 @@ import Partners from './views/Partners'
 import PaymentSystems from './views/PaymentSystems'
 import Roles from './views/Roles'
 import Users from './views/Users'
+import Statistics from './views/Statistics'
 import SettingsScripts from './views/settings/Scripts'
 import SettingsSocial from './views/settings/Social'
 import Error403 from './views/errors/403'
@@ -33,6 +34,11 @@ const router = new Router({
                 {
                     path: '',
                     redirect: { name: 'pages' },
+                },
+                {
+                    path: 'statistics',
+                    component: Statistics,
+                    name: 'statistics',
                 },
                 {
                     path: 'roles',

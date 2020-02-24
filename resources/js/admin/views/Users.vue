@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">users</icon> Пользователи
+                <span class="small text-muted" v-if="$store.state.users.total !== null">
+                    {{ items.length | plural('Показан %d пользователь', 'Показано %d пользователя', 'Показано %d пользователей') }} из {{ $store.state.users.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('users:create')" size="sm" class="ml-auto" @click.prevent.stop="createUser()">
                 <icon class="mr-2">plus</icon>
@@ -183,6 +186,7 @@
     import VueNumberInput from '@chenfengyuan/vue-number-input'
     import axios from 'axios'
     import CustomSelect from '../components/CustomSelect'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -195,7 +199,7 @@
             })
         },
         components: {Icon, VueNumberInput, CustomSelect},
-        filters: {dateTime, maxLength, lower},
+        filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
             title: 'Пользователи',
         },

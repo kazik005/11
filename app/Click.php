@@ -22,4 +22,9 @@ class Click extends Model
     {
         return $this->belongsTo(City::class);
     }
+
+    public function partner()
+    {
+        return $this->belongsTo(Partner::class);
+    }
 }

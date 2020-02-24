@@ -18,7 +18,6 @@ class CreatePermissionsTable extends Migration
             $table->string('slug')->unique();
             $table->string('group');
             $table->string('name');
-            $table->timestamps();
         });
     }
 

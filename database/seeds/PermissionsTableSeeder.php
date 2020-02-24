@@ -16,6 +16,9 @@ class PermissionsTableSeeder extends Seeder
         $this->group('Права', function() {
             $this->permission('permissions:browse', 'Просмотр прав');
         });
+        $this->group('Статистика', function() {
+            $this->permission('statistics:browse', 'Просмотр статистики');
+        });
         $this->generate('Пользователи', 'users', 'пользователей');
         $this->generate('Роли', 'roles', 'ролей');
         $this->generate('FAQ', 'faq', 'FAQ');

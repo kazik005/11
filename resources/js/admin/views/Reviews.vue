@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">thumbs-up</icon> Отзывы
+                <span class="small text-muted" v-if="$store.state.reviews.total !== null">
+                    {{ items.length | plural('Показан %d отзыв', 'Показано %d отзыва', 'Показано %d отзывов') }} из {{ $store.state.reviews.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('reviews:create')" size="sm" class="ml-auto" @click.prevent.stop="createReview()">
                 <icon class="mr-2">plus</icon>
@@ -157,6 +160,7 @@
     import Alert from '../Alert'
     import ImageInput from '../components/ImageInput'
     import RatingInput from '../components/RatingInput'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -169,7 +173,7 @@
             })
         },
         components: {ImageInput, Icon, RatingInput},
-        filters: {dateTime, maxLength, lower},
+        filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
             title: 'Отзывы',
         },

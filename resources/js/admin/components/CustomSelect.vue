@@ -16,9 +16,33 @@
     ></multiselect>
 </template>
 
+<style lang="scss">
+    @import '~vue-multiselect/dist/vue-multiselect.min.css';
+    .multiselect__tags {
+        display: block;
+        padding: 0.7rem 1.25rem;
+        font-size: 1rem;
+        font-weight: 400;
+        color: #8492A6;
+        border: 1px solid #E0E6ED;
+        border-radius: 0.25rem;
+        box-shadow: inset 0 1px 1px rgba(31, 45, 61, 0.075);
+        transition: all 0.2s ease;
+    }
+    .multiselect__single {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin: 0;
+        display: inline;
+        padding: 0;
+    }
+    .multiselect__select {
+        height: 50px;
+    }
+</style>
+
 <script>
     import Multiselect from 'vue-multiselect'
-    import 'vue-multiselect/dist/vue-multiselect.min.css'
 
     export default {
         components: {

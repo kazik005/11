@@ -11,6 +11,7 @@ class Permission extends Model
     protected $casts = [
         'id' => 'integer',
     ];
+    public $timestamps = false;
 
     public function roles()
     {

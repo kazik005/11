@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">question</icon> FAQ
+                <span class="small text-muted" v-if="$store.state.faq.total !== null">
+                    {{ items.length | plural('Показан %d вопрос', 'Показано %d вопроса', 'Показано %d вопросов') }} из {{ $store.state.faq.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('faq:create')" size="sm" class="ml-auto" @click.prevent.stop="createFaq()">
                 <icon class="mr-2">plus</icon>
@@ -147,6 +150,7 @@
     import maxLength from '../filters/maxLength'
     import lower from '../filters/lower'
     import Alert from '../Alert'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -159,7 +163,7 @@
             })
         },
         components: {Icon},
-        filters: {dateTime, maxLength, lower},
+        filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
             title: 'FAQ',
         },

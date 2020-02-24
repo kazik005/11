@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">award</icon> Роли
+                <span class="small text-muted" v-if="$store.state.roles.total !== null">
+                    {{ items.length | plural('Показана %d роль', 'Показано %d роли', 'Показано %d ролей') }} из {{ $store.state.roles.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('roles:create')" size="sm" class="ml-auto" @click.prevent.stop="createRole()">
                 <icon class="mr-2">plus</icon>
@@ -157,6 +160,7 @@
     import lower from '../filters/lower'
     import Alert from '../Alert'
     import VueNumberInput from '@chenfengyuan/vue-number-input'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -169,7 +173,7 @@
             })
         },
         components: {Icon, VueNumberInput},
-        filters: {dateTime, maxLength, lower},
+        filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
             title: 'Роли',
         },

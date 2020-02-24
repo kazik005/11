@@ -13,14 +13,18 @@ export default {
     },
 
     actions: {
-        get({ commit, dispatch }) {
+        get({ commit, dispatch, state }) {
             return new Promise(resolve => {
-                dispatch('auth/withAuthorized', null, { root: true }).then(() => {
-                    axios.get('/api/permissions').then(({data}) => {
-                        commit('SET_PERMISSIONS', data.data)
-                        resolve(data.data)
+                if (state.permissions !== null) {
+                    resolve(state.permissions)
+                } else {
+                    dispatch('auth/withAuthorized', null, {root: true}).then(() => {
+                        axios.get('/api/permissions').then(({data}) => {
+                            commit('SET_PERMISSIONS', data.data)
+                            resolve(data.data)
+                        })
                     })
-                })
+                }
             })
         },
     },

@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">book</icon> Блог
+                <span class="small text-muted" v-if="$store.state.posts.total !== null">
+                    {{ items.length | plural('Показана %d запись', 'Показано %d записи', 'Показано %d записей') }} из {{ $store.state.posts.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('posts:create')" size="sm" class="ml-auto" @click.prevent.stop="createPost()">
                 <icon class="mr-2">plus</icon>
@@ -176,6 +179,7 @@
     import slugify from 'slugify'
     import Alert from '../Alert'
     import ImageInput from '../components/ImageInput'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -188,7 +192,7 @@
             })
         },
         components: {Icon, ImageInput},
-        filters: {dateTime, lower},
+        filters: {dateTime, lower, plural},
         metaInfo: {
             title: 'Записи',
         },

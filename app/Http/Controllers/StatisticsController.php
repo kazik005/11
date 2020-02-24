@@ -11,7 +11,7 @@ use DeviceDetector\DeviceDetector;
 use Illuminate\Support\Facades\Request;
 use DeviceDetector\Parser\Device\DeviceParserAbstract;
 
-class StatController extends Controller
+class StatisticsController extends Controller
 {
     /**
      * @param $hash

@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">piggy-bank</icon> Партнёры
+                <span class="small text-muted" v-if="$store.state.partners.total !== null">
+                    {{ items.length | plural('Показан %d партнёр', 'Показано %d партнёра', 'Показано %d партнёров') }} из {{ $store.state.partners.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('partners:create')" size="sm" class="ml-auto" @click.prevent.stop="createPartner()">
                 <icon class="mr-2">plus</icon>
@@ -14,20 +17,20 @@
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
-                    <tr>
-                        <th width="40">№</th>
-                        <th>Картинка</th>
-                        <th width="600">Название</th>
-                        <th width="100" class="text-right">Кликов</th>
-                        <th>Даты</th>
-                        <th class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">Действия</th>
-                    </tr>
+                        <tr>
+                            <th width="40">№</th>
+                            <th>Картинка</th>
+                            <th width="600">Название</th>
+                            <th width="100" class="text-right" v-if="$permission('statistics:browse')">Кликов</th>
+                            <th>Даты</th>
+                            <th class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">Действия</th>
+                        </tr>
                     </thead>
                     <tbody>
                     <tr v-for="(item, i) in items" :key="item.id">
                         <td>{{ item.id }}</td>
                         <td>
-                            <img :src="item.image" class="rounded" style="max-width:60px">
+                            <img :src="item.image" class="rounded" style="max-height:40px">
                         </td>
                         <td>
                             <span>{{ item.name }}</span>
@@ -35,7 +38,11 @@
                                 <a :href="item.link" target="_blank">{{ item.link }}</a>
                             </div>
                         </td>
-                        <td class="text-right">{{ item.clicks_counter }}</td>
+                        <td class="text-right" v-if="$permission('statistics:browse')">
+                            <router-link :to="{ name: 'statistics', query: { partner: item.id } }">
+                                {{ item.clicks_counter }}
+                            </router-link>
+                        </td>
                         <td>
                             <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                             <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
@@ -283,6 +290,7 @@
     import VueNumberInput from '@chenfengyuan/vue-number-input'
     import axios from 'axios'
     import CustomSelect from '../components/CustomSelect'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -295,7 +303,7 @@
             })
         },
         components: {Icon, ImageInput, PercentInput, VueNumberInput, CustomSelect},
-        filters: {dateTime, lower},
+        filters: {dateTime, lower, plural},
         metaInfo: {
             title: 'Партнёры',
         },

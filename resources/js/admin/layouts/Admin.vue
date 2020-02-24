@@ -134,6 +134,13 @@
                         icon: 'align-justify',
                     })
                 }
+                if (this.$permission('statistics:browse')) {
+                    result.push({
+                        route: 'statistics',
+                        title: 'Статистика',
+                        icon: 'chart-line',
+                    })
+                }
                 if (this.$permission('settings:scripts') || this.$permission('settings:social')) {
                     result.push({
                         route: 'settings',

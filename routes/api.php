@@ -39,6 +39,9 @@ Route::get('roles/select', 'RolesController@select');
 Route::apiResource('roles', 'RolesController');
 Route::apiResource('users', 'UsersController');
 
+Route::get('statistics/clicks', 'StatisticsController@clicks');
+Route::get('statistics/filters', 'StatisticsController@filters');
+
 Route::post('uploads/crop', 'UploadsController@crop');
 
 Route::post('settings/get', 'SettingsController@get');

@@ -3,6 +3,9 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">file</icon> Страницы
+                <span class="small text-muted" v-if="$store.state.pages.total !== null">
+                    {{ items.length | plural('Показана %d страница', 'Показано %d страницы', 'Показано %d страниц') }} из {{ $store.state.pages.total }}
+                </span>
             </div>
             <b-button variant="primary" v-if="$permission('pages:create')" size="sm" class="ml-auto" @click.prevent.stop="createPage()">
                 <icon class="mr-2">plus</icon>
@@ -161,6 +164,7 @@
     import slugify from 'slugify'
     import Alert from '../Alert'
     import lower from '../filters/lower'
+    import plural from 'plural-ru'
 
     export default {
         beforeRouteEnter(to, from, next) {
@@ -173,7 +177,7 @@
             })
         },
         components: {Icon},
-        filters: {dateTime, lower},
+        filters: {dateTime, lower, plural},
         metaInfo: {
             title: 'Страницы',
         },
