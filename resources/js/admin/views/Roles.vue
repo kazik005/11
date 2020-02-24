@@ -72,6 +72,7 @@
                         <b-form-input id="name"
                                       v-model="modalItem.name"
                                       name="name"
+                                      @input="generateSlug"
                                       :state="errors.length ? false : null"
                         ></b-form-input>
                     </b-form-group>
@@ -86,6 +87,7 @@
                     >
                         <b-form-input id="slug"
                                       v-model="modalItem.slug"
+                                      @input="modalSlugTouched = true"
                                       name="slug"
                                       :state="errors.length ? false : null"
                         ></b-form-input>
@@ -151,6 +153,7 @@
     import Icon from '../components/Icon'
     import dateTime from '../filters/dateTime'
     import maxLength from '../filters/maxLength'
+    import slugify from 'slugify'
     import lower from '../filters/lower'
     import Alert from '../Alert'
     import VueNumberInput from '@chenfengyuan/vue-number-input'
@@ -175,6 +178,7 @@
                 page: this.$route.query.page || 1,
                 modal: false,
                 modalType: 'create',
+                modalSlugTouched: false,
                 modalItem: {
                     slug: '',
                     name: '',
@@ -205,6 +209,7 @@
                     if (this.$route.query.action === 'create') {
                         this.modal = true
                         this.modalType = 'create'
+                        this.modalSlugTouched = false
                         this.modalItem = {
                             slug: '',
                             name: '',
@@ -223,6 +228,7 @@
                             if (this.$route.query.action === 'edit') {
                                 this.modalItem = role
                                 this.modalType = 'edit'
+                                this.modalSlugTouched = true
                                 this.modal = true
                             } else if (this.$route.query.action === 'remove') {
                                 this.toRemove = role
@@ -274,6 +280,7 @@
                         action: 'create',
                     },
                 })
+                this.modalSlugTouched = false
                 this.modalItem = {
                     slug: '',
                     name: '',
@@ -292,6 +299,7 @@
                         id: faq.id,
                     },
                 })
+                this.modalSlugTouched = true
                 this.modalItem = Object.assign({}, faq)
                 this.modalType = 'edit'
                 this.modal = true
@@ -352,6 +360,11 @@
                         this.resetQuery()
                     })
                     .catch(Alert.unknownError)
+            },
+            generateSlug() {
+                if (this.modalSlugTouched == false) {
+                    this.modalItem.slug = slugify(this.modalItem.name).toLowerCase()
+                }
             },
         }
     }

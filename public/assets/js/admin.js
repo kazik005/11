@@ -6493,10 +6493,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Icon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/Icon */ "./resources/js/admin/components/Icon.vue");
 /* harmony import */ var _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../filters/dateTime */ "./resources/js/admin/filters/dateTime.js");
 /* harmony import */ var _filters_maxLength__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../filters/maxLength */ "./resources/js/admin/filters/maxLength.js");
-/* harmony import */ var _filters_lower__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../filters/lower */ "./resources/js/admin/filters/lower.js");
-/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Alert */ "./resources/js/admin/Alert.js");
-/* harmony import */ var _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chenfengyuan/vue-number-input */ "./node_modules/@chenfengyuan/vue-number-input/dist/vue-number-input.js");
-/* harmony import */ var _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var slugify__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! slugify */ "./node_modules/slugify/slugify.js");
+/* harmony import */ var slugify__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(slugify__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _filters_lower__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../filters/lower */ "./resources/js/admin/filters/lower.js");
+/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Alert */ "./resources/js/admin/Alert.js");
+/* harmony import */ var _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chenfengyuan/vue-number-input */ "./node_modules/@chenfengyuan/vue-number-input/dist/vue-number-input.js");
+/* harmony import */ var _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_6__);
 //
 //
 //
@@ -6646,6 +6648,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+
 
 
 
@@ -6666,12 +6671,12 @@ __webpack_require__.r(__webpack_exports__);
   },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"],
-    VueNumberInput: _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_5___default.a
+    VueNumberInput: _chenfengyuan_vue_number_input__WEBPACK_IMPORTED_MODULE_6___default.a
   },
   filters: {
     dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_1__["default"],
     maxLength: _filters_maxLength__WEBPACK_IMPORTED_MODULE_2__["default"],
-    lower: _filters_lower__WEBPACK_IMPORTED_MODULE_3__["default"]
+    lower: _filters_lower__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   metaInfo: {
     title: 'Роли'
@@ -6681,6 +6686,7 @@ __webpack_require__.r(__webpack_exports__);
       page: this.$route.query.page || 1,
       modal: false,
       modalType: 'create',
+      modalSlugTouched: false,
       modalItem: {
         slug: '',
         name: '',
@@ -6736,6 +6742,7 @@ __webpack_require__.r(__webpack_exports__);
         if (_this.$route.query.action === 'create') {
           _this.modal = true;
           _this.modalType = 'create';
+          _this.modalSlugTouched = false;
           _this.modalItem = {
             slug: '',
             name: '',
@@ -6776,6 +6783,7 @@ __webpack_require__.r(__webpack_exports__);
             if (_this.$route.query.action === 'edit') {
               _this.modalItem = role;
               _this.modalType = 'edit';
+              _this.modalSlugTouched = true;
               _this.modal = true;
             } else if (_this.$route.query.action === 'remove') {
               _this.toRemove = role;
@@ -6832,6 +6840,7 @@ __webpack_require__.r(__webpack_exports__);
           action: 'create'
         }
       });
+      this.modalSlugTouched = false;
       this.modalItem = {
         slug: '',
         name: '',
@@ -6850,6 +6859,7 @@ __webpack_require__.r(__webpack_exports__);
           id: faq.id
         }
       });
+      this.modalSlugTouched = true;
       this.modalItem = Object.assign({}, faq);
       this.modalType = 'edit';
       this.modal = true;
@@ -6872,21 +6882,21 @@ __webpack_require__.r(__webpack_exports__);
       if (this.modalType == 'create') {
         this.$store.dispatch('roles/create', this.modalItem).then(function () {
           _this4.modal = false;
-          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Роль создана');
+          _Alert__WEBPACK_IMPORTED_MODULE_5__["default"].success('Роль создана');
 
           _this4.update();
 
           _this4.resetQuery();
-        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_5__["default"].unknownError);
       } else {
         this.$store.dispatch('roles/update', this.modalItem).then(function () {
           _this4.modal = false;
-          _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Данные обновлены');
+          _Alert__WEBPACK_IMPORTED_MODULE_5__["default"].success('Данные обновлены');
 
           _this4.update();
 
           _this4.resetQuery();
-        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+        })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_5__["default"].unknownError);
       }
     },
     confirmRemoving: function confirmRemoving(page) {
@@ -6906,12 +6916,17 @@ __webpack_require__.r(__webpack_exports__);
 
       this.$store.dispatch('roles/remove', this.toRemove).then(function () {
         _this5.removeModal = false;
-        _Alert__WEBPACK_IMPORTED_MODULE_4__["default"].success('Роль удалёна');
+        _Alert__WEBPACK_IMPORTED_MODULE_5__["default"].success('Роль удалёна');
 
         _this5.update();
 
         _this5.resetQuery();
-      })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_4__["default"].unknownError);
+      })["catch"](_Alert__WEBPACK_IMPORTED_MODULE_5__["default"].unknownError);
+    },
+    generateSlug: function generateSlug() {
+      if (this.modalSlugTouched == false) {
+        this.modalItem.slug = slugify__WEBPACK_IMPORTED_MODULE_3___default()(this.modalItem.name).toLowerCase();
+      }
     }
   }
 });
@@ -126693,6 +126708,7 @@ var render = function() {
                                         name: "name",
                                         state: errors.length ? false : null
                                       },
+                                      on: { input: _vm.generateSlug },
                                       model: {
                                         value: _vm.modalItem.name,
                                         callback: function($$v) {
@@ -126746,6 +126762,11 @@ var render = function() {
                                         id: "slug",
                                         name: "slug",
                                         state: errors.length ? false : null
+                                      },
+                                      on: {
+                                        input: function($event) {
+                                          _vm.modalSlugTouched = true
+                                        }
                                       },
                                       model: {
                                         value: _vm.modalItem.slug,
