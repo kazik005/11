@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\City;
 use App\Click;
+use App\Country;
 use App\Partner;
 use GeoIp2\Database\Reader;
 use DeviceDetector\DeviceDetector;
@@ -31,11 +33,33 @@ class StatController extends Controller
             $click->ip = $ip;
             try {
                 $reader = new Reader(base_path('vendor/lysenkobv/maxmind-geolite2-database/city.mmdb'));
-                $record = $reader->city($ip);
-                $click->continent = $record->continent->names['ru'];
-                $click->country = $record->country->names['ru'];
-                $click->country_code = $record->country->isoCode;
-                $click->city = $record->city->names['ru'];
+                $record = $reader->city('131.101.141.50');
+                if ($record->country->geonameId !== null) {
+                    $country = Country::query()
+                        ->where('geoname_id', $record->country->geonameId)
+                        ->first();
+                    if (!$country) {
+                        $country = new Country;
+                        $country->geoname_id = $record->country->geonameId;
+                        $country->code = $record->country->isoCode;
+                        $country->name = $record->country->names['ru'];
+                        $country->save();
+                    }
+                    $click->country_id = $country->id;
+                    if ($record->city->geonameId !== null) {
+                        $city = City::query()
+                            ->where('geoname_id', $record->city->geonameId)
+                            ->first();
+                        if (!$city) {
+                            $city = new City;
+                            $city->geoname_id = $record->city->geonameId;
+                            $city->name = $record->city->names['ru'];
+                            $city->country_id = $country->id;
+                            $city->save();
+                        }
+                        $click->city_id = $city->id;
+                    }
+                }
             } catch(\Exception $e) {}
         }
 

@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateClicksTable extends Migration
 {
@@ -17,10 +18,10 @@ class CreateClicksTable extends Migration
             $table->bigIncrements('id');
             $table->integer('partner_id');
             $table->string('ip')->nullable();
-            $table->string('continent')->nullable();
-            $table->string('country')->nullable();
-            $table->string('country_code')->nullable();
-            $table->string('city')->nullable();
+            $table->bigInteger('country_id')->unsigned()->nullable();
+            $table->foreign('country_id')->on('countries')->references('id')->onDelete(DB::raw('SET NULL'));
+            $table->bigInteger('city_id')->unsigned()->nullable();
+            $table->foreign('city_id')->on('cities')->references('id')->onDelete(DB::raw('SET NULL'));
             $table->text('user_agent')->nullable();
             $table->text('referer')->nullable();
             $table->string('referer_domain')->nullable();

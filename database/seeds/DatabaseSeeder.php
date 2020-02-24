@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ReviewsTableSeeder::class);
         $this->call(PaymentSystemsTableSeeder::class);
         $this->call(PartnersTableSeeder::class);
+        $this->call(DummyClicksTableSeeder::class);
     }
 }
