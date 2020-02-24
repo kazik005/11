@@ -293,15 +293,6 @@
     import plural from 'plural-ru'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'partners:browse').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         components: {Icon, ImageInput, PercentInput, VueNumberInput, CustomSelect},
         filters: {dateTime, lower, plural},
         metaInfo: {
@@ -341,57 +332,63 @@
                 toRemove: null,
             }
         },
-        mounted() {
-            if (this.$permission('payment_systems:browse')) {
-                axios.get('/api/payment-systems/select').then(({data}) => {
-                    this.paymentSystemsOptions = data.data.map(el => ({
-                        value: el.id,
-                        text: el.name,
-                    }))
-                    this.loadingPaymentSystems = false
-                })
-            }
-            this.update().then(items => {
-                if (typeof this.$route.query.action !== 'undefined') {
-                    if (this.$route.query.action == 'create') {
-                        this.modal = true
-                        this.modalType = 'create'
-                        this.modalItem = {
-                            name: '',
-                            image: null,
-                            rate: null,
-                            min: null,
-                            max: null,
-                            min_age: null,
-                            max_age: null,
-                            min_term: null,
-                            max_term: null,
-                            link: '',
-                            type: null,
-                            grace_period: null,
-                            payment_systems: [],
-                        }
-                    } else {
-                        let page = null
-                        for(let item of items) {
-                            if (item.id == this.$route.query.id) {
-                                page = item
-                                break
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('partners:browse')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                if (this.$permission('payment_systems:browse')) {
+                    axios.get('/api/payment-systems/select').then(({data}) => {
+                        this.paymentSystemsOptions = data.data.map(el => ({
+                            value: el.id,
+                            text: el.name,
+                        }))
+                        this.loadingPaymentSystems = false
+                    })
+                }
+                this.update().then(items => {
+                    if (typeof this.$route.query.action !== 'undefined') {
+                        if (this.$route.query.action == 'create') {
+                            this.modal = true
+                            this.modalType = 'create'
+                            this.modalItem = {
+                                name: '',
+                                image: null,
+                                rate: null,
+                                min: null,
+                                max: null,
+                                min_age: null,
+                                max_age: null,
+                                min_term: null,
+                                max_term: null,
+                                link: '',
+                                type: null,
+                                grace_period: null,
+                                payment_systems: [],
                             }
-                        }
-                        if (page !== null) {
-                            if (this.$route.query.action == 'edit') {
-                                this.modalItem = page
-                                this.modalType = 'edit'
-                                this.modal = true
-                            } else if (this.$route.query.action == 'remove') {
-                                this.toRemove = page
-                                this.removeModal = true
+                        } else {
+                            let page = null
+                            for (let item of items) {
+                                if (item.id == this.$route.query.id) {
+                                    page = item
+                                    break
+                                }
+                            }
+                            if (page !== null) {
+                                if (this.$route.query.action == 'edit') {
+                                    this.modalItem = page
+                                    this.modalType = 'edit'
+                                    this.modal = true
+                                } else if (this.$route.query.action == 'remove') {
+                                    this.toRemove = page
+                                    this.removeModal = true
+                                }
                             }
                         }
                     }
-                }
-            })
+                })
+            }
         },
         watch: {
             page(page) {

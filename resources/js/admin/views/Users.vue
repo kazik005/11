@@ -189,15 +189,6 @@
     import plural from 'plural-ru'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'users:browse').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         components: {Icon, VueNumberInput, CustomSelect},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
@@ -223,52 +214,58 @@
                 loadingRoles: true,
             }
         },
-        mounted() {
-            if (this.$permission('roles:browse')) {
-                axios.get('/api/roles/select').then(({data}) => {
-                    this.rolesOptions = data.data
-                        .filter(role => role.level < this.$store.state.auth.user.level)
-                        .map(el => ({
-                            value: el.id,
-                            text: el.name,
-                        }))
-                    this.loadingRoles = false
-                })
-            }
-            this.update().then(items => {
-                if (typeof this.$route.query.action !== 'undefined') {
-                    if (this.$route.query.action === 'create') {
-                        this.modal = true
-                        this.modalType = 'create'
-                        this.modalItem = {
-                            name: '',
-                            email: '',
-                            password: '',
-                            confirmation_password: '',
-                            roles: [],
-                        }
-                    } else {
-                        let user = null
-                        for(let item of items) {
-                            if (item.id == this.$route.query.id) {
-                                user = item
-                                break
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('users:browse')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                if (this.$permission('roles:browse')) {
+                    axios.get('/api/roles/select').then(({data}) => {
+                        this.rolesOptions = data.data
+                            .filter(role => role.level < this.$store.state.auth.user.level)
+                            .map(el => ({
+                                value: el.id,
+                                text: el.name,
+                            }))
+                        this.loadingRoles = false
+                    })
+                }
+                this.update().then(items => {
+                    if (typeof this.$route.query.action !== 'undefined') {
+                        if (this.$route.query.action === 'create') {
+                            this.modal = true
+                            this.modalType = 'create'
+                            this.modalItem = {
+                                name: '',
+                                email: '',
+                                password: '',
+                                confirmation_password: '',
+                                roles: [],
                             }
-                        }
-                        if (user !== null) {
-                            if (this.$route.query.action === 'edit') {
-                                this.modalItem = user
-                                this.modalItem.password = null
-                                this.modalType = 'edit'
-                                this.modal = true
-                            } else if (this.$route.query.action === 'remove') {
-                                this.toRemove = user
-                                this.removeModal = true
+                        } else {
+                            let user = null
+                            for (let item of items) {
+                                if (item.id == this.$route.query.id) {
+                                    user = item
+                                    break
+                                }
+                            }
+                            if (user !== null) {
+                                if (this.$route.query.action === 'edit') {
+                                    this.modalItem = user
+                                    this.modalItem.password = null
+                                    this.modalType = 'edit'
+                                    this.modal = true
+                                } else if (this.$route.query.action === 'remove') {
+                                    this.toRemove = user
+                                    this.removeModal = true
+                                }
                             }
                         }
                     }
-                }
-            })
+                })
+            }
         },
         watch: {
             page(page) {

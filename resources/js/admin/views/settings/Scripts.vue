@@ -20,23 +20,20 @@
     import Alert from '../../Alert'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'settings:scripts').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         filters: {dateTime, lower},
-        mounted() {
-            this.$store.dispatch('settings/get', ['head_append', 'body_append'])
-                .then(result => {
-                    this.head_append = result.head_append
-                    this.body_append = result.body_append
-                    this.updated_at = result.updated_at
-                })
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('settings:scripts')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                this.$store.dispatch('settings/get', ['head_append', 'body_append'])
+                    .then(result => {
+                        this.head_append = result.head_append
+                        this.body_append = result.body_append
+                        this.updated_at = result.updated_at
+                    })
+            }
         },
         data() {
             return {

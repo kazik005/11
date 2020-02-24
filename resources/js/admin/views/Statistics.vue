@@ -92,15 +92,6 @@
     import plural from 'plural-ru'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'statistics:browse').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         components: {Icon, CustomSelect},
         filters: {dateTime, lower, plural},
         metaInfo: {
@@ -242,6 +233,37 @@
                 this.$nextTick(() => this.update())
             }
         },
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('statistics:browse')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                this.$store.dispatch('auth/withAuthorized').then(() => {
+                    axios.get('/api/statistics/filters').then(({ data }) => {
+                        this.options.partners = [
+                            { text: 'Любой партнёр', value: null },
+                        ].concat(data.partners.map(el => ({
+                            value: el.id,
+                            text: el.name,
+                        })))
+                        this.options.countries = [
+                            { text: 'Любая страна', value: null },
+                        ].concat(data.countries.map(el => ({
+                            value: el.id,
+                            text: el.name,
+                        })))
+                        this.options.browsers = [
+                            { text: 'Любой браузер', value: null },
+                        ].concat(data.browsers.map(el => ({
+                            value: el,
+                            text: el,
+                        })))
+                        this.update()
+                    })
+                })
+            }
+        },
         mounted() {
             $(this.$refs.dates).datepicker({
                 range: true,
@@ -249,29 +271,6 @@
                 onSelect: dates => {
                     this.dates = dates
                 },
-            })
-            this.$store.dispatch('auth/withAuthorized').then(() => {
-                axios.get('/api/statistics/filters').then(({ data }) => {
-                    this.options.partners = [
-                        { text: 'Любой партнёр', value: null },
-                    ].concat(data.partners.map(el => ({
-                        value: el.id,
-                        text: el.name,
-                    })))
-                    this.options.countries = [
-                        { text: 'Любая страна', value: null },
-                    ].concat(data.countries.map(el => ({
-                        value: el.id,
-                        text: el.name,
-                    })))
-                    this.options.browsers = [
-                        { text: 'Любой браузер', value: null },
-                    ].concat(data.browsers.map(el => ({
-                        value: el,
-                        text: el,
-                    })))
-                    this.update()
-                })
             })
         },
         methods: {

@@ -153,15 +153,6 @@
     import plural from 'plural-ru'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'faq:browse').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         components: {Icon},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
@@ -182,38 +173,44 @@
                 toRemove: null,
             }
         },
-        mounted() {
-            this.update().then(items => {
-                if (typeof this.$route.query.action !== 'undefined') {
-                    if (this.$route.query.action === 'create') {
-                        this.modal = true
-                        this.modalType = 'create'
-                        this.modalItem = {
-                            question: '',
-                            answer: '',
-                            icon: '',
-                        }
-                    } else {
-                        let faq = null
-                        for(let item of items) {
-                            if (item.id == this.$route.query.id) {
-                                faq = item
-                                break
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('faq:browse')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                this.update().then(items => {
+                    if (typeof this.$route.query.action !== 'undefined') {
+                        if (this.$route.query.action === 'create') {
+                            this.modal = true
+                            this.modalType = 'create'
+                            this.modalItem = {
+                                question: '',
+                                answer: '',
+                                icon: '',
                             }
-                        }
-                        if (faq !== null) {
-                            if (this.$route.query.action === 'edit') {
-                                this.modalItem = faq
-                                this.modalType = 'edit'
-                                this.modal = true
-                            } else if (this.$route.query.action === 'remove') {
-                                this.toRemove = faq
-                                this.removeModal = true
+                        } else {
+                            let faq = null
+                            for (let item of items) {
+                                if (item.id == this.$route.query.id) {
+                                    faq = item
+                                    break
+                                }
+                            }
+                            if (faq !== null) {
+                                if (this.$route.query.action === 'edit') {
+                                    this.modalItem = faq
+                                    this.modalType = 'edit'
+                                    this.modal = true
+                                } else if (this.$route.query.action === 'remove') {
+                                    this.toRemove = faq
+                                    this.removeModal = true
+                                }
                             }
                         }
                     }
-                }
-            })
+                })
+            }
         },
         watch: {
             page(page) {

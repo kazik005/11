@@ -69,14 +69,6 @@
     import 'jquery-sticky'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                if (!vm.$store.state.auth.user) {
-                    vm.$store.commit('auth/SET_REDIRECT_TO', to.fullPath)
-                    next({ name: 'login' })
-                }
-            })
-        },
         computed: {
             menu() {
                 let result = [];

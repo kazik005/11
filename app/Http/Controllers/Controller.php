@@ -46,7 +46,10 @@ class Controller extends BaseController
 
     protected function permission($slug)
     {
-        JWTAuth::parseToken()->authenticate();
+        try {
+            JWTAuth::parseToken()->authenticate();
+        } catch (\Exception $e) {}
+
         if (!JWTAuth::user()) {
             abort(401);
         }

@@ -163,15 +163,6 @@
     import plural from 'plural-ru'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'roles:browse').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         components: {Icon, VueNumberInput},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
@@ -195,53 +186,59 @@
                 permissions: {},
             }
         },
-        mounted() {
-            this.$store.dispatch('permissions/get').then(permissions => {
-                let result = {};
-                for(let permission of permissions) {
-                    if (this.$store.state.auth.user.permissions.includes(permission.slug)) {
-                        if (typeof result[permission.group] == 'undefined') {
-                            result[permission.group] = [];
-                        }
-                        result[permission.group].push(permission)
-                    }
-                }
-                this.permissions = result
-            })
-            this.update().then(items => {
-                if (typeof this.$route.query.action !== 'undefined') {
-                    if (this.$route.query.action === 'create') {
-                        this.modal = true
-                        this.modalType = 'create'
-                        this.modalSlugTouched = false
-                        this.modalItem = {
-                            slug: '',
-                            name: '',
-                            level: 0,
-                            permissions: [],
-                        }
-                    } else {
-                        let role = null
-                        for(let item of items) {
-                            if (item.id == this.$route.query.id) {
-                                role = item
-                                break
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('roles:browse')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                this.$store.dispatch('permissions/get').then(permissions => {
+                    let result = {};
+                    for (let permission of permissions) {
+                        if (this.$store.state.auth.user.permissions.includes(permission.slug)) {
+                            if (typeof result[permission.group] == 'undefined') {
+                                result[permission.group] = [];
                             }
-                        }
-                        if (role !== null) {
-                            if (this.$route.query.action === 'edit') {
-                                this.modalItem = role
-                                this.modalType = 'edit'
-                                this.modalSlugTouched = true
-                                this.modal = true
-                            } else if (this.$route.query.action === 'remove') {
-                                this.toRemove = role
-                                this.removeModal = true
-                            }
+                            result[permission.group].push(permission)
                         }
                     }
-                }
-            })
+                    this.permissions = result
+                })
+                this.update().then(items => {
+                    if (typeof this.$route.query.action !== 'undefined') {
+                        if (this.$route.query.action === 'create') {
+                            this.modal = true
+                            this.modalType = 'create'
+                            this.modalSlugTouched = false
+                            this.modalItem = {
+                                slug: '',
+                                name: '',
+                                level: 0,
+                                permissions: [],
+                            }
+                        } else {
+                            let role = null
+                            for (let item of items) {
+                                if (item.id == this.$route.query.id) {
+                                    role = item
+                                    break
+                                }
+                            }
+                            if (role !== null) {
+                                if (this.$route.query.action === 'edit') {
+                                    this.modalItem = role
+                                    this.modalType = 'edit'
+                                    this.modalSlugTouched = true
+                                    this.modal = true
+                                } else if (this.$route.query.action === 'remove') {
+                                    this.toRemove = role
+                                    this.removeModal = true
+                                }
+                            }
+                        }
+                    }
+                })
+            }
         },
         watch: {
             page(page) {

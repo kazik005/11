@@ -163,15 +163,6 @@
     import plural from 'plural-ru'
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'reviews:browse').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         components: {ImageInput, Icon, RatingInput},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
@@ -193,39 +184,45 @@
                 toRemove: null,
             }
         },
-        mounted() {
-            this.update().then(items => {
-                if (typeof this.$route.query.action !== 'undefined') {
-                    if (this.$route.query.action === 'create') {
-                        this.modal = true
-                        this.modalType = 'create'
-                        this.modalItem = {
-                            name: '',
-                            review: '',
-                            image: '',
-                            rating: 5,
-                        }
-                    } else {
-                        let review = null
-                        for(let item of items) {
-                            if (item.id == this.$route.query.id) {
-                                review = item
-                                break
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('reviews:browse')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                this.update().then(items => {
+                    if (typeof this.$route.query.action !== 'undefined') {
+                        if (this.$route.query.action === 'create') {
+                            this.modal = true
+                            this.modalType = 'create'
+                            this.modalItem = {
+                                name: '',
+                                review: '',
+                                image: '',
+                                rating: 5,
                             }
-                        }
-                        if (review !== null) {
-                            if (this.$route.query.action === 'edit') {
-                                this.modalItem = review
-                                this.modalType = 'edit'
-                                this.modal = true
-                            } else if (this.$route.query.action === 'remove') {
-                                this.toRemove = review
-                                this.removeModal = true
+                        } else {
+                            let review = null
+                            for (let item of items) {
+                                if (item.id == this.$route.query.id) {
+                                    review = item
+                                    break
+                                }
+                            }
+                            if (review !== null) {
+                                if (this.$route.query.action === 'edit') {
+                                    this.modalItem = review
+                                    this.modalType = 'edit'
+                                    this.modal = true
+                                } else if (this.$route.query.action === 'remove') {
+                                    this.toRemove = review
+                                    this.removeModal = true
+                                }
                             }
                         }
                     }
-                }
-            })
+                })
+            }
         },
         watch: {
             page(page) {

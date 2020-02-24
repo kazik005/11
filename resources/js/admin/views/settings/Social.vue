@@ -26,24 +26,21 @@
     const KEYS = ['social_telegram', 'social_vk', 'social_facebook'];
 
     export default {
-        beforeRouteEnter(to, from, next) {
-            next(vm => {
-                vm.$store.dispatch('auth/hasPermission', 'settings:social').then(result => {
-                    if (!result) {
-                        next({ name: 'error403' })
-                    }
-                })
-            })
-        },
         filters: {dateTime, lower},
-        mounted() {
-            this.$store.dispatch('settings/get', KEYS)
-                .then(result => {
-                    for(let key of KEYS) {
-                        this[key] = result[key]
-                    }
-                    this.updated_at = result.updated_at
-                })
+        created() {
+            if (!this.$store.state.auth.user) {
+                this.$router.push({ name: 'login' })
+            } else if (!this.$permission('settings:social')) {
+                this.$router.push({ name: 'error403' })
+            } else {
+                this.$store.dispatch('settings/get', KEYS)
+                    .then(result => {
+                        for(let key of KEYS) {
+                            this[key] = result[key]
+                        }
+                        this.updated_at = result.updated_at
+                    })
+            }
         },
         data() {
             let result = {

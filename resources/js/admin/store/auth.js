@@ -80,7 +80,7 @@ export default {
 
         withAuthorized({commit, state, dispatch}) {
             return new Promise((resolve) => {
-                if (state.tokenExpiresIn <= Math.round(new Date().getTime() / 1000)) {
+                if (state.token !== null && state.tokenExpiresIn <= Math.round(new Date().getTime() / 1000)) {
                     dispatch('refresh').then(resolve)
                 } else {
                     resolve(true)
