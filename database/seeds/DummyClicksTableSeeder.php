@@ -32,7 +32,7 @@ class DummyClicksTableSeeder extends Seeder
                     $click->ip = $ip;
                     try {
                         $reader = new Reader(base_path('vendor/lysenkobv/maxmind-geolite2-database/city.mmdb'));
-                        $record = $reader->city('131.101.141.50');
+                        $record = $reader->city($ip);
                         if ($record->country->geonameId !== null) {
                             $country = Country::query()
                                 ->where('geoname_id', $record->country->geonameId)
