@@ -5443,6 +5443,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 window.$ = window.jQuery = jquery__WEBPACK_IMPORTED_MODULE_0___default.a;
 
@@ -124385,6 +124394,26 @@ var render = function() {
                   "div",
                   { staticClass: "list-group list-group-sm list-group-flush" },
                   [
+                    _c(
+                      "a",
+                      {
+                        staticClass:
+                          "list-group-item list-group-item-action d-flex justify-content-between",
+                        attrs: { href: "/" }
+                      },
+                      [
+                        _c("div", [
+                          _c("i", { staticClass: "fas fa-globe fa-fw mr-2" }),
+                          _vm._v(" "),
+                          _c("span", [_vm._v("Перейти на сайт")])
+                        ]),
+                        _vm._v(" "),
+                        _c("div", [
+                          _c("i", { staticClass: "fas fa-angle-right" })
+                        ])
+                      ]
+                    ),
+                    _vm._v(" "),
                     _vm._l(_vm.menu, function(item) {
                       return _c(
                         "router-link",
@@ -124397,7 +124426,9 @@ var render = function() {
                         },
                         [
                           _c("div", [
-                            _c("i", { class: "fas fa-" + item.icon + " mr-2" }),
+                            _c("i", {
+                              class: "fas fa-fw fa-" + item.icon + " mr-2"
+                            }),
                             _vm._v(" "),
                             _c("span", {
                               domProps: { textContent: _vm._s(item.title) }
@@ -124427,7 +124458,9 @@ var render = function() {
                       },
                       [
                         _c("div", [
-                          _c("i", { staticClass: "fas fa-sign-out-alt mr-2" }),
+                          _c("i", {
+                            staticClass: "fas fa-fw fa-sign-out-alt mr-2"
+                          }),
                           _vm._v(" "),
                           _c("span", [_vm._v("Выход")])
                         ]),

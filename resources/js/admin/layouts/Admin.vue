@@ -9,13 +9,22 @@
                     <div ref="sticky">
                         <div class="card">
                             <div class="list-group list-group-sm list-group-flush">
+                                <a href="/" class="list-group-item list-group-item-action d-flex justify-content-between">
+                                    <div>
+                                        <i class="fas fa-globe fa-fw mr-2"></i>
+                                        <span>Перейти на сайт</span>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </a>
                                 <router-link
                                    v-for="item in menu"
                                    :key="item.route"
                                    :to="{ name: item.route }"
                                    :class="'list-group-item list-group-item-action d-flex justify-content-between' + (isRoute(item.route) ? ' active' : '')">
                                     <div>
-                                        <i :class="'fas fa-' + item.icon + ' mr-2'"></i>
+                                        <i :class="'fas fa-fw fa-' + item.icon + ' mr-2'"></i>
                                         <span v-text="item.title"></span>
                                     </div>
                                     <div>
@@ -24,7 +33,7 @@
                                 </router-link>
                                 <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between" @click.prevent.stop="logout">
                                     <div>
-                                        <i class="fas fa-sign-out-alt mr-2"></i>
+                                        <i class="fas fa-fw fa-sign-out-alt mr-2"></i>
                                         <span>Выход</span>
                                     </div>
                                     <div>
