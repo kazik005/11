@@ -9,14 +9,17 @@
     "license": "MIT",
     "require": {
         "php": "^7.2",
+        "endyjasmi/cuid": "2.*",
         "fideloper/proxy": "^4.0",
+        "geoip2/geoip2": "~2.0",
         "intervention/image": "^2.5",
         "jenssegers/date": "^3.5",
         "laravel/framework": "^6.2",
         "laravel/tinker": "^2.0",
+        "lysenkobv/maxmind-geolite2-database": "*",
+        "piwik/device-detector": "^3.12",
         "rocketip/phplocale": "dev-master",
-        "tymon/jwt-auth": "1.0.*",
-        "endyjasmi/cuid": "2.*"
+        "tymon/jwt-auth": "1.0.*"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.6",
