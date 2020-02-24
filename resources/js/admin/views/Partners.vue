@@ -230,7 +230,7 @@
                     </b-form-group>
                 </validation-provider>
 
-                <b-form-group label="Способы получения денег" label-for="payment_systems">
+                <b-form-group v-if="$permission('payment_systems:browse')" label="Способы получения денег" label-for="payment_systems">
                     <custom-select
                             :multiple="true"
                             id="payment_systems"
@@ -334,13 +334,15 @@
             }
         },
         mounted() {
-            axios.get('/api/payment-systems/select').then(({ data }) => {
-                this.paymentSystemsOptions = data.map(el => ({
-                    value: el.id,
-                    text: el.name,
-                }))
-                this.loadingPaymentSystems = false
-            })
+            if (this.$permission('payment_systems:browse')) {
+                axios.get('/api/payment-systems/select').then(({data}) => {
+                    this.paymentSystemsOptions = data.data.map(el => ({
+                        value: el.id,
+                        text: el.name,
+                    }))
+                    this.loadingPaymentSystems = false
+                })
+            }
             this.update().then(items => {
                 if (typeof this.$route.query.action !== 'undefined') {
                     if (this.$route.query.action == 'create') {

@@ -26,6 +26,19 @@ class RolesController extends Controller
     }
 
     /**
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function select()
+    {
+        $this->permission('roles:browse');
+
+        return response()->json([
+            'data' => Role::get(['id', 'name', 'level'])
+                ->toArray(),
+        ]);
+    }
+
+    /**
      * @param StoreRoleRequest $request
      * @return RoleResource
      */

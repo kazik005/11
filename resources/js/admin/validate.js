@@ -1,11 +1,15 @@
 import Vue from 'vue'
 import { ValidationProvider, ValidationObserver, localize, extend } from 'vee-validate'
-import { required, email } from 'vee-validate/dist/rules'
+import { required, email, confirmed } from 'vee-validate/dist/rules'
 import axios from 'axios'
 
 extend('required', {
     ...required,
     message: () => 'Поле обязательно для заполнения'
+})
+extend('confirmed', {
+    ...confirmed,
+    message: () => 'Поля не совпадают'
 })
 extend('email', {
     ...email,

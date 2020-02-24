@@ -12,6 +12,7 @@ import Messages from './views/Messages'
 import Partners from './views/Partners'
 import PaymentSystems from './views/PaymentSystems'
 import Roles from './views/Roles'
+import Users from './views/Users'
 import SettingsScripts from './views/settings/Scripts'
 import SettingsSocial from './views/settings/Social'
 import Error403 from './views/errors/403'
@@ -37,6 +38,11 @@ const router = new Router({
                     path: 'roles',
                     component: Roles,
                     name: 'roles',
+                },
+                {
+                    path: 'users',
+                    component: Users,
+                    name: 'users',
                 },
                 {
                     path: 'pages',

@@ -24,11 +24,15 @@ class PaymentSystemsController extends Controller
     }
 
     /**
-     * @return PaymentSystem[]|\Illuminate\Database\Eloquent\Collection
+     * @return \Illuminate\Http\JsonResponse
      */
     public function select()
     {
-        return PaymentSystem::get(['id', 'name']);
+        $this->permission('payment_systems:browse');
+
+        return response()->json([
+            'data' => PaymentSystem::get(['id', 'name'])->toArray(),
+        ]);
     }
 
     /**

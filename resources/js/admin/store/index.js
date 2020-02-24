@@ -11,6 +11,7 @@ import messages from './messages'
 import paymentSystems from './paymentSystems'
 import permissions from './permissions'
 import roles from './roles'
+import users from './users'
 
 Vue.use(Vuex)
 
@@ -27,5 +28,6 @@ export default new Vuex.Store({
         paymentSystems,
         permissions,
         roles,
+        users,
     }
 })

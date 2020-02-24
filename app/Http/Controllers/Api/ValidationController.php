@@ -26,8 +26,8 @@ class ValidationController extends Controller
     public function isUnique(Request $request)
     {
         $this->validate($request, [
-            'table' => 'required|string|in:messages,payment_systems,roles',
-            'column' => 'required|string|in:key,slug',
+            'table' => 'required|string|in:messages,payment_systems,roles,users',
+            'column' => 'required|string|in:key,slug,email',
             'ignore' => 'nullable|integer',
             'value' => 'nullable|string',
         ]);
