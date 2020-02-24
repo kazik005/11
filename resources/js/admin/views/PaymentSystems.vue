@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('payment_systems:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPaymentSystem()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">money-check-alt</icon> Способы оплаты
+            </div>
+            <b-button variant="primary" v-if="$permission('payment_systems:create')" size="sm" class="ml-auto" @click.prevent.stop="createPaymentSystem()">
                 <icon class="mr-2">plus</icon>
                 Добавить способ
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">money-check-alt</icon> Способы оплаты
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -19,7 +19,7 @@
                             <th>Ключ</th>
                             <th>Название</th>
                             <th width="130">Дата</th>
-                            <th class="text-center">Действия</th>
+                            <th class="text-center" v-if="$permission('payment_systems:delete') || $permission('payment_systems:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -31,7 +31,7 @@
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" v-if="$permission('payment_systems:delete') || $permission('payment_systems:update')">
                                 <a v-if="$permission('payment_systems:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPaymentSystem(item)">
                                     <icon>pencil-alt</icon>
                                 </a>

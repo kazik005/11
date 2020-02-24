@@ -3266,6 +3266,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -121606,48 +121610,54 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("div", { staticClass: "card" }, [
-    _c(
-      "div",
-      { staticClass: "card-header" },
-      [
-        _c("icon", { staticClass: "mr-3" }, [_vm._v("cogs")]),
-        _vm._v(" Настройки\n    ")
-      ],
-      1
-    ),
+  return _c("div", [
+    _c("div", { staticClass: "d-flex mb-3" }, [
+      _c(
+        "div",
+        { staticClass: "h5 mt-auto mb-auto" },
+        [
+          _c("icon", { staticClass: "mr-3" }, [_vm._v("cogs")]),
+          _vm._v(" Настройки\n        ")
+        ],
+        1
+      )
+    ]),
     _vm._v(" "),
-    _c(
-      "ul",
-      { staticClass: "nav nav-tabs" },
-      _vm._l(_vm.menu, function(item) {
-        return _c(
-          "li",
-          { key: item.route, staticClass: "nav-item" },
-          [
-            _c(
-              "router-link",
-              {
-                class: {
-                  "nav-link": true,
-                  active: item.route == _vm.$route.name
+    _c("div", { staticClass: "card" }, [
+      _c(
+        "ul",
+        { staticClass: "nav nav-tabs" },
+        _vm._l(_vm.menu, function(item) {
+          return _c(
+            "li",
+            { key: item.route, staticClass: "nav-item" },
+            [
+              _c(
+                "router-link",
+                {
+                  class: {
+                    "nav-link": true,
+                    active: item.route == _vm.$route.name
+                  },
+                  attrs: { to: { name: item.route } }
                 },
-                attrs: { to: { name: item.route } }
-              },
-              [
-                _vm._v(
-                  "\n                " + _vm._s(item.title) + "\n            "
-                )
-              ]
-            )
-          ],
-          1
-        )
-      }),
-      0
-    ),
-    _vm._v(" "),
-    _c("div", { staticClass: "card-body" }, [_c("router-view")], 1)
+                [
+                  _vm._v(
+                    "\n                    " +
+                      _vm._s(item.title) +
+                      "\n                "
+                  )
+                ]
+              )
+            ],
+            1
+          )
+        }),
+        0
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "card-body" }, [_c("router-view")], 1)
+    ])
   ])
 }
 var staticRenderFns = []
@@ -121679,6 +121689,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("question")]),
+              _vm._v(" FAQ\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("faq:create")
             ? _c(
                 "b-button",
@@ -121705,22 +121725,28 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("question")]),
-            _vm._v(" FAQ\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "600" } }, [
+                    _vm._v("Вопрос / Ответ")
+                  ]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("faq:delete") || _vm.$permission("faq:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -121762,45 +121788,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("faq:update")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editFaq(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("faq:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("faq:delete") ||
+                    _vm.$permission("faq:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("faq:update")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editFaq(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("faq:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -122162,24 +122191,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Вопрос / Ответ")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -122531,6 +122543,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("align-justify")]),
+              _vm._v(" Строки\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("messages:create")
             ? _c(
                 "b-button",
@@ -122557,22 +122579,27 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("align-justify")]),
-            _vm._v(" Строки\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Ключ / Значение")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "130" } }, [_vm._v("Дата")]),
+                  _vm._v(" "),
+                  _vm.$permission("messages:delete") ||
+                  _vm.$permission("messages:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -122612,45 +122639,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("messages:update")
-                        ? _c(
-                            "a",
-                            {
-                              class: { "mr-3": !item.is_system },
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editMessage(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      !item.is_system && _vm.$permission("messages:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("messages:delete") ||
+                    _vm.$permission("messages:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("messages:update")
+                            ? _c(
+                                "a",
+                                {
+                                  class: { "mr-3": !item.is_system },
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editMessage(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          !item.is_system && _vm.$permission("messages:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -122971,24 +123001,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Ключ / Значение")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "130" } }, [_vm._v("Дата")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -123017,6 +123030,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("file")]),
+              _vm._v(" Страницы\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("pages:create")
             ? _c(
                 "b-button",
@@ -123043,22 +123066,27 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("file")]),
-            _vm._v(" Страницы\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("pages:delete") ||
+                  _vm.$permission("pages:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -123100,45 +123128,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("pages:update")
-                        ? _c(
-                            "a",
-                            {
-                              class: { "mr-3": !item.is_system },
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editPage(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      !item.is_system && _vm.$permission("pages:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("pages:delete") ||
+                    _vm.$permission("pages:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("pages:update")
+                            ? _c(
+                                "a",
+                                {
+                                  class: { "mr-3": !item.is_system },
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editPage(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          !item.is_system && _vm.$permission("pages:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -123614,24 +123645,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -123660,6 +123674,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("piggy-bank")]),
+              _vm._v(" Партнёры\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("partners:create")
             ? _c(
                 "b-button",
@@ -123686,22 +123710,35 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("piggy-bank")]),
-            _vm._v(" Партнёры\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Картинка")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
+                  _vm._v(" "),
+                  _c(
+                    "th",
+                    { staticClass: "text-right", attrs: { width: "100" } },
+                    [_vm._v("Кликов")]
+                  ),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("partners:delete") ||
+                  _vm.$permission("partners:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -123757,45 +123794,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("partners:update")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editPost(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("partners:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("partners:delete") ||
+                    _vm.$permission("partners:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("partners:update")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editPost(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("partners:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -124569,30 +124609,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Картинка")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-right", attrs: { width: "100" } }, [
-          _vm._v("Кликов")
-        ]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -124621,6 +124638,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("money-check-alt")]),
+              _vm._v(" Способы оплаты\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("payment_systems:create")
             ? _c(
                 "b-button",
@@ -124647,22 +124674,29 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("money-check-alt")]),
-            _vm._v(" Способы оплаты\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Ключ")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Название")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "130" } }, [_vm._v("Дата")]),
+                  _vm._v(" "),
+                  _vm.$permission("payment_systems:delete") ||
+                  _vm.$permission("payment_systems:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -124698,45 +124732,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("payment_systems:update")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editPaymentSystem(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("payment_systems:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("payment_systems:delete") ||
+                    _vm.$permission("payment_systems:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("payment_systems:update")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editPaymentSystem(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("payment_systems:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -125052,26 +125089,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Ключ")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Название")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "130" } }, [_vm._v("Дата")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -125100,6 +125118,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("book")]),
+              _vm._v(" Блог\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("posts:create")
             ? _c(
                 "b-button",
@@ -125126,22 +125154,29 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("book")]),
-            _vm._v(" Блог\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Картинка")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("posts:delete") ||
+                  _vm.$permission("posts:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -125191,45 +125226,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("posts:update")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editPost(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("posts:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("posts:delete") ||
+                    _vm.$permission("posts:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("posts:update")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editPost(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("posts:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -125757,26 +125795,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Картинка")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Название")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -125805,6 +125824,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("thumbs-up")]),
+              _vm._v(" Отзывы\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("reviews:create")
             ? _c(
                 "b-button",
@@ -125831,22 +125860,29 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("thumbs-up")]),
-            _vm._v(" Отзывы\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "100" } }, [_vm._v("Фото")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "330" } }, [_vm._v("Оценка")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("reviews:delete") ||
+                  _vm.$permission("reviews:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -125903,45 +125939,48 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("reviews:update")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editReview(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("reviews:delete")
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("reviews:delete") ||
+                    _vm.$permission("reviews:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("reviews:update")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editReview(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("reviews:delete")
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -126326,26 +126365,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "100" } }, [_vm._v("Фото")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "330" } }, [_vm._v("Оценка")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -126374,6 +126394,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("award")]),
+              _vm._v(" Роли\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("roles:create")
             ? _c(
                 "b-button",
@@ -126400,22 +126430,27 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("award")]),
-            _vm._v(" Роли\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "600" } }, [_vm._v("Имя")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("roles:delete") ||
+                  _vm.$permission("roles:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -126455,47 +126490,50 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("roles:update") &&
-                      item.level < _vm.$store.state.auth.user.level
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editRole(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("roles:delete") &&
-                      item.level < _vm.$store.state.auth.user.level
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("roles:delete") ||
+                    _vm.$permission("roles:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("roles:update") &&
+                          item.level < _vm.$store.state.auth.user.level
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editRole(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("roles:delete") &&
+                          item.level < _vm.$store.state.auth.user.level
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -126880,24 +126918,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Имя")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -126926,6 +126947,16 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
+          _c(
+            "div",
+            { staticClass: "h5 mt-auto mb-auto" },
+            [
+              _c("icon", { staticClass: "mr-3" }, [_vm._v("users")]),
+              _vm._v(" Пользователи\n        ")
+            ],
+            1
+          ),
+          _vm._v(" "),
           _vm.$permission("users:create")
             ? _c(
                 "b-button",
@@ -126952,22 +126983,27 @@ var render = function() {
       ),
       _vm._v(" "),
       _c("div", { staticClass: "card" }, [
-        _c(
-          "div",
-          { staticClass: "card-header" },
-          [
-            _c("icon", { staticClass: "mr-3" }, [_vm._v("users")]),
-            _vm._v(" Пользователи\n        ")
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "table-responsive" }, [
           _c(
             "table",
             { staticClass: "table table-striped", attrs: { width: "100%" } },
             [
-              _vm._m(0),
+              _c("thead", [
+                _c("tr", [
+                  _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
+                  _vm._v(" "),
+                  _c("th", { attrs: { width: "600" } }, [_vm._v("Имя")]),
+                  _vm._v(" "),
+                  _c("th", [_vm._v("Даты")]),
+                  _vm._v(" "),
+                  _vm.$permission("users:delete") ||
+                  _vm.$permission("users:update")
+                    ? _c("th", { staticClass: "text-center" }, [
+                        _vm._v("Действия")
+                      ])
+                    : _vm._e()
+                ])
+              ]),
               _vm._v(" "),
               _c(
                 "tbody",
@@ -127007,47 +127043,50 @@ var render = function() {
                       ])
                     ]),
                     _vm._v(" "),
-                    _c("td", { staticClass: "text-center" }, [
-                      _vm.$permission("users:update") &&
-                      item.level < _vm.$store.state.auth.user.level
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "mr-3",
-                              attrs: { href: "#", title: "Редактировать" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.editUser(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("pencil-alt")])],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.$permission("users:delete") &&
-                      item.level < _vm.$store.state.auth.user.level
-                        ? _c(
-                            "a",
-                            {
-                              staticClass: "text-danger",
-                              attrs: { href: "#", title: "Удалить" },
-                              on: {
-                                click: function($event) {
-                                  $event.preventDefault()
-                                  $event.stopPropagation()
-                                  return _vm.confirmRemoving(item)
-                                }
-                              }
-                            },
-                            [_c("icon", [_vm._v("trash-alt")])],
-                            1
-                          )
-                        : _vm._e()
-                    ])
+                    _vm.$permission("users:delete") ||
+                    _vm.$permission("users:update")
+                      ? _c("td", { staticClass: "text-center" }, [
+                          _vm.$permission("users:update") &&
+                          item.level < _vm.$store.state.auth.user.level
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "mr-3",
+                                  attrs: { href: "#", title: "Редактировать" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.editUser(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("pencil-alt")])],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.$permission("users:delete") &&
+                          item.level < _vm.$store.state.auth.user.level
+                            ? _c(
+                                "a",
+                                {
+                                  staticClass: "text-danger",
+                                  attrs: { href: "#", title: "Удалить" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      $event.stopPropagation()
+                                      return _vm.confirmRemoving(item)
+                                    }
+                                  }
+                                },
+                                [_c("icon", [_vm._v("trash-alt")])],
+                                1
+                              )
+                            : _vm._e()
+                        ])
+                      : _vm._e()
                   ])
                 }),
                 0
@@ -127528,24 +127567,7 @@ var render = function() {
     1
   )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", { attrs: { width: "40" } }, [_vm._v("№")]),
-        _vm._v(" "),
-        _c("th", { attrs: { width: "600" } }, [_vm._v("Имя")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Даты")]),
-        _vm._v(" "),
-        _c("th", { staticClass: "text-center" }, [_vm._v("Действия")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 

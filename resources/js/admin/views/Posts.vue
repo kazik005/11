@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('posts:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPost()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">book</icon> Блог
+            </div>
+            <b-button variant="primary" v-if="$permission('posts:create')" size="sm" class="ml-auto" @click.prevent.stop="createPost()">
                 <icon class="mr-2">plus</icon>
                 Добавить запись
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">book</icon> Блог
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -19,7 +19,7 @@
                             <th>Картинка</th>
                             <th width="600">Название</th>
                             <th>Даты</th>
-                            <th class="text-center">Действия</th>
+                            <th class="text-center" v-if="$permission('posts:delete') || $permission('posts:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -36,7 +36,7 @@
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" v-if="$permission('posts:delete') || $permission('posts:update')">
                                 <a v-if="$permission('posts:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPost(item)">
                                     <icon>pencil-alt</icon>
                                 </a>

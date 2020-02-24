@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('reviews:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createReview()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">thumbs-up</icon> Отзывы
+            </div>
+            <b-button variant="primary" v-if="$permission('reviews:create')" size="sm" class="ml-auto" @click.prevent.stop="createReview()">
                 <icon class="mr-2">plus</icon>
                 Добавить отзыв
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">thumbs-up</icon> Отзывы
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -19,7 +19,7 @@
                             <th width="100">Фото</th>
                             <th width="330">Оценка</th>
                             <th>Даты</th>
-                            <th class="text-center">Действия</th>
+                            <th class="text-center" v-if="$permission('reviews:delete') || $permission('reviews:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -37,7 +37,7 @@
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" v-if="$permission('reviews:delete') || $permission('reviews:update')">
                                 <a v-if="$permission('reviews:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editReview(item)">
                                     <icon>pencil-alt</icon>
                                 </a>

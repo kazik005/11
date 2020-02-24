@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('roles:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createRole()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">award</icon> Роли
+            </div>
+            <b-button variant="primary" v-if="$permission('roles:create')" size="sm" class="ml-auto" @click.prevent.stop="createRole()">
                 <icon class="mr-2">plus</icon>
                 Добавить роль
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">award</icon> Роли
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -18,7 +18,7 @@
                             <th width="40">№</th>
                             <th width="600">Имя</th>
                             <th>Даты</th>
-                            <th class="text-center">Действия</th>
+                            <th class="text-center" v-if="$permission('roles:delete') || $permission('roles:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -32,7 +32,7 @@
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" v-if="$permission('roles:delete') || $permission('roles:update')">
                                 <a v-if="$permission('roles:update') && item.level < $store.state.auth.user.level" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editRole(item)">
                                     <icon>pencil-alt</icon>
                                 </a>

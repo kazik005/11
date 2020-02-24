@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('messages:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createMessage()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">align-justify</icon> Строки
+            </div>
+            <b-button variant="primary" v-if="$permission('messages:create')" size="sm" class="ml-auto" @click.prevent.stop="createMessage()">
                 <icon class="mr-2">plus</icon>
                 Добавить строку
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">align-justify</icon> Строки
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -18,7 +18,7 @@
                             <th width="40">№</th>
                             <th>Ключ / Значение</th>
                             <th width="130">Дата</th>
-                            <th class="text-center">Действия</th>
+                            <th class="text-center" v-if="$permission('messages:delete') || $permission('messages:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -32,7 +32,7 @@
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" v-if="$permission('messages:delete') || $permission('messages:update')">
                                 <a v-if="$permission('messages:update')" href="#" title="Редактировать" :class="{'mr-3': !item.is_system}" @click.prevent.stop="editMessage(item)">
                                     <icon>pencil-alt</icon>
                                 </a>

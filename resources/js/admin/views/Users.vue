@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('users:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createUser()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">users</icon> Пользователи
+            </div>
+            <b-button variant="primary" v-if="$permission('users:create')" size="sm" class="ml-auto" @click.prevent.stop="createUser()">
                 <icon class="mr-2">plus</icon>
                 Добавить пользователя
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">users</icon> Пользователи
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -18,7 +18,7 @@
                             <th width="40">№</th>
                             <th width="600">Имя</th>
                             <th>Даты</th>
-                            <th class="text-center">Действия</th>
+                            <th class="text-center" v-if="$permission('users:delete') || $permission('users:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -32,7 +32,7 @@
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" v-if="$permission('users:delete') || $permission('users:update')">
                                 <a v-if="$permission('users:update') && item.level < $store.state.auth.user.level" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editUser(item)">
                                     <icon>pencil-alt</icon>
                                 </a>

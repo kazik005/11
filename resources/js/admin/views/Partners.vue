@@ -1,16 +1,16 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button v-if="$permission('partners:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPartner()">
+            <div class="h5 mt-auto mb-auto">
+                <icon class="mr-3">piggy-bank</icon> Партнёры
+            </div>
+            <b-button variant="primary" v-if="$permission('partners:create')" size="sm" class="ml-auto" @click.prevent.stop="createPartner()">
                 <icon class="mr-2">plus</icon>
                 Добавить партнёра
             </b-button>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <icon class="mr-3">piggy-bank</icon> Партнёры
-            </div>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -20,7 +20,7 @@
                         <th width="600">Название</th>
                         <th width="100" class="text-right">Кликов</th>
                         <th>Даты</th>
-                        <th class="text-center">Действия</th>
+                        <th class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">Действия</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -40,7 +40,7 @@
                             <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                             <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                         </td>
-                        <td class="text-center">
+                        <td class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">
                             <a v-if="$permission('partners:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPost(item)">
                                 <icon>pencil-alt</icon>
                             </a>
