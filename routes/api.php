@@ -26,18 +26,17 @@ Route::prefix('auth')->group(function() {
 Route::post('validate/is-unique-slug', 'ValidationController@isUniqueSlug')->name('validate.is-unique-slug');
 Route::post('validate/is-unique', 'ValidationController@isUnique')->name('validate.is-unique');
 
-Route::middleware('admin')->group(function() {
-    Route::apiResource('pages', 'PagesController');
-    Route::apiResource('posts', 'PostsController');
-    Route::apiResource('faq', 'FaqController');
-    Route::apiResource('reviews', 'ReviewsController');
-    Route::apiResource('partners', 'PartnersController');
-    Route::apiResource('messages', 'MessagesController');
-    Route::get('payment-systems/select', 'PaymentSystemsController@select');
-    Route::apiResource('payment-systems', 'PaymentSystemsController');
+Route::apiResource('pages', 'PagesController');
+Route::apiResource('posts', 'PostsController');
+Route::apiResource('faq', 'FaqController');
+Route::apiResource('reviews', 'ReviewsController');
+Route::apiResource('partners', 'PartnersController');
+Route::apiResource('messages', 'MessagesController');
+Route::get('payment-systems/select', 'PaymentSystemsController@select');
+Route::apiResource('payment-systems', 'PaymentSystemsController');
 
-    Route::post('uploads/crop', 'UploadsController@crop');
+Route::post('uploads/crop', 'UploadsController@crop');
 
-    Route::post('settings/get', 'SettingsController@get');
-    Route::post('settings/set', 'SettingsController@set');
-});
+Route::post('settings/get', 'SettingsController@get');
+Route::post('settings/set', 'SettingsController@set');
+

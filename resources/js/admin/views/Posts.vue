@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPost()">
+            <b-button v-if="$permission('posts:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPost()">
                 <icon class="mr-2">plus</icon>
                 Добавить запись
             </b-button>
@@ -37,10 +37,10 @@
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
                             <td class="text-center">
-                                <a href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPost(item)">
+                                <a v-if="$permission('posts:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPost(item)">
                                     <icon>pencil-alt</icon>
                                 </a>
-                                <a href="#" title="Удалить" class="text-danger" @click.prevent.stop="confirmRemoving(item)">
+                                <a v-if="$permission('posts:delete')" href="#" title="Удалить" class="text-danger" @click.prevent.stop="confirmRemoving(item)">
                                     <icon>trash-alt</icon>
                                 </a>
                             </td>
@@ -178,6 +178,15 @@
     import ImageInput from '../components/ImageInput'
 
     export default {
+        beforeRouteEnter(to, from, next) {
+            next(vm => {
+                vm.$store.dispatch('auth/hasPermission', 'posts:browse').then(result => {
+                    if (!result) {
+                        next({ name: 'error403' })
+                    }
+                })
+            })
+        },
         components: {Icon, ImageInput},
         filters: {dateTime, lower},
         metaInfo: {

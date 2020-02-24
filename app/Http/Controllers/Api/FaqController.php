@@ -16,6 +16,8 @@ class FaqController extends Controller
      */
     public function index()
     {
+        $this->permission('faq:browse');
+
         return FaqResource::collection(Faq::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -27,6 +29,8 @@ class FaqController extends Controller
      */
     public function store(FaqRequest $request)
     {
+        $this->permission('faq:create');
+
         $faq = new Faq;
         $faq->answer = $request->answer;
         $faq->question = $request->question;
@@ -42,6 +46,7 @@ class FaqController extends Controller
      */
     public function show(Faq $faq)
     {
+        $this->permission('faq:browse');
         return new FaqResource($faq);
     }
 
@@ -52,6 +57,8 @@ class FaqController extends Controller
      */
     public function update(FaqRequest $request, Faq $faq)
     {
+        $this->permission('faq:update');
+
         $faq->answer = $request->answer;
         $faq->question = $request->question;
         $faq->icon = $request->icon;
@@ -66,6 +73,8 @@ class FaqController extends Controller
      */
     public function destroy(Faq $faq)
     {
+        $this->permission('faq:delete');
+
         $faq->delete();
     }
 }

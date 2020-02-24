@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createReview()">
+            <b-button v-if="$permission('reviews:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createReview()">
                 <icon class="mr-2">plus</icon>
                 Добавить отзыв
             </b-button>
@@ -41,10 +41,10 @@
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
                             <td class="text-center">
-                                <a href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editReview(item)">
+                                <a v-if="$permission('reviews:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editReview(item)">
                                     <icon>pencil-alt</icon>
                                 </a>
-                                <a href="#" title="Удалить" class="text-danger" @click.prevent.stop="confirmRemoving(item)">
+                                <a v-if="$permission('reviews:delete')" href="#" title="Удалить" class="text-danger" @click.prevent.stop="confirmRemoving(item)">
                                     <icon>trash-alt</icon>
                                 </a>
                             </td>
@@ -162,6 +162,15 @@
     import RatingInput from '../components/RatingInput'
 
     export default {
+        beforeRouteEnter(to, from, next) {
+            next(vm => {
+                vm.$store.dispatch('auth/hasPermission', 'reviews:browse').then(result => {
+                    if (!result) {
+                        next({ name: 'error403' })
+                    }
+                })
+            })
+        },
         components: {ImageInput, Icon, RatingInput},
         filters: {dateTime, maxLength, lower},
         metaInfo: {

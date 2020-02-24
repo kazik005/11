@@ -16,6 +16,8 @@ class PagesController extends Controller
      */
     public function index()
     {
+        $this->permission('pages:browse');
+
         return PageResource::collection(Page::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -27,6 +29,8 @@ class PagesController extends Controller
      */
     public function store(StorePageRequest $request)
     {
+        $this->permission('pages:create');
+
         $page = new Page;
         $page->slug = Slug::normalize($request->slug);
         $page->title = $request->title;
@@ -49,6 +53,8 @@ class PagesController extends Controller
      */
     public function show(Page $page)
     {
+        $this->permission('pages:browse');
+
         return new PageResource($page);
     }
 
@@ -59,6 +65,8 @@ class PagesController extends Controller
      */
     public function update(UpdatePageRequest $request, Page $page)
     {
+        $this->permission('pages:update');
+
         $page->title = $request->title;
         if ($page->is_contentable) {
             $page->content = $request->content;
@@ -83,6 +91,8 @@ class PagesController extends Controller
      */
     public function destroy(Page $page)
     {
+        $this->permission('pages:delete');
+
         // Нельзя удалять системные страницы
         if ($page->is_system) {
             abort(403);

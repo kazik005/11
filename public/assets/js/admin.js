@@ -3088,41 +3088,75 @@ __webpack_require__.r(__webpack_exports__);
         next({
           name: 'login'
         });
-      } else if (!vm.$store.state.auth.user.is_admin) {
-        next({
-          name: 'error403'
-        });
       }
     });
   },
+  computed: {
+    menu: function menu() {
+      var result = [];
+
+      if (this.$permission('pages:browse')) {
+        result.push({
+          route: 'pages',
+          title: 'Страницы'
+        });
+      }
+
+      if (this.$permission('posts:browse')) {
+        result.push({
+          route: 'posts',
+          title: 'Блог'
+        });
+      }
+
+      if (this.$permission('faq:browse')) {
+        result.push({
+          route: 'faq',
+          title: 'FAQ'
+        });
+      }
+
+      if (this.$permission('reviews:browse')) {
+        result.push({
+          route: 'reviews',
+          title: 'Отзывы'
+        });
+      }
+
+      if (this.$permission('partners:browse')) {
+        result.push({
+          route: 'partners',
+          title: 'Партнёры'
+        });
+      }
+
+      if (this.$permission('payment_systems:browse')) {
+        result.push({
+          route: 'paymentSystems',
+          title: 'Способы оплаты'
+        });
+      }
+
+      if (this.$permission('messages:browse')) {
+        result.push({
+          route: 'messages',
+          title: 'Строки'
+        });
+      }
+
+      if (this.$permission('settings:scripts') || this.$permission('settings:social')) {
+        result.push({
+          route: 'settings',
+          title: 'Настройки'
+        });
+      }
+
+      return result;
+    }
+  },
   data: function data() {
     return {
-      year: new Date().getFullYear(),
-      menu: [{
-        route: 'pages',
-        title: 'Страницы'
-      }, {
-        route: 'posts',
-        title: 'Блог'
-      }, {
-        route: 'faq',
-        title: 'FAQ'
-      }, {
-        route: 'reviews',
-        title: 'Отзывы'
-      }, {
-        route: 'partners',
-        title: 'Партнёры'
-      }, {
-        route: 'paymentSystems',
-        title: 'Способы оплаты'
-      }, {
-        route: 'messages',
-        title: 'Строки'
-      }, {
-        route: 'settings',
-        title: 'Настройки'
-      }]
+      year: new Date().getFullYear()
     };
   },
   methods: {
@@ -3187,16 +3221,26 @@ __webpack_require__.r(__webpack_exports__);
   metaInfo: {
     title: 'Настройки'
   },
-  data: function data() {
-    return {
-      menu: [{
-        route: 'settingsScripts',
-        title: 'Скрипты'
-      }, {
-        route: 'settingsSocial',
-        title: 'Социальные сети'
-      }]
-    };
+  computed: {
+    menu: function menu() {
+      var result = [];
+
+      if (this.$permission('settings:scripts')) {
+        result.push({
+          route: 'settingsScripts',
+          title: 'Скрипты'
+        });
+      }
+
+      if (this.$permission('settings:social')) {
+        result.push({
+          route: 'settingsSocial',
+          title: 'Социальные сети'
+        });
+      }
+
+      return result;
+    }
   }
 });
 
@@ -3365,6 +3409,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'faq:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
@@ -3861,6 +3916,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'messages:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
@@ -4253,6 +4319,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'pages:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
@@ -4817,6 +4894,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'partners:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"],
     ImageInput: _components_ImageInput__WEBPACK_IMPORTED_MODULE_5__["default"],
@@ -5241,6 +5329,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'payment_systems:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
@@ -5646,6 +5745,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'posts:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"],
     ImageInput: _components_ImageInput__WEBPACK_IMPORTED_MODULE_5__["default"]
@@ -6084,6 +6194,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'reviews:browse').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   components: {
     ImageInput: _components_ImageInput__WEBPACK_IMPORTED_MODULE_5__["default"],
     Icon: _components_Icon__WEBPACK_IMPORTED_MODULE_0__["default"],
@@ -6335,6 +6456,17 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'settings:scripts').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   filters: {
     dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_0__["default"],
     lower: _filters_lower__WEBPACK_IMPORTED_MODULE_1__["default"]
@@ -6411,6 +6543,17 @@ __webpack_require__.r(__webpack_exports__);
 
 var KEYS = ['social_telegram', 'social_vk', 'social_facebook'];
 /* harmony default export */ __webpack_exports__["default"] = ({
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.$store.dispatch('auth/hasPermission', 'settings:social').then(function (result) {
+        if (!result) {
+          next({
+            name: 'error403'
+          });
+        }
+      });
+    });
+  },
   filters: {
     dateTime: _filters_dateTime__WEBPACK_IMPORTED_MODULE_0__["default"],
     lower: _filters_lower__WEBPACK_IMPORTED_MODULE_1__["default"]
@@ -120302,25 +120445,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createFaq()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить вопрос\n        ")
-            ],
-            1
-          )
+          _vm.$permission("faq:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createFaq()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить вопрос\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -120384,39 +120529,43 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass: "mr-3",
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editFaq(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("faq:update")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "mr-3",
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editFaq(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      _c(
-                        "a",
-                        {
-                          staticClass: "text-danger",
-                          attrs: { href: "#", title: "Удалить" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.confirmRemoving(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("trash-alt")])],
-                        1
-                      )
+                      _vm.$permission("faq:delete")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "text-danger",
+                              attrs: { href: "#", title: "Удалить" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.confirmRemoving(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("trash-alt")])],
+                            1
+                          )
+                        : _vm._e()
                     ])
                   ])
                 }),
@@ -121148,25 +121297,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createMessage()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить строку\n        ")
-            ],
-            1
-          )
+          _vm.$permission("messages:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createMessage()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить строку\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -121228,24 +121379,26 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          class: { "mr-3": !item.is_system },
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editMessage(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("messages:update")
+                        ? _c(
+                            "a",
+                            {
+                              class: { "mr-3": !item.is_system },
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editMessage(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      !item.is_system
+                      !item.is_system && _vm.$permission("messages:delete")
                         ? _c(
                             "a",
                             {
@@ -121630,25 +121783,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createPage()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить страницу\n        ")
-            ],
-            1
-          )
+          _vm.$permission("pages:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createPage()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить страницу\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -121712,24 +121867,26 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          class: { "mr-3": !item.is_system },
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editPage(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("pages:update")
+                        ? _c(
+                            "a",
+                            {
+                              class: { "mr-3": !item.is_system },
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editPage(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      !item.is_system
+                      !item.is_system && _vm.$permission("pages:delete")
                         ? _c(
                             "a",
                             {
@@ -122269,25 +122426,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createPartner()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить партнёра\n        ")
-            ],
-            1
-          )
+          _vm.$permission("partners:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createPartner()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить партнёра\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -122365,39 +122524,43 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass: "mr-3",
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editPost(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("partners:update")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "mr-3",
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editPost(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      _c(
-                        "a",
-                        {
-                          staticClass: "text-danger",
-                          attrs: { href: "#", title: "Удалить" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.confirmRemoving(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("trash-alt")])],
-                        1
-                      )
+                      _vm.$permission("partners:delete")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "text-danger",
+                              attrs: { href: "#", title: "Удалить" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.confirmRemoving(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("trash-alt")])],
+                            1
+                          )
+                        : _vm._e()
                     ])
                   ])
                 }),
@@ -123218,25 +123381,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createPaymentSystem()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить способ\n        ")
-            ],
-            1
-          )
+          _vm.$permission("payment_systems:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createPaymentSystem()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить способ\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -123294,24 +123459,26 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          class: { "mr-3": !item.is_system },
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editPaymentSystem(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("payment_systems:update")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "mr-3",
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editPaymentSystem(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      !item.is_system
+                      _vm.$permission("payment_systems:delete")
                         ? _c(
                             "a",
                             {
@@ -123693,25 +123860,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createPost()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить запись\n        ")
-            ],
-            1
-          )
+          _vm.$permission("posts:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createPost()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить запись\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -123783,39 +123952,43 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass: "mr-3",
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editPost(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("posts:update")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "mr-3",
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editPost(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      _c(
-                        "a",
-                        {
-                          staticClass: "text-danger",
-                          attrs: { href: "#", title: "Удалить" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.confirmRemoving(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("trash-alt")])],
-                        1
-                      )
+                      _vm.$permission("posts:delete")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "text-danger",
+                              attrs: { href: "#", title: "Удалить" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.confirmRemoving(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("trash-alt")])],
+                            1
+                          )
+                        : _vm._e()
                     ])
                   ])
                 }),
@@ -124392,25 +124565,27 @@ var render = function() {
         "div",
         { staticClass: "d-flex mb-3" },
         [
-          _c(
-            "b-button",
-            {
-              staticClass: "ml-auto",
-              attrs: { variant: "primary", size: "sm" },
-              on: {
-                click: function($event) {
-                  $event.preventDefault()
-                  $event.stopPropagation()
-                  return _vm.createReview()
-                }
-              }
-            },
-            [
-              _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
-              _vm._v("\n            Добавить отзыв\n        ")
-            ],
-            1
-          )
+          _vm.$permission("reviews:create")
+            ? _c(
+                "b-button",
+                {
+                  staticClass: "ml-auto",
+                  attrs: { variant: "primary", size: "sm" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.createReview()
+                    }
+                  }
+                },
+                [
+                  _c("icon", { staticClass: "mr-2" }, [_vm._v("plus")]),
+                  _vm._v("\n            Добавить отзыв\n        ")
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -124489,39 +124664,43 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("td", { staticClass: "text-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass: "mr-3",
-                          attrs: { href: "#", title: "Редактировать" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.editReview(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("pencil-alt")])],
-                        1
-                      ),
+                      _vm.$permission("reviews:update")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "mr-3",
+                              attrs: { href: "#", title: "Редактировать" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.editReview(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("pencil-alt")])],
+                            1
+                          )
+                        : _vm._e(),
                       _vm._v(" "),
-                      _c(
-                        "a",
-                        {
-                          staticClass: "text-danger",
-                          attrs: { href: "#", title: "Удалить" },
-                          on: {
-                            click: function($event) {
-                              $event.preventDefault()
-                              $event.stopPropagation()
-                              return _vm.confirmRemoving(item)
-                            }
-                          }
-                        },
-                        [_c("icon", [_vm._v("trash-alt")])],
-                        1
-                      )
+                      _vm.$permission("reviews:delete")
+                        ? _c(
+                            "a",
+                            {
+                              staticClass: "text-danger",
+                              attrs: { href: "#", title: "Удалить" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  $event.stopPropagation()
+                                  return _vm.confirmRemoving(item)
+                                }
+                              }
+                            },
+                            [_c("icon", [_vm._v("trash-alt")])],
+                            1
+                          )
+                        : _vm._e()
                     ])
                   ])
                 }),
@@ -143892,6 +144071,44 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vue_meta__WEBPACK_IMPORTED_MODULE
   refreshOnceOnNavigation: true
 });
 vue__WEBPACK_IMPORTED_MODULE_1___default.a.config.productionTip = false;
+vue__WEBPACK_IMPORTED_MODULE_1___default.a.mixin({
+  methods: {
+    $permission: function $permission(slug) {
+      if (!this.$store.state.auth.user) {
+        return false;
+      }
+
+      var _iteratorNormalCompletion = true;
+      var _didIteratorError = false;
+      var _iteratorError = undefined;
+
+      try {
+        for (var _iterator = this.$store.state.auth.user.permissions[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+          var permission = _step.value;
+
+          if (permission === slug) {
+            return true;
+          }
+        }
+      } catch (err) {
+        _didIteratorError = true;
+        _iteratorError = err;
+      } finally {
+        try {
+          if (!_iteratorNormalCompletion && _iterator["return"] != null) {
+            _iterator["return"]();
+          }
+        } finally {
+          if (_didIteratorError) {
+            throw _iteratorError;
+          }
+        }
+      }
+
+      return false;
+    }
+  }
+});
 _store__WEBPACK_IMPORTED_MODULE_4__["default"].dispatch('auth/init').then(function () {
   new vue__WEBPACK_IMPORTED_MODULE_1___default.a({
     router: _router__WEBPACK_IMPORTED_MODULE_3__["default"],
@@ -144870,6 +145087,41 @@ __webpack_require__.r(__webpack_exports__);
             return resolve(null);
           });
         });
+      });
+    },
+    hasPermission: function hasPermission(_ref11, slug) {
+      var state = _ref11.state;
+      return new Promise(function (resolve, reject) {
+        if (state.user) {
+          var _iteratorNormalCompletion = true;
+          var _didIteratorError = false;
+          var _iteratorError = undefined;
+
+          try {
+            for (var _iterator = state.user.permissions[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+              var permission = _step.value;
+
+              if (permission === slug) {
+                resolve(true);
+              }
+            }
+          } catch (err) {
+            _didIteratorError = true;
+            _iteratorError = err;
+          } finally {
+            try {
+              if (!_iteratorNormalCompletion && _iterator["return"] != null) {
+                _iterator["return"]();
+              }
+            } finally {
+              if (_didIteratorError) {
+                throw _iteratorError;
+              }
+            }
+          }
+        }
+
+        resolve(false);
       });
     }
   }

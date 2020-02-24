@@ -15,6 +15,23 @@ Vue.use(VueMeta, {
 
 Vue.config.productionTip = false
 
+Vue.mixin({
+    methods: {
+        $permission(slug) {
+            if (!this.$store.state.auth.user) {
+                return false
+            }
+            for(let permission of this.$store.state.auth.user.permissions) {
+                if (permission === slug) {
+                    return true
+                }
+            }
+            return false
+        },
+    },
+})
+
+
 store.dispatch('auth/init').then(() => {
     new Vue({
         router,

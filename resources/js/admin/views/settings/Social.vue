@@ -26,6 +26,15 @@
     const KEYS = ['social_telegram', 'social_vk', 'social_facebook'];
 
     export default {
+        beforeRouteEnter(to, from, next) {
+            next(vm => {
+                vm.$store.dispatch('auth/hasPermission', 'settings:social').then(result => {
+                    if (!result) {
+                        next({ name: 'error403' })
+                    }
+                })
+            })
+        },
         filters: {dateTime, lower},
         mounted() {
             this.$store.dispatch('settings/get', KEYS)

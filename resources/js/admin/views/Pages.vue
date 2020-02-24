@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="d-flex mb-3">
-            <b-button variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPage()">
+            <b-button v-if="$permission('pages:create')" variant="primary" size="sm" class="ml-auto" @click.prevent.stop="createPage()">
                 <icon class="mr-2">plus</icon>
                 Добавить страницу
             </b-button>
@@ -33,10 +33,10 @@
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
                             <td class="text-center">
-                                <a href="#" title="Редактировать" :class="{'mr-3': !item.is_system}" @click.prevent.stop="editPage(item)">
+                                <a v-if="$permission('pages:update')" href="#" title="Редактировать" :class="{'mr-3': !item.is_system}" @click.prevent.stop="editPage(item)">
                                     <icon>pencil-alt</icon>
                                 </a>
-                                <a href="#" title="Удалить" class="text-danger" v-if="!item.is_system" @click.prevent.stop="confirmRemoving(item)">
+                                <a href="#" title="Удалить" class="text-danger" v-if="!item.is_system && $permission('pages:delete')" @click.prevent.stop="confirmRemoving(item)">
                                     <icon>trash-alt</icon>
                                 </a>
                             </td>
@@ -163,6 +163,15 @@
     import lower from '../filters/lower'
 
     export default {
+        beforeRouteEnter(to, from, next) {
+            next(vm => {
+                vm.$store.dispatch('auth/hasPermission', 'pages:browse').then(result => {
+                    if (!result) {
+                        next({ name: 'error403' })
+                    }
+                })
+            })
+        },
         components: {Icon},
         filters: {dateTime, lower},
         metaInfo: {

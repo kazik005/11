@@ -16,6 +16,8 @@ class MessagesController extends Controller
      */
     public function index()
     {
+        $this->permission('messages:browse');
+
         return MessageResource::collection(Message::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -27,6 +29,8 @@ class MessagesController extends Controller
      */
     public function store(StoreMessageRequest $request)
     {
+        $this->permission('messages:create');
+
         $message = new Message;
         $message->key = $request->key;
         $message->message = $request->message;
@@ -41,6 +45,8 @@ class MessagesController extends Controller
      */
     public function show(Message $message)
     {
+        $this->permission('messages:browse');
+
         return new MessageResource($message);
     }
 
@@ -51,6 +57,8 @@ class MessagesController extends Controller
      */
     public function update(UpdateMessageRequest $request, Message $message)
     {
+        $this->permission('messages:update');
+
         if (!$message->is_system) {
             $message->key = $request->key;
         }
@@ -66,6 +74,8 @@ class MessagesController extends Controller
      */
     public function destroy(Message $message)
     {
+        $this->permission('messages:delete');
+
         if ($message->is_system) {
             abort(403);
         }

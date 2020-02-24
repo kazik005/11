@@ -44,48 +44,66 @@
                 if (!vm.$store.state.auth.user) {
                     vm.$store.commit('auth/SET_REDIRECT_TO', to.fullPath)
                     next({ name: 'login' })
-                } else if (!vm.$store.state.auth.user.is_admin) {
-                    next({ name: 'error403' })
                 }
             })
+        },
+        computed: {
+            menu() {
+                let result = [];
+                if (this.$permission('pages:browse')) {
+                    result.push({
+                        route: 'pages',
+                        title: 'Страницы',
+                    })
+                }
+                if (this.$permission('posts:browse')) {
+                    result.push({
+                        route: 'posts',
+                        title: 'Блог',
+                    })
+                }
+                if (this.$permission('faq:browse')) {
+                    result.push({
+                        route: 'faq',
+                        title: 'FAQ',
+                    })
+                }
+                if (this.$permission('reviews:browse')) {
+                    result.push({
+                        route: 'reviews',
+                        title: 'Отзывы',
+                    })
+                }
+                if (this.$permission('partners:browse')) {
+                    result.push({
+                        route: 'partners',
+                        title: 'Партнёры',
+                    })
+                }
+                if (this.$permission('payment_systems:browse')) {
+                    result.push({
+                        route: 'paymentSystems',
+                        title: 'Способы оплаты',
+                    })
+                }
+                if (this.$permission('messages:browse')) {
+                    result.push({
+                        route: 'messages',
+                        title: 'Строки',
+                    })
+                }
+                if (this.$permission('settings:scripts') || this.$permission('settings:social')) {
+                    result.push({
+                        route: 'settings',
+                        title: 'Настройки',
+                    })
+                }
+                return result
+            }
         },
         data() {
             return {
                 year: new Date().getFullYear(),
-                menu: [
-                    {
-                        route: 'pages',
-                        title: 'Страницы',
-                    },
-                    {
-                        route: 'posts',
-                        title: 'Блог',
-                    },
-                    {
-                        route: 'faq',
-                        title: 'FAQ',
-                    },
-                    {
-                        route: 'reviews',
-                        title: 'Отзывы',
-                    },
-                    {
-                        route: 'partners',
-                        title: 'Партнёры',
-                    },
-                    {
-                        route: 'paymentSystems',
-                        title: 'Способы оплаты',
-                    },
-                    {
-                        route: 'messages',
-                        title: 'Строки',
-                    },
-                    {
-                        route: 'settings',
-                        title: 'Настройки',
-                    },
-                ],
             }
         },
         methods: {

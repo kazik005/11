@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Tymon\JWTAuth\Facades\JWTAuth;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Foundation\Validation\ValidatesRequests;
@@ -41,5 +42,16 @@ class Controller extends BaseController
             'status' => 'error',
             'message' => $message
         ], $status);
+    }
+
+    protected function permission($slug)
+    {
+        JWTAuth::parseToken()->authenticate();
+        if (!JWTAuth::user()) {
+            abort(401);
+        }
+        if (!JWTAuth::user()->hasPermission($slug)) {
+            abort(403);
+        }
     }
 }

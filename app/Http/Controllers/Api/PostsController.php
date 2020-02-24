@@ -16,6 +16,8 @@ class PostsController extends Controller
      */
     public function index()
     {
+        $this->permission('posts:browse');
+
         return PostResource::collection(Post::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -27,6 +29,8 @@ class PostsController extends Controller
      */
     public function store(StorePostRequest $request)
     {
+        $this->permission('posts:create');
+
         $post = new Post;
         $post->slug = Slug::normalize($request->slug);
         $post->title = $request->title;
@@ -49,6 +53,8 @@ class PostsController extends Controller
      */
     public function show(Post $post)
     {
+        $this->permission('posts:browse');
+
         return new PostResource($post);
     }
 
@@ -59,6 +65,8 @@ class PostsController extends Controller
      */
     public function update(UpdatePostRequest $request, Post $post)
     {
+        $this->permission('posts:update');
+
         $post->title = $request->title;
         $post->image = $request->image;
         $post->slug = Slug::normalize($request->slug);
@@ -80,6 +88,8 @@ class PostsController extends Controller
      */
     public function destroy(Post $post)
     {
+        $this->permission('posts:delete');
+
         $post->delete();
     }
 }

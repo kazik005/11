@@ -18,6 +18,8 @@ class ReviewsController extends Controller
      */
     public function index()
     {
+        $this->permission('reviews:browse');
+
         return ReviewResource::collection(Review::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -29,6 +31,8 @@ class ReviewsController extends Controller
      */
     public function store(ReviewRequest $request)
     {
+        $this->permission('reviews:create');
+
         $review = new Review;
         $review->name = $request->name;
         $review->review = $request->review;
@@ -45,6 +49,8 @@ class ReviewsController extends Controller
      */
     public function show(Review $review)
     {
+        $this->permission('reviews:browse');
+
         return new ReviewResource($review);
     }
 
@@ -55,6 +61,8 @@ class ReviewsController extends Controller
      */
     public function update(ReviewRequest $request, Review $review)
     {
+        $this->permission('reviews:update');
+
         $review->name = $request->name;
         $review->review = $request->review;
         $review->image = $request->image;
@@ -70,6 +78,8 @@ class ReviewsController extends Controller
      */
     public function destroy(Review $review)
     {
+        $this->permission('reviews:delete');
+
         $review->delete();
     }
 }

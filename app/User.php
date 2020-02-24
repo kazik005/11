@@ -17,7 +17,6 @@ class User extends Authenticatable implements JWTSubject
     ];
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'is_admin' => 'boolean',
     ];
 
     public function getJWTIdentifier()
@@ -28,5 +27,22 @@ class User extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims()
     {
         return [];
+    }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class, 'user_roles');
+    }
+
+    public function hasPermission($slug)
+    {
+        foreach($this->roles as $role) {
+            foreach($role->permissions as $permission) {
+                if ($permission->slug == $slug) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

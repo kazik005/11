@@ -24,12 +24,16 @@
         metaInfo: {
             title: 'Настройки',
         },
-        data() {
-            return {
-                menu: [
-                    { route: 'settingsScripts', title: 'Скрипты' },
-                    { route: 'settingsSocial', title: 'Социальные сети' },
-                ],
+        computed: {
+            menu() {
+                let result = [];
+                if (this.$permission('settings:scripts')) {
+                    result.push({ route: 'settingsScripts', title: 'Скрипты' })
+                }
+                if (this.$permission('settings:social')) {
+                    result.push({ route: 'settingsSocial', title: 'Социальные сети' })
+                }
+                return result
             }
         },
     }

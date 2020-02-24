@@ -16,6 +16,8 @@ class PaymentSystemsController extends Controller
      */
     public function index()
     {
+        $this->permission('payment_systems:browse');
+
         return PaymentSystemResource::collection(PaymentSystem::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -35,6 +37,8 @@ class PaymentSystemsController extends Controller
      */
     public function store(StorePaymentSystemRequest $request)
     {
+        $this->permission('payment_systems:create');
+
         $paymentSystem = new PaymentSystem;
         $paymentSystem->slug = $request->slug;
         $paymentSystem->name = $request->name;
@@ -49,6 +53,8 @@ class PaymentSystemsController extends Controller
      */
     public function show(PaymentSystem $paymentSystem)
     {
+        $this->permission('payment_systems:browse');
+
         return new PaymentSystemResource($paymentSystem);
     }
 
@@ -59,6 +65,8 @@ class PaymentSystemsController extends Controller
      */
     public function update(UpdatePaymentSystemRequest $request, PaymentSystem $paymentSystem)
     {
+        $this->permission('payment_systems:update');
+
         $paymentSystem->slug = $request->slug;
         $paymentSystem->name = $request->name;
         $paymentSystem->save();
@@ -72,6 +80,8 @@ class PaymentSystemsController extends Controller
      */
     public function destroy(PaymentSystem $paymentSystem)
     {
+        $this->permission('payment_systems:delete');
+
         $paymentSystem->delete();
     }
 }

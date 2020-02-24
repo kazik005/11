@@ -130,5 +130,18 @@ export default {
                 });
             })
         },
+
+        hasPermission({ state }, slug) {
+            return new Promise((resolve, reject) => {
+                if (state.user) {
+                    for (let permission of state.user.permissions) {
+                        if (permission === slug) {
+                            resolve(true)
+                        }
+                    }
+                }
+                resolve(false)
+            })
+        }
     },
 }

@@ -16,6 +16,8 @@ class PartnersController extends Controller
      */
     public function index()
     {
+        $this->permission('partners:browse');
+
         return PartnerResource::collection(Partner::query()
             ->orderBy('created_at', 'desc')
             ->paginate(50));
@@ -27,6 +29,8 @@ class PartnersController extends Controller
      */
     public function store(PartnerRequest $request)
     {
+        $this->permission('partners:create');
+
         $partner = new Partner;
         $partner->name = $request->name;
         $partner->image = $request->image;
@@ -60,6 +64,8 @@ class PartnersController extends Controller
      */
     public function show(Partner $partner)
     {
+        $this->permission('partners:browse');
+
         return new PartnerResource($partner);
     }
 
@@ -70,6 +76,8 @@ class PartnersController extends Controller
      */
     public function update(PartnerRequest $request, Partner $partner)
     {
+        $this->permission('partners:update');
+
         $partner->name = $request->name;
         $partner->image = $request->image;
         $partner->rate = $request->rate;
@@ -104,6 +112,8 @@ class PartnersController extends Controller
      */
     public function destroy(Partner $partner)
     {
+        $this->permission('partners:delete');
+
         $partner->delete();
     }
 }

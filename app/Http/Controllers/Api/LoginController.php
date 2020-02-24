@@ -55,6 +55,7 @@ class LoginController extends Controller
 
     /**
      * @return UserResource
+     * @throws \Tymon\JWTAuth\Exceptions\JWTException
      */
     public function user()
     {
