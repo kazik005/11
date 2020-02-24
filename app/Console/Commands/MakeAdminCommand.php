@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use DB;
+use App\Role;
 use App\User;
 use Illuminate\Console\Command;
 
@@ -38,11 +40,16 @@ class MakeAdminCommand extends Command
      */
     public function handle()
     {
-        User::create([
+        $user = User::create([
             'name' => 'Admin',
             'email' => $this->argument('email'),
             'password' => bcrypt($this->argument('password')),
-            'is_admin' => true,
+        ]);
+        $role = Role::query()->where('slug', 'admin')->firstOrFail();
+
+        DB::table('user_roles')->insert([
+            'role_id' => $role->id,
+            'user_id' => $user->id,
         ]);
         $this->info('Admin was created!');
     }
