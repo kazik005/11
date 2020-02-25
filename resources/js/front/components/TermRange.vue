@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="h5 text-center filter-header">
+        <div class="h5 text-right text-sm-center filter-header">
             <span class="filter-header-placeholder text-muted" v-text="placeholder"></span>
             <template v-if="mutatedValue !== null">
                 {{ mutatedValue | days }}

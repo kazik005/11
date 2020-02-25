@@ -4,31 +4,68 @@
             <currency-range class="col-lg-6" placeholder="Сумма микрозайма" v-model="amountFilter" :min="minAmount" :max="maxAmount"></currency-range>
             <term-range class="col-lg-6" placeholder="Срок микрозайма" v-model="termFilter" :min="minTerm" :max="maxTerm"></term-range>
         </div>
-        <div class="table-responsive">
-            <table class="table table-cards align-items-center">
-                <tbody class="list">
-                    <template v-for="partner in partnersFiltered">
-                        <tr :key="partner.id">
-                            <th><img alt="Image placeholder" :src="partner.image"></th>
-                            <td>
-                                <div class="text-muted" v-text="amount(partner)"></div>
-                                <div class="text-muted" v-text="rate(partner)"></div>
-                            </td>
-                            <td>
-                                <div class="text-muted" v-text="age(partner)"></div>
-                                <div class="text-muted" v-text="term(partner)"></div>
-                            </td>
-                            <td class="text-right">
-                                <a :href="'/c/' + partner.hash" class="btn btn-primary" target="_blank">Подать заявку</a>
-                            </td>
-                        </tr>
-                        <tr class="table-divider"></tr>
-                    </template>
-                </tbody>
-            </table>
-        </div>
+        <table class="table table-cards align-items-center loan-table">
+            <tbody class="list">
+            <template v-for="partner in partnersFiltered">
+                <tr :key="partner.id">
+                    <th><img alt="Image placeholder" width="149" height="59" :src="partner.image"></th>
+                    <td>
+                        <div class="text-muted" v-text="amount(partner)"></div>
+                        <div class="text-muted" v-text="rate(partner)"></div>
+                    </td>
+                    <td>
+                        <div class="text-muted" v-text="age(partner)"></div>
+                        <div class="text-muted" v-text="term(partner)"></div>
+                    </td>
+                    <td class="text-left text-lg-right">
+                        <a :href="'/c/' + partner.hash" class="btn btn-primary" target="_blank">Подать заявку</a>
+                    </td>
+                </tr>
+                <tr class="table-divider"></tr>
+            </template>
+            </tbody>
+        </table>
     </div>
 </template>
+
+<style lang="scss">
+    .loan-table {
+        @media (max-width: 992px) {
+            tbody,
+            tr,
+            td,
+            th {
+                display: block;
+            }
+            tr {
+                th,
+                td {
+                    border: 1px solid #eff2f7 !important;
+                    border-top: 0 !important;
+                    border-bottom: 0 !important;
+                    border-radius: 0;
+                    &:after {
+                        display: none;
+                    }
+                    &:first-child {
+                        border: 1px solid #eff2f7 !important;
+                        border-bottom: 0 !important;
+                        border-radius: 0;
+                        border-top-left-radius: .375rem;
+                        border-top-right-radius: .375rem;
+                    }
+                    &:last-child {
+                        border: 1px solid #eff2f7 !important;
+                        border-top: 0 !important;
+                        border-radius: 0;
+                        border-bottom-left-radius: .375rem;
+                        border-bottom-right-radius: .375rem;
+                    }
+                }
+            }
+        }
+    }
+</style>
 
 <script>
     import axios from 'axios'

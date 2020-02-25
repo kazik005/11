@@ -83,7 +83,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row row-grid mt-6 d-none d-lg-flex">
+                <div class="row row-grid mt-6 d-flex">
                     <div class="col-lg-4">
                         <a href="{{ url('loan') }}" class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
                             <div class="card-body py-4">

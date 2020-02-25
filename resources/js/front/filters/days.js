@@ -8,7 +8,7 @@ export default function days(term) {
         years = Math.floor(term / 365);
         term = term - years * 365
     }
-    if (term >= 7) {
+    if (term >= 7 && term > 28) {
         weeks = Math.floor(term / 7)
         term = term - weeks * 7
     }

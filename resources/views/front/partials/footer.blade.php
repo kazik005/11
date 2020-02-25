@@ -4,18 +4,18 @@
     </div>
     <div class="container pt-5">
         <div class="row pt-md">
-            <div class="col-lg-4 mb-5 mb-lg-0">
+            <div class="col-lg-4 mb-3 text-center text-sm-left mb-lg-0">
                 <p>{!! App\Message::get('footer:description') !!}</p>
             </div>
-            <div class="col-lg-2 col-6 col-sm-4 ml-lg-auto mb-5 mb-lg-0"></div>
-            <div class="col-lg-2 col-6 col-sm-4 mb-5 mb-lg-0">
+            <div class="col-lg-2 d-none d-lg-block"></div>
+            <div class="col-lg-2 col-sm-6 text-center text-sm-left col-12 mb-3 mb-lg-0">
                 <h6 class="heading mb-3">{{ App\Message::get('footer:about-title') }}</h6>
                 <ul class="list-unstyled text-small">
                     <li><a href="{{ url('/blog') }}">{{ App\Message::get('footer:blog') }}</a></li>
                     <li><a href="{{ url('/about') }}">{{ App\Message::get('footer:about') }}</a></li>
                 </ul>
             </div>
-            <div class="col-lg-2 col-sm-4 mb-5 mb-lg-0">
+            <div class="col-lg-2 col-sm-6 text-center text-sm-left col-12 mb-3 mb-lg-0">
                 <h6 class="heading mb-3">{{ App\Message::get('footer:info-title') }}</h6>
                 <ul class="list-unstyled">
                     <li><a href="{{ url('/loan') }}">{{ App\Message::get('footer:loan') }}</a></li>
