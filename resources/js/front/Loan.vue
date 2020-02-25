@@ -155,7 +155,7 @@
         },
         methods: {
             rate(partner) {
-                return 'Ставака от ' + partner.rate + '% в день'
+                return 'Ставка от ' + partner.rate + '% в день'
             },
             amount(partner) {
                 if (partner.min == null && partner.max == null) {
