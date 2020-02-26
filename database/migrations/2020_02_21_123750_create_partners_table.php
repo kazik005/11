@@ -26,7 +26,7 @@ class CreatePartnersTable extends Migration
             $table->integer('max_age')->unsigned()->nullable();
             $table->integer('min_term')->unsigned()->nullable();
             $table->integer('max_term')->unsigned()->nullable();
-            $table->string('link');
+            $table->string('link')->nullable();
             $table->integer('grace_period')->unsigned()->nullable();
             $table->string('hash')->unique();
             $table->timestamps();

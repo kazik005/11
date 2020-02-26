@@ -18,6 +18,7 @@ class AjaxController extends Controller
         ]);
 
         return PartnerResource::collection(Partner::query()
+            ->where('link', '!=', null)
             ->where('type', $request->type)
             ->get());
     }

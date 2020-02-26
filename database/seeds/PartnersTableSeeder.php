@@ -212,7 +212,6 @@ class PartnersTableSeeder extends Seeder
         $partner = new Partner;
         $partner->type = $type;
         $partner->name = $name;
-        $partner->link = (string) url('/');
         $callback($partner);
         $partner->save();
 
