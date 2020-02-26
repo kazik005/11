@@ -34,8 +34,8 @@
                         </td>
                         <td>
                             <span>{{ item.name }}</span>
-                            <div class="small">
-                                <a :href="item.link" target="_blank">{{ item.link }}</a>
+                            <div class="small" v-if="item.link">
+                                <a :href="item.link" target="_blank">{{ item.link | domain }}</a>
                             </div>
                         </td>
                         <td class="text-right" v-if="$permission('statistics:browse')">
@@ -279,10 +279,11 @@
     import axios from 'axios'
     import CustomSelect from '../components/CustomSelect'
     import plural from 'plural-ru'
+    import fomain from '../filters/domain'
 
     export default {
         components: {Icon, ImageInput, PercentInput, VueNumberInput, CustomSelect},
-        filters: {dateTime, lower, plural},
+        filters: {dateTime, lower, plural, domain},
         metaInfo: {
             title: 'Партнёры',
         },

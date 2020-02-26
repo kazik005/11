@@ -82,6 +82,8 @@
   * 
  */
 
+/*! https://mths.be/punycode v1.4.1 by @mathias */
+
 /**
   * vee-validate v3.2.5
   * (c) 2020 Abdelrahman Awad

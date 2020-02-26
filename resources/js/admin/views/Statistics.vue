@@ -57,7 +57,7 @@
                     <tbody>
                         <tr v-for="(item, i) in clicks" :key="item.id">
                             <td>{{ item.id }}</td>
-                            <td><img :src="item.partner.image" :alt="item.partner.name"></td>
+                            <td><img v-if="item.partner" :src="item.partner.image" :alt="item.partner.name"></td>
                             <td>
                                 <div>Браузер: {{ item.client_name }}</div>
                                 <div>OS: {{ item.os }}</div>

@@ -31,7 +31,6 @@ mix.setPublicPath('public/assets')
     .copy('resources/img', 'public/assets/images')
     .copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/assets/webfonts');
 
-
 // Options
 
 mix.options({
