@@ -402,7 +402,7 @@
                 this.$router.push({
                     name: 'partners',
                     query: {
-                        page: this.page,
+                        page: 1,
                         type,
                     },
                 });
