@@ -9,7 +9,7 @@
                     <div ref="sticky">
                         <div class="card">
                             <div class="list-group list-group-sm list-group-flush">
-                                <a href="/" class="list-group-item list-group-item-action d-flex justify-content-between">
+                                <a href="/" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between">
                                     <div>
                                         <i class="fas fa-globe fa-fw mr-2"></i>
                                         <span>Перейти на сайт</span>
