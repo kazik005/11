@@ -18,7 +18,7 @@
                         <div class="text-muted" v-text="term(partner)"></div>
                     </td>
                     <td class="text-center text-lg-right">
-                        <a :href="'/c/' + partner.hash" class="btn btn-primary" target="_blank">Подать заявку</a>
+                        <a :href="'/c/' + partner.hash" @click="goal(partner)" class="btn btn-primary" target="_blank">Подать заявку</a>
                     </td>
                 </tr>
                 <tr class="table-divider"></tr>
@@ -72,6 +72,7 @@
     import plural from 'plural-ru'
     import CurrencyRange from './components/CurrencyRange'
     import TermRange from './components/TermRange'
+    import config from './config'
 
     export default {
         components: {
@@ -207,6 +208,12 @@
                     result += ' до ' + termPlural(partner.max_term)
                 }
                 return result
+            },
+            goal(partner) {
+                ym(config.yandexMetricaId, 'reachGoal', 'loan', {
+                    id: partner.id,
+                    name: partner.name,
+                })
             },
         },
     }
