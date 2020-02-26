@@ -19,6 +19,6 @@ function extractHostname(url) {
     return hostname;
 }
 
-export default function(value) {
+export default function(url) {
     return psl.get(extractHostname(url));
 }
