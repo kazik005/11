@@ -210,10 +210,20 @@
                 return result
             },
             goal(partner) {
-                ym(config.yandexMetricaId, 'reachGoal', 'loan', {
-                    id: partner.id,
-                    name: partner.name,
-                })
+                if (typeof ym !== 'undefined') {
+                    ym(config.yandexMetricaId, 'reachGoal', 'loan', {
+                        id: partner.id,
+                        name: partner.name,
+                    })
+                }
+                if (typeof ga !== 'undefined') {
+                    ga('send', {
+                        hitType: 'event',
+                        eventCategory: 'Микрозаймы',
+                        eventAction: 'loan',
+                        eventLabel: partner.name,
+                    })
+                }
             },
         },
     }
