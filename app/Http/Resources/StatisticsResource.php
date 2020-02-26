@@ -20,7 +20,7 @@ class StatisticsResource extends ResourceCollection
                 return [
                     'id' => $click->id,
                     'ip' => $click->ip,
-                    'partner' => new PartnerResource($click->partner),
+                    'partner' => $click->partner ? new PartnerResource($click->partner) : null,
                     'country' => $click->country ? new CountryResource($click->country) : null,
                     'city' => $click->city ? new CityResource($click->city) : null,
                     'user_agent' => $click->user_agent,
