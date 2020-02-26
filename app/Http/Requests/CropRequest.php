@@ -36,8 +36,8 @@ class CropRequest extends FormRequest
             'type' => 'required|string|in:avatar,post,partner',
             'height' => 'required|integer|min:0',
             'width' => 'required|integer|min:0',
-            'x' => 'required|integer|min:0',
-            'y' => 'required|integer|min:0',
+            'x' => 'required|integer',
+            'y' => 'required|integer',
             'image' => 'required|file|mimetypes:image/jpeg,image/png|max:2048'
         ];
     }
