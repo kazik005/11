@@ -279,7 +279,7 @@
     import axios from 'axios'
     import CustomSelect from '../components/CustomSelect'
     import plural from 'plural-ru'
-    import fomain from '../filters/domain'
+    import domain from '../filters/domain'
 
     export default {
         components: {Icon, ImageInput, PercentInput, VueNumberInput, CustomSelect},
