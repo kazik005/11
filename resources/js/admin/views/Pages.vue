@@ -170,7 +170,7 @@
         components: {Icon},
         filters: {dateTime, lower, plural},
         metaInfo: {
-            title: 'Страницы',
+            title: 'Страницы - bankomat.su',
         },
         data() {
             return {

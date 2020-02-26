@@ -1,7 +1,7 @@
 @extends('front.layouts.master')
 
 @section('meta')
-    <title>{{ App\Message::get('404-page:title') }}</title>
+    <title>{{ App\Message::get('404-page:title') }} - {{ config('app.name') }}</title>
 @endsection
 
 @section('main')

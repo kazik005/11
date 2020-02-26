@@ -9,3 +9,11 @@
         </div>
     </div>
 </template>
+
+<script>
+    export default {
+        metaInfo: {
+            title: 'Страница не найдена - bankomat.su',
+        },
+    }
+</script>

@@ -156,7 +156,7 @@
         components: {Icon},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
-            title: 'FAQ',
+            title: 'FAQ - bankomat.su',
         },
         data() {
             return {

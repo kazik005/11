@@ -192,7 +192,7 @@
         components: {Icon, VueNumberInput, CustomSelect},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
-            title: 'Пользователи',
+            title: 'Пользователи - bankomat.su',
         },
         data() {
             return {

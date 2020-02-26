@@ -26,7 +26,7 @@
     export default {
         components: {Icon},
         metaInfo: {
-            title: 'Настройки',
+            title: 'Настройки - bankomat.su',
         },
         computed: {
             menu() {

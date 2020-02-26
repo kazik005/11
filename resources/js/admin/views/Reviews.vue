@@ -166,7 +166,7 @@
         components: {ImageInput, Icon, RatingInput},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
-            title: 'Отзывы',
+            title: 'Отзывы - bankomat.su',
         },
         data() {
             return {

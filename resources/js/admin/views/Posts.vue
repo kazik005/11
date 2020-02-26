@@ -185,7 +185,7 @@
         components: {Icon, ImageInput},
         filters: {dateTime, lower, plural},
         metaInfo: {
-            title: 'Записи',
+            title: 'Записи - bankomat.su',
         },
         data() {
             return {

@@ -1,7 +1,7 @@
 @extends('front.layouts.main')
 
 @section('meta')
-    <title>{{ $page->seo_title }}</title>
+    <title>{{ $page->seo_title }} - {{ config('app.name') }}</title>
     <meta name="keywords" content="{{ $page->seo_keywords }}">
     <meta name="description" content="{{ $page->seo_description }}">
     <meta name="robots" content="{{ $page->robots }}">

@@ -88,7 +88,7 @@
             })
         },
         metaInfo: {
-            title: 'Вход',
+            title: 'Вход - bankomat.su',
         },
         data() {
             return {

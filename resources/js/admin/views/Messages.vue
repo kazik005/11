@@ -147,7 +147,7 @@
         components: {Icon},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
-            title: 'Строки',
+            title: 'Строки - bankomat.su',
         },
         data() {
             return {

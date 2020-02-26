@@ -5,3 +5,11 @@
         </div>
     </div>
 </template>
+
+<script>
+    export default {
+        metaInfo: {
+            title: 'Доступ закрыт - bankomat.su',
+        },
+    }
+</script>

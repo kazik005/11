@@ -95,7 +95,7 @@
         components: {Icon, CustomSelect},
         filters: {dateTime, lower, plural},
         metaInfo: {
-            title: 'Статистика',
+            title: 'Статистика - bankomat.su',
         },
         data() {
             return {

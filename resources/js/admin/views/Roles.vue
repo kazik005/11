@@ -166,7 +166,7 @@
         components: {Icon, VueNumberInput},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
-            title: 'Роли',
+            title: 'Роли - bankomat.su',
         },
         data() {
             return {

@@ -14,11 +14,17 @@ class PartnersController extends Controller
     /**
      * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->permission('partners:browse');
 
-        return PartnerResource::collection(Partner::query()
+        $query = Partner::query();
+
+        if ($request->has('type')) {
+            $query->where('type', $request->type);
+        }
+
+        return PartnerResource::collection($query
             ->orderBy('created_at', 'desc')
             ->paginate(50));
     }

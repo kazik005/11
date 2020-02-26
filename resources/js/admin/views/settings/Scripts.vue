@@ -3,11 +3,11 @@
         <p class="text-muted" v-if="updated_at">Последнее обновление {{ updated_at | dateTime | lower }}<p>
         <div class="form-group">
             <label class="form-label" for="head_append">Код перед закрытием head</label>
-            <b-form-textarea id="head_append" v-model="head_append" rows="3" max-rows="1000"></b-form-textarea>
+            <codemirror id="head_append" v-model="head_append" :options="cmOptions"></codemirror>
         </div>
         <div class="form-group">
             <label class="form-label" for="body_append">Код перед закрытием body</label>
-            <b-form-textarea id="body_append" v-model="body_append" rows="3" max-rows="1000"></b-form-textarea>
+            <codemirror id="body_append" v-model="body_append" :options="cmOptions"></codemirror>
         </div>
 
         <b-button variant="primary" @click.prevent.stop="save">Сохранить</b-button>
@@ -18,8 +18,11 @@
     import dateTime from '../../filters/dateTime'
     import lower from '../../filters/lower'
     import Alert from '../../Alert'
+    import { codemirror } from 'vue-codemirror'
+    import 'codemirror/mode/htmlmixed/htmlmixed.js'
 
     export default {
+        components: {codemirror},
         filters: {dateTime, lower},
         created() {
             if (!this.$store.state.auth.user) {
@@ -40,6 +43,14 @@
                 head_append: null,
                 body_append: null,
                 updated_at: null,
+                cmOptions: {
+                    tabSize: 4,
+                    mode: 'text/html',
+                    theme: 'xq-light',
+                    lineNumbers: true,
+                    line: true,
+                    viewportMargin: Infinity,
+                },
             }
         },
         methods: {

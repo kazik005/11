@@ -5,3 +5,11 @@
         </div>
     </div>
 </template>
+
+<script>
+    export default {
+        metaInfo: {
+            title: 'Ошибка сервера - bankomat.su',
+        },
+    }
+</script>

@@ -3,8 +3,8 @@
         <div class="d-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">piggy-bank</icon> Партнёры
-                <span class="small text-muted" v-if="$store.state.partners.total !== null">
-                    {{ items.length | plural('Показан %d партнёр', 'Показано %d партнёра', 'Показано %d партнёров') }} из {{ $store.state.partners.total }}
+                <span class="small text-muted" v-if="$store.state.partners[type].total !== null">
+                    {{ items.length | plural('Показан %d партнёр', 'Показано %d партнёра', 'Показано %d партнёров') }} из {{ $store.state.partners[type].total }}
                 </span>
             </div>
             <b-button variant="primary" v-if="$permission('partners:create')" size="sm" class="ml-auto" @click.prevent.stop="createPartner()">
@@ -14,6 +14,13 @@
         </div>
 
         <div class="card">
+            <ul class="nav nav-tabs">
+                <li class="nav-item" v-for="item in typeOptions" :key="item.route">
+                    <a href="#" :class="{'nav-link': true, active: item.value == type}" @click.prevent.stop="type = item.value">
+                        {{ item.text }}
+                    </a>
+                </li>
+            </ul>
             <div class="table-responsive">
                 <table class="table table-striped" width="100%">
                     <thead>
@@ -285,11 +292,12 @@
         components: {Icon, ImageInput, PercentInput, VueNumberInput, CustomSelect},
         filters: {dateTime, lower, plural, domain},
         metaInfo: {
-            title: 'Партнёры',
+            title: 'Партнёры - bankomat.su',
         },
         data() {
             return {
                 page: this.$route.query.page || 1,
+                type: this.$route.query.type || 'loan',
                 modal: false,
                 confirmHideModal: false,
                 modalType: 'create',
@@ -309,8 +317,8 @@
                     payment_systems: [],
                 },
                 typeOptions: [
-                    { value: 'cash', text: 'Кредит наличными' },
                     { value: 'loan', text: 'Микрозайм' },
+                    { value: 'cash', text: 'Кредит наличными' },
                     { value: 'card', text: 'Кредитная карта' },
                     { value: 'refinance', text: 'Рефинансирование' },
                 ],
@@ -352,7 +360,7 @@
                                 min_term: null,
                                 max_term: null,
                                 link: '',
-                                type: null,
+                                type: this.type,
                                 grace_period: null,
                                 payment_systems: [],
                             }
@@ -385,6 +393,17 @@
                     name: 'partners',
                     query: {
                         page,
+                        type: this.type,
+                    },
+                });
+                this.$nextTick(() => this.update())
+            },
+            type(type) {
+                this.$router.push({
+                    name: 'partners',
+                    query: {
+                        page: this.page,
+                        type,
                     },
                 });
                 this.$nextTick(() => this.update())
@@ -405,7 +424,7 @@
             update() {
                 return new Promise(resolve => {
                     this.$store
-                        .dispatch('partners/page', { page: this.page })
+                        .dispatch('partners/page', { page: this.page, type: this.type })
                         .then(items => {
                             this.items = items
                             resolve(items)
@@ -418,6 +437,7 @@
                     query: {
                         page: this.page,
                         action: 'create',
+                        type: this.type,
                     },
                 })
                 this.modalItem = {
@@ -432,7 +452,7 @@
                     min_term: null,
                     max_term: null,
                     link: '',
-                    type: null,
+                    type: this.type,
                     grace_period: null,
                     payment_systems: [],
                 }
@@ -446,6 +466,7 @@
                         page: this.page,
                         action: 'edit',
                         id: post.id,
+                        type: this.type,
                     },
                 })
                 this.modalItem = Object.assign({}, post)

@@ -143,7 +143,7 @@
         components: {Icon},
         filters: {dateTime, maxLength, lower, plural},
         metaInfo: {
-            title: 'Способы оплаты',
+            title: 'Способы оплаты - bankomat.su',
         },
         data() {
             return {
