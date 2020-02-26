@@ -19,7 +19,7 @@ use Illuminate\Validation\Rule;
  * @property-read null|int $max_age
  * @property-read null|int $min_term
  * @property-read null|int $max_term
- * @property-read string $link
+ * @property-read string|null $link
  * @property-read null|int $grace_period
  * @property-read int[] $payment_systems
  */
@@ -52,7 +52,7 @@ class PartnerRequest extends FormRequest
             'max' => 'nullable|integer|min:0',
             'min_age' => 'nullable|integer|min:0',
             'max_age' => 'nullable|integer|min:0',
-            'link' => 'required|string',
+            'link' => 'nullable|string',
             'min_term' => 'nullable|integer|min:0',
             'max_term' => 'nullable|integer|min:0',
             'payment_systems' => 'array',
