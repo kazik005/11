@@ -8,16 +8,16 @@
             <tbody class="list">
             <template v-for="partner in partnersFiltered">
                 <tr :key="partner.id">
-                    <th><img alt="Image placeholder" width="149" height="59" :src="partner.image"></th>
-                    <td>
+                    <th class="text-center text-lg-left"><img alt="Image placeholder" width="149" height="59" :src="partner.image"></th>
+                    <td class="text-center text-lg-left">
                         <div class="text-muted" v-text="amount(partner)"></div>
                         <div class="text-muted" v-text="rate(partner)"></div>
                     </td>
-                    <td>
+                    <td class="text-center text-lg-left">
                         <div class="text-muted" v-text="age(partner)"></div>
                         <div class="text-muted" v-text="term(partner)"></div>
                     </td>
-                    <td class="text-left text-lg-right">
+                    <td class="text-center text-lg-right">
                         <a :href="'/c/' + partner.hash" class="btn btn-primary" target="_blank">Подать заявку</a>
                     </td>
                 </tr>
