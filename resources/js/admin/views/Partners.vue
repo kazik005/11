@@ -66,8 +66,8 @@
                     </tbody>
                 </table>
             </div>
-            <div class="card-body" v-if="$store.state.partners.total > $store.state.partners.perPage">
-                <b-pagination v-model="page" :total-rows="$store.state.partners.total" :per-page="$store.state.partners.perPage"></b-pagination>
+            <div class="card-body" v-if="$store.state.partners[type].total > $store.state.partners[type].perPage">
+                <b-pagination v-model="page" :total-rows="$store.state.partners[type].total" :per-page="$store.state.partners[type].perPage"></b-pagination>
             </div>
         </div>
 
