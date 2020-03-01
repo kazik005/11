@@ -232,7 +232,7 @@
                     <b-form-input id="link" v-model="modalItem.link" name="link" placeholder="Ссылка"></b-form-input>
                 </b-form-group>
 
-                <b-form-group v-if="$permission('payment_systems:browse')" label="Способы получения денег" label-for="payment_systems">
+                <b-form-group v-if="$permission('payment_systems:browse') && 'loan' == modalItem.type" label="Способы получения денег" label-for="payment_systems">
                     <custom-select
                             :multiple="true"
                             id="payment_systems"

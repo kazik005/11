@@ -80,6 +80,7 @@
 
                 if (files.length > 0) {
                     this.$emit('change', this.multiple ? files : files[0])
+                    this.$refs.fileInput.value = null
                 }
             },
             highlightOn() {
