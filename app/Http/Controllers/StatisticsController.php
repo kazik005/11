@@ -89,6 +89,9 @@ class StatisticsController extends Controller
 
         $click->save();
 
+        $partner->clicks_counter++;
+        $partner->save();
+
         return redirect($partner->link);
     }
 }

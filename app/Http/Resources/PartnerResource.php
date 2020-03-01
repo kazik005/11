@@ -27,7 +27,7 @@ class PartnerResource extends JsonResource
             'max_age' => $this->resource->max_age,
             'link' => $this->resource->link,
             'hash' => $this->resource->hash,
-            'clicks_counter' => $this->resource->clicks()->count(),
+            'clicks_counter' => $this->resource->clicks_counter,
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
             'min_term' => $this->resource->min_term,
