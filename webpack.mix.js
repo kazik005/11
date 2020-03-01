@@ -3,6 +3,8 @@ let mix = require('laravel-mix');
 mix.setPublicPath('public/assets')
     .js('resources/js/admin/admin.js', 'js')
     .js('resources/js/front/loan.js', 'js')
+    .js('resources/js/front/online.js', 'js')
+    .js('resources/js/front/card.js', 'js')
     .sass('resources/scss/front.scss', 'css')
     .sass('resources/scss/admin.scss', 'css')
     .scripts([

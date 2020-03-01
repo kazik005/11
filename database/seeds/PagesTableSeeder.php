@@ -24,6 +24,8 @@ class PagesTableSeeder extends Seeder
 вашего буджета. Наш сервис поможет вам сравнить МФО и выбрать наилучшее предложение на рынке.</p>
 EOT;
         });
+        $this->page('Займ на карту', '/card', true,  \App\Http\PageRenderers\CardRenderer::class);
+        $this->page('Займ на эл. кошелёк', '/online', true,  \App\Http\PageRenderers\OnlineRenderer::class);
         $this->page('FAQ', '/faq', true, \App\Http\PageRenderers\FaqRenderer::class, function(Page $page) {
             $page->content = <<<EOT
 <p>Здесь собраны все часто задаваемые вопросы наших пользователей, мы постарались на них ответить. Если у вас есть какие то вопросы ознакомтесь с эти списком
@@ -57,18 +59,21 @@ EOT;
      */
     protected function page($title, $slug, $hasContent = true, $renderer = null, $callback = null)
     {
-        $page = new Page;
-        $page->title = $title;
-        $page->seo_title = $title;
-        $page->is_system = true;
-        $page->is_contentable = $hasContent;
-        $page->slug = $slug;
-        if ($renderer !== null) {
-            $page->renderer = $renderer;
+        $page = Page::where('slug', $slug)->first();
+        if (!$page) {
+            $page = new Page;
+            $page->title = $title;
+            $page->seo_title = $title;
+            $page->is_system = true;
+            $page->is_contentable = $hasContent;
+            $page->slug = $slug;
+            if ($renderer !== null) {
+                $page->renderer = $renderer;
+            }
+            if (is_callable($callback)) {
+                $callback($page);
+            }
+            $page->save();
         }
-        if (is_callable($callback)) {
-            $callback($page);
-        }
-        $page->save();
     }
 }

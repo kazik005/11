@@ -7,7 +7,7 @@
             </template>
         </div>
         <input type="range" class="custom-range" v-model="step" min="0" :max="steps.length - 1" step="1">
-        <div class="d-flex mb-5">
+        <div class="d-flex mb-3">
             <span class="text-muted small">{{ min | days }}</span>
             <span class="text-muted small ml-auto">{{ max | days }}</span>
         </div>

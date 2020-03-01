@@ -83,13 +83,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="row row-grid mt-6 d-flex">
+                <div class="row mt-6 d-flex">
                     <div class="col-lg-4">
                         <a href="{{ url('loan') }}" class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
-                            <div class="card-body py-4">
+                            <div class="card-body pb-2">
                                 <div class="d-flex align-items-start">
                                     <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
-                                        <i class="fas fa-shipping-fast"></i>
+                                        <i class="fas fa-money-bill-wave-alt"></i>
                                     </div>
                                     <div class="icon-text pl-4">
                                         <h5 class="ma-0  text-white">{{ App\Message::get('loan:title') }}</h5>
@@ -99,38 +99,36 @@
                             </div>
                         </a>
                     </div>
-                    {{--
                     <div class="col-lg-4">
-                        <div class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
-                            <div class="card-body py-4">
+                        <a href="{{ url('online') }}" class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
+                            <div class="card-body pb-2">
                                 <div class="d-flex align-items-start">
                                     <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
-                                        <i class="far fa-credit-card"></i>
+                                        <i class="fas fa-wifi"></i>
                                     </div>
                                     <div class="icon-text pl-4">
-                                        <h5 class="ma-0  text-white">Online payment</h5>
-                                        <p class="mb-0 text-muted">All you have to do is to bring your passion. We take care of the rest.</p>
+                                        <h5 class="ma-0  text-white">{{ App\Message::get('online:title') }}</h5>
+                                        <p class="mb-0 text-muted">{{ App\Message::get('online:description') }}</p>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="col-lg-4">
-                        <div class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
-                            <div class="card-body py-4">
+                        <a href="{{ url('card') }}" class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
+                            <div class="card-body pb-2">
                                 <div class="d-flex align-items-start">
                                     <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
-                                        <i class="far fa-hand-holding-usd"></i>
+                                        <i class="fas fa-credit-card"></i>
                                     </div>
                                     <div class="icon-text pl-4">
-                                        <h5 class="ma-0  text-white">Refund guarantee</h5>
-                                        <p class="mb-0 text-muted">All you have to do is to bring your passion. We take care of the rest.</p>
+                                        <h5 class="ma-0  text-white">{{ App\Message::get('card:title') }}</h5>
+                                        <p class="mb-0 text-muted">{{ App\Message::get('card:description') }}</p>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
-                    --}}
                 </div>
             </div>
             <div class="shape-container" data-shape-position="bottom" style="height: 567px;">

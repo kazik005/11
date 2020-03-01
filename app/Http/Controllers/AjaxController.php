@@ -25,9 +25,12 @@ class AjaxController extends Controller
 
     public function paymentSystems()
     {
-        return PaymentSystem::query()->get([
-            'id',
-            'name',
+        return response()->json([
+            'data' => PaymentSystem::query()->get([
+                'id',
+                'name',
+                'slug',
+            ]),
         ]);
     }
 }

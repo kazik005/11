@@ -4,25 +4,36 @@
             <currency-range class="col-lg-6" placeholder="Сумма микрозайма" v-model="amountFilter" :min="minAmount" :max="maxAmount"></currency-range>
             <term-range class="col-lg-6" placeholder="Срок микрозайма" v-model="termFilter" :min="minTerm" :max="maxTerm"></term-range>
         </div>
-        <table class="table table-cards align-items-center loan-table">
+        <div v-if="availableMethods !== null" class="mb-3">
+            <div class="custom-control custom-checkbox d-inline-block mr-3" v-for="method in availableMethods" :key="method.id">
+                <input type="checkbox" :id="'method-' + method.id" v-model="selectedMethods" :value="method.id" class="custom-control-input">
+                <label class="custom-control-label" :for="'method-' + method.id">{{ method.name }}</label>
+            </div>
+        </div>
+        <table class="table table-cards align-items-center loan-table mt-5">
             <tbody class="list">
-            <template v-for="partner in partnersFiltered">
-                <tr :key="partner.id">
-                    <th class="text-center text-lg-left"><img alt="Image placeholder" width="149" height="59" :src="partner.image"></th>
-                    <td class="text-center text-lg-left">
-                        <div class="text-muted" v-text="amount(partner)"></div>
-                        <div class="text-muted" v-text="rate(partner)"></div>
-                    </td>
-                    <td class="text-center text-lg-left">
-                        <div class="text-muted" v-text="age(partner)"></div>
-                        <div class="text-muted" v-text="term(partner)"></div>
-                    </td>
-                    <td class="text-center text-lg-right">
-                        <a :href="'/c/' + partner.hash" @click="goal(partner)" class="btn btn-primary" target="_blank">Подать заявку</a>
-                    </td>
-                </tr>
-                <tr class="table-divider"></tr>
-            </template>
+                <template v-for="partner in partnersFiltered">
+                    <tr :key="partner.id">
+                        <th class="text-center text-lg-left"><img alt="Image placeholder" width="149" height="59" :src="partner.image"></th>
+                        <td class="text-center text-lg-left">
+                            <div v-if="availableMethods !== null" v-text="methodsText(partner)"></div>
+                            <div class="row">
+                                <div class="col-12 col-lg-6">
+                                    <div class="text-muted" v-text="amount(partner)"></div>
+                                    <div class="text-muted" v-text="rate(partner)"></div>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <div class="text-muted" v-text="age(partner)"></div>
+                                    <div class="text-muted" v-text="term(partner)"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center text-lg-right">
+                            <a :href="'/c/' + partner.hash" @click="goal(partner)" class="btn btn-primary" target="_blank">Подать заявку</a>
+                        </td>
+                    </tr>
+                    <tr class="table-divider"></tr>
+                </template>
             </tbody>
         </table>
     </div>
@@ -79,11 +90,19 @@
             CurrencyRange,
             TermRange,
         },
+        props: {
+            methods: {
+                type: Array,
+                default: null,
+            },
+        },
         data() {
             return {
                 partners: [],
                 amountFilter: null,
                 termFilter: null,
+                availableMethods: null,
+                selectedMethods: null,
             }
         },
         mounted() {
@@ -92,6 +111,18 @@
             }).then(({ data }) => {
                 this.partners = data.data
             })
+            if (this.methods !== null) {
+                axios.post('/ajax/payment-systems').then(({ data }) => {
+                    this.availableMethods = []
+                    this.selectedMethods = []
+                    for(let method of data.data) {
+                        if (this.methods.includes(method.slug)) {
+                            this.selectedMethods.push(method.id)
+                            this.availableMethods.push(method)
+                        }
+                    }
+                })
+            }
         },
         computed: {
             minAmount() {
@@ -146,6 +177,18 @@
                             continue;
                         }
                         if (this.amountFilter > partner.max) {
+                            continue;
+                        }
+                    }
+                    if (this.selectedMethods !== null) {
+                        let hasMethod = false;
+                        for(let method of partner.payment_systems) {
+                            if (this.selectedMethods.includes(method)) {
+                                hasMethod = true;
+                                break;
+                            }
+                        }
+                        if (hasMethod === false) {
                             continue;
                         }
                     }
@@ -224,6 +267,29 @@
                         eventLabel: partner.name,
                     })
                 }
+            },
+            methodsText(partner) {
+                if (this.methods == null || this.availableMethods == null) {
+                    return '';
+                }
+
+                return partner.payment_systems
+                    .filter(id => {
+                        for(let method of this.availableMethods) {
+                            if (method.id == id) {
+                                return true
+                            }
+                        }
+                        return false
+                    })
+                    .map(id => {
+                        for(let method of this.availableMethods) {
+                            if (method.id == id) {
+                                return method.name
+                            }
+                        }
+                    })
+                    .join(', ');
             },
         },
     }

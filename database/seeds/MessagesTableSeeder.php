@@ -1,5 +1,6 @@
 <?php
 
+use App\Message;
 use Illuminate\Database\Seeder;
 
 class MessagesTableSeeder extends Seeder
@@ -43,10 +44,18 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:about', 'О нас');
         $this->message('footer:info-title', 'Информация');
         $this->message('footer:loan', 'Микрозаймы');
+        $this->message('footer:online', 'Займ на эл. кошелёк');
+        $this->message('footer:card', 'Займ на карту');
         $this->message('footer:faq', 'FAQ');
 
         $this->message('loan:title', 'Микразаймы');
         $this->message('loan:description', 'Нужен микрозайм? Мы поможем подобрать организацию.');
+
+        $this->message('online:title', 'Займ на эл. кошелёк');
+        $this->message('online:description', 'Получите микрозайм не выходя из дома, не вставая с дивана.');
+
+        $this->message('card:title', 'Займ на карту');
+        $this->message('card:description', 'Нужен займ? Подберите организацию для получения займа на вашу карту.');
 
         $this->message('404-page:title', 'Страница не найдена');
         $this->message('404-page:return-home', 'Вернуться домой?');
@@ -54,10 +63,13 @@ class MessagesTableSeeder extends Seeder
 
     protected function message($key, $message)
     {
-        $model = new \App\Message;
-        $model->key = $key;
-        $model->message = $message;
-        $model->is_system = true;
-        $model->save();
+        $model = Message::where('key', $key)->first();
+        if (!$model) {
+            $model = new Message;
+            $model->key = $key;
+            $model->message = $message;
+            $model->is_system = true;
+            $model->save();
+        }
     }
 }

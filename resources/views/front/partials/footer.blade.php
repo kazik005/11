@@ -19,6 +19,8 @@
                 <h6 class="heading mb-3">{{ App\Message::get('footer:info-title') }}</h6>
                 <ul class="list-unstyled">
                     <li><a href="{{ url('/loan') }}">{{ App\Message::get('footer:loan') }}</a></li>
+                    <li><a href="{{ url('/online') }}">{{ App\Message::get('footer:online') }}</a></li>
+                    <li><a href="{{ url('/card') }}">{{ App\Message::get('footer:card') }}</a></li>
                     <li><a href="{{ url('/faq') }}">{{ App\Message::get('footer:faq') }}</a></li>
                 </ul>
             </div>

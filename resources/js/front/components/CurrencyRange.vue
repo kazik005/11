@@ -7,9 +7,9 @@
             </template>
         </div>
         <input type="range" class="custom-range" v-model="step" min="0" :max="steps.length - 1" step="1">
-        <div class="d-flex mb-5">
-            <span class="text-muted small">{{ min | currency }}</span>
-            <span class="text-muted small ml-auto">{{ max | currency }}</span>
+        <div class="d-flex mb-3">
+            <span class="text-muted small" v-if="min !== null">{{ min | currency }}</span>
+            <span class="text-muted small ml-auto" v-if="max !== null">{{ max | currency }}</span>
         </div>
     </div>
 </template>
