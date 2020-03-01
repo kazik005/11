@@ -1,4 +1,4 @@
-<template>
+р<template>
     <div class="image-input">
         <img :src="mutatedValue" v-if="type != 'avatar' && mutatedValue" style="max-width:200px" class="rounded mb-3">
         <div class="d-flex">
