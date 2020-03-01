@@ -29,7 +29,7 @@
                             <td>{{ item.id }}</td>
                             <td>
                                 <span>{{ item.title }}</span>
-                                <div class="small">{{ item.slug }}<br>{{ item.seo_title }}</div>
+                                <div class="small">{{ item.slug }}</div>
                             </td>
                             <td>
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
