@@ -26,6 +26,7 @@ EOT;
         });
         $this->page('Займ на карту', '/card', true,  \App\Http\PageRenderers\CardRenderer::class);
         $this->page('Займ на эл. кошелёк', '/online', true,  \App\Http\PageRenderers\OnlineRenderer::class);
+        $this->page('Кредит наличными', '/cash', true,  \App\Http\PageRenderers\CashRenderer::class);
         $this->page('FAQ', '/faq', true, \App\Http\PageRenderers\FaqRenderer::class, function(Page $page) {
             $page->content = <<<EOT
 <p>Здесь собраны все часто задаваемые вопросы наших пользователей, мы постарались на них ответить. Если у вас есть какие то вопросы ознакомтесь с эти списком

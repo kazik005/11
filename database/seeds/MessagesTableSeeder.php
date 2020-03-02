@@ -17,6 +17,7 @@ class MessagesTableSeeder extends Seeder
         $this->message('navbar:reviews', 'Отзывы');
         $this->message('navbar:faq', 'FAQ');
         $this->message('navbar:blog', 'Блог');
+        $this->message('navbar:cash', 'Кредит наличными');
 
         $this->message('quote:text', 'Если на деловое предложение банкир отвечает «да», это значит «может быть»; если он отвечает «может быть», это значит «да»; а если он не задумываясь отвечает «нет», значит, это плохой банкир.');
         $this->message('quote:author', 'Андре Костолани');
@@ -46,10 +47,14 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:loan', 'Микрозаймы');
         $this->message('footer:online', 'Займ на эл. кошелёк');
         $this->message('footer:card', 'Займ на карту');
+        $this->message('footer:cash', 'Кредит наличными');
         $this->message('footer:faq', 'FAQ');
 
         $this->message('loan:title', 'Микразаймы');
         $this->message('loan:description', 'Нужен микрозайм? Мы поможем подобрать организацию.');
+
+        $this->message('cash:title', 'Кредит наличными');
+        $this->message('cash:description', 'Нужна большая сумма на отдых или приобретение автомобиля?');
 
         $this->message('online:title', 'Займ на эл. кошелёк');
         $this->message('online:description', 'Получите микрозайм не выходя из дома, не вставая с дивана.');

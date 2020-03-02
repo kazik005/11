@@ -40,6 +40,11 @@
                                 {{ \App\Message::get('navbar:loan') }}
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('cash') }}" data-scroll-to="">
+                                {{ \App\Message::get('navbar:cash') }}
+                            </a>
+                        </li>
                         @if(count($reviews) > 0)
                             <li class="nav-item">
                                 <a class="nav-link" href="#sct-reviews" data-scroll-to="">
@@ -124,6 +129,21 @@
                                     <div class="icon-text pl-4">
                                         <h5 class="ma-0  text-white">{{ App\Message::get('card:title') }}</h5>
                                         <p class="mb-0 text-muted">{{ App\Message::get('card:description') }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4">
+                        <a href="{{ url('cash') }}" class="card bg-dark border-0 hover-shadow-lg hover-translate-y-n10">
+                            <div class="card-body pb-2">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon bg-gradient-primary text-white rounded-circle icon-shape">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <div class="icon-text pl-4">
+                                        <h5 class="ma-0  text-white">{{ App\Message::get('cash:title') }}</h5>
+                                        <p class="mb-0 text-muted">{{ App\Message::get('cash:description') }}</p>
                                     </div>
                                 </div>
                             </div>

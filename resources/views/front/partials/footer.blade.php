@@ -21,6 +21,7 @@
                     <li><a href="{{ url('/loan') }}">{{ App\Message::get('footer:loan') }}</a></li>
                     <li><a href="{{ url('/online') }}">{{ App\Message::get('footer:online') }}</a></li>
                     <li><a href="{{ url('/card') }}">{{ App\Message::get('footer:card') }}</a></li>
+                    <li><a href="{{ url('/cash') }}">{{ App\Message::get('footer:cash') }}</a></li>
                     <li><a href="{{ url('/faq') }}">{{ App\Message::get('footer:faq') }}</a></li>
                 </ul>
             </div>
