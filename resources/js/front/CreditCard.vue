@@ -8,20 +8,12 @@
             <tbody class="list">
                 <template v-for="partner in partnersFiltered">
                     <tr :key="partner.id">
-                        <th class="text-center text-lg-left"><img alt="Image placeholder" class="rounded" width="149" :src="partner.image"></th>
+                        <th class="text-center text-lg-left" width="182"><img alt="Image placeholder" class="rounded" width="149" :src="partner.image"></th>
                         <td class="text-center text-lg-left">
-                            <div class="row">
-                                <div class="col-12 col-lg-6">
-                                    <div class="text-muted" v-text="amount(partner)"></div>
-                                    <div class="text-muted" v-text="rate(partner)"></div>
-                                </div>
-                                <div class="col-12 col-lg-6">
-                                    <div class="text-muted" v-text="grace(partner)"></div>
-                                    <!--
-                                    <div class="text-muted" v-text="term(partner)"></div>
-                                    -->
-                                </div>
-                            </div>
+                            <h3 class="h6" v-text="partner.name"></h3>
+                            <div class="text-muted" v-text="amount(partner)"></div>
+                            <div class="text-muted" v-text="rate(partner)"></div>
+                            <div class="text-muted" v-text="grace(partner)"></div>
                         </td>
                         <td class="text-center text-lg-right">
                             <a :href="'/c/' + partner.hash" @click="goal(partner)" class="btn btn-primary" target="_blank">Подать заявку</a>
@@ -50,6 +42,7 @@
                     border-top: 0 !important;
                     border-bottom: 0 !important;
                     border-radius: 0;
+                    width: 100% !important;
                     &:after {
                         display: none;
                     }
