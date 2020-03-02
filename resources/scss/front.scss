@@ -15,3 +15,7 @@ img {
 .shape-container {
   pointer-events: none;
 }
+
+.card-body > *:last-child {
+  margin-bottom: 0;
+}
