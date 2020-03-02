@@ -127,7 +127,7 @@
 
                 <validation-provider rules="required" v-slot="{ errors }">
                     <b-form-group
-                            :label="'Ставка (' + (modalItem.type == 'loan' ? 'В день' : 'В год') + ')'"
+                            :label="'Ставка (' + (modalItem.type == 'loan' ? 'в день' : 'в год') + ')'"
                             label-for="rate"
                             :invalid-feedback="errors.length ? errors[0] : null"
                             :state="errors.length ? false : null"
@@ -135,7 +135,7 @@
                         <percent-input id="rate"
                                        v-model="modalItem.rate"
                                        name="rate"
-                                       :placeholder="'Ставка (' + (modalItem.type == 'loan' ? 'В день' : 'В год') + ')'"
+                                       :placeholder="'Ставка (' + (modalItem.type == 'loan' ? 'в день' : 'в год') + ')'"
                                        :class="{'form-control': true, 'is-invalid': errors.length > 0}"
                         ></percent-input>
                     </b-form-group>
