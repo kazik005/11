@@ -9,7 +9,7 @@
                 <template v-for="partner in partnersFiltered">
                     <tr :key="partner.id">
                         <th class="text-center text-lg-left" width="182"><img alt="Image placeholder" class="rounded" width="149" :src="partner.image"></th>
-                        <td class="text-center text-lg-left">
+                        <td class="text-center text-lg-left pl-0 pr-0">
                             <h3 class="h6" v-text="partner.name"></h3>
                             <div class="text-muted" v-text="amount(partner)"></div>
                             <div class="text-muted" v-text="rate(partner)"></div>
