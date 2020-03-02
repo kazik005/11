@@ -135,7 +135,7 @@
                         <percent-input id="rate"
                                        v-model="modalItem.rate"
                                        name="rate"
-                                       placeholder="Ставка"
+                                       :placeholder="'Ставка (' + (modalItem.type == 'loan' ? 'В день' : 'В год') + ')'"
                                        :class="{'form-control': true, 'is-invalid': errors.length > 0}"
                         ></percent-input>
                     </b-form-group>
@@ -201,7 +201,7 @@
 
                 <div class="row">
                     <div class="col-6">
-                        <b-form-group label="Минимальный срок (дни)" label-for="min_term">
+                        <b-form-group :label="'Минимальный срок (' + (modalItem.type == 'loan' ? 'дни' : 'месяцы') + ')'" label-for="min_term">
                             <vue-number-input v-model="modalItem.min_term"
                                               :attrs="{id: 'min_term', name: 'min_term'}"
                                               :min="0"
@@ -210,7 +210,7 @@
                         </b-form-group>
                     </div>
                     <div class="col-6">
-                        <b-form-group label="Максимальный срок (дни)" label-for="max_term">
+                        <b-form-group :label="'Максимальный срок (' + (modalItem.type == 'loan' ? 'дни' : 'месяцы') + ')'" label-for="max_term">
                             <vue-number-input v-model="modalItem.max_term"
                                               :attrs="{id: 'max_term', name: 'max_term'}"
                                               :min="0"
