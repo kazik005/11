@@ -40,7 +40,7 @@
                             <img :src="item.image" class="rounded" style="max-height:40px">
                         </td>
                         <td>
-                            <span>{{ item.name }}</span>
+                            <span style="white-space:normal">{{ item.name }}</span>
                             <div class="small" v-if="item.link">
                                 <a :href="item.link" target="_blank">{{ item.link | domain }}</a>
                             </div>
