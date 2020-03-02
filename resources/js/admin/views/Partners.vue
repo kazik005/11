@@ -122,7 +122,7 @@
                             v-model="modalItem.image"
                             :error="errors.length ? errors[0] : null"
                             :aspect-ratio="modalItem.type == 'card' ? 300/190 : 143/59"
-                            type="partner"
+                            :type="modalItem.type == 'card' ? 'card' : 'partner'"
                     ></image-input>
                 </validation-provider>
 
@@ -163,7 +163,7 @@
                     <div :class="modalItem.type == 'card' ? 'col-12' : 'col-6'">
                         <validation-provider rules="required" v-slot="{ errors }">
                             <b-form-group
-                                    label="Максимальная сумма кредита"
+                                    :label="modalItem.type == 'card' ? 'Лимит' : 'Максимальная сумма кредита'"
                                     label-for="max"
                                     :invalid-feedback="errors.length ? errors[0] : null"
                                     :state="errors.length ? false : null"

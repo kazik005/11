@@ -29,6 +29,10 @@ class UploadsController extends Controller
             case 'partner':
                 $img->resize(143, 59);
                 break;
+
+            case 'card':
+                $img->resize(300, 190);
+                break;
         }
 
         $ext = $request->file('image')->getClientOriginalExtension();
