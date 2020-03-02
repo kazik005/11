@@ -127,7 +127,7 @@
 
                 <validation-provider rules="required" v-slot="{ errors }">
                     <b-form-group
-                            label="Ставка"
+                            :label="'Ставка (' + (modalItem.type == 'loan' ? 'В день' : 'В год') + ')'"
                             label-for="rate"
                             :invalid-feedback="errors.length ? errors[0] : null"
                             :state="errors.length ? false : null"
@@ -484,6 +484,7 @@
                     name: 'partners',
                     query: {
                         page: this.page,
+                        type: this.type,
                     },
                 })
             },
