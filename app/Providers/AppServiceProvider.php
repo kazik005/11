@@ -10,6 +10,7 @@ use App\Message;
 use App\Setting;
 use App\Partner;
 use App\PaymentSystem;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use App\Observers\GenerateSeoObserver;
 use Illuminate\Support\Facades\Schema;
@@ -35,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        DB::connection()
+            ->getDoctrineSchemaManager()
+            ->getDatabasePlatform()
+            ->registerDoctrineTypeMapping('enum', 'string');
+
         Page::observe(GenerateSeoObserver::class);
         Post::observe(GenerateSeoObserver::class);
 
