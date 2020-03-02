@@ -121,6 +121,7 @@
                     <image-input
                             v-model="modalItem.image"
                             :error="errors.length ? errors[0] : null"
+                            :aspect-ratio="modalItem.type == 'card' ? 300/190 : 143/59"
                             type="partner"
                     ></image-input>
                 </validation-provider>
@@ -142,7 +143,7 @@
                 </validation-provider>
 
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-6" v-if="modalItem.type !== 'card'">
                         <validation-provider rules="required" v-slot="{ errors }">
                             <b-form-group
                                     label="Минимальная сумма кредита"
@@ -159,7 +160,7 @@
                             </b-form-group>
                         </validation-provider>
                     </div>
-                    <div class="col-6">
+                    <div :class="modalItem.type == 'card' ? 'col-12' : 'col-6'">
                         <validation-provider rules="required" v-slot="{ errors }">
                             <b-form-group
                                     label="Максимальная сумма кредита"
@@ -178,7 +179,7 @@
                     </div>
                 </div>
 
-                <div class="row">
+                <div class="row" v-if="modalItem.type !== 'card'">
                     <div class="col-6">
                         <b-form-group label="Минимальный возраст" label-for="min_age">
                             <vue-number-input v-model="modalItem.min_age"
@@ -199,7 +200,7 @@
                     </div>
                 </div>
 
-                <div class="row">
+                <div class="row" v-if="modalItem.type !== 'card'">
                     <div class="col-6">
                         <b-form-group :label="'Минимальный срок (' + (modalItem.type == 'loan' ? 'дни' : 'месяцы') + ')'" label-for="min_term">
                             <vue-number-input v-model="modalItem.min_term"
@@ -220,7 +221,7 @@
                     </div>
                 </div>
 
-                <b-form-group v-if="modalItem.type == 'card'" label="Льготный периуд" label-for="grace_period">
+                <b-form-group v-if="modalItem.type == 'card'" label="Льготный периуд (дней)" label-for="grace_period">
                     <vue-number-input v-model="modalItem.grace_period"
                                       :attrs="{id: 'grace_period', name: 'grace_period'}"
                                       :min="0"

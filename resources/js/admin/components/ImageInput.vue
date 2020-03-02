@@ -70,6 +70,10 @@
                 type: String,
                 default: 'avatar',
             },
+            aspectRatio: {
+                type: Number,
+                default: 1,
+            },
         },
         components: {
             FileInput,
@@ -96,17 +100,6 @@
             value(value) {
                 this.mutatedValue = value
             },
-        },
-        computed: {
-            aspectRatio() {
-                if (this.type == 'post') {
-                    return 800 / 600
-                }
-                if (this.type == 'partner') {
-                    return 143 / 59
-                }
-                return 1
-            }
         },
         methods: {
             onChangeFile(file) {

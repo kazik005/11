@@ -129,6 +129,7 @@
                     <image-input
                             v-model="modalItem.image"
                             :error="errors.length ? errors[0] : null"
+                            :aspect-ratio="800/600"
                             type="post"
                     ></image-input>
                 </validation-provider>
