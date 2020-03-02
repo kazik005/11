@@ -26,32 +26,32 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('loan') }}" data-scroll-to="">
+                        <a class="nav-link{{ request()->is('loan') ? ' active' : '' }}" href="{{ url('loan') }}" data-scroll-to="">
                             {{ \App\Message::get('navbar:loan') }}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('cash') }}" data-scroll-to="">
+                        <a class="nav-link{{ request()->is('cash') ? ' active' : '' }}" href="{{ url('cash') }}" data-scroll-to="">
                             {{ \App\Message::get('navbar:cash') }}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('credit-card') }}" data-scroll-to="">
+                        <a class="nav-link{{ request()->is('credit-card') ? ' active' : '' }}" href="{{ url('credit-card') }}" data-scroll-to="">
                             {{ \App\Message::get('navbar:credit-card') }}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('reviews') }}" data-scroll-to="">
+                        <a class="nav-link{{ request()->is('reviews') ? ' active' : '' }}" href="{{ url('reviews') }}" data-scroll-to="">
                             {{ \App\Message::get('navbar:reviews') }}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('faq') }}" data-scroll-to="">
+                        <a class="nav-link{{ request()->is('faq') ? ' active' : '' }}" href="{{ url('faq') }}" data-scroll-to="">
                             {{ \App\Message::get('navbar:faq') }}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('blog') }}">
+                        <a class="nav-link{{ request()->is('blog') ? ' active' : '' }}" href="{{ url('blog') }}">
                             {{ \App\Message::get('navbar:blog') }}
                         </a>
                     </li>
