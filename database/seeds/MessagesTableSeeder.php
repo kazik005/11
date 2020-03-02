@@ -18,6 +18,7 @@ class MessagesTableSeeder extends Seeder
         $this->message('navbar:faq', 'FAQ');
         $this->message('navbar:blog', 'Блог');
         $this->message('navbar:cash', 'Кредит наличными');
+        $this->message('navbar:credit-card', 'Кредитные карты');
 
         $this->message('quote:text', 'Если на деловое предложение банкир отвечает «да», это значит «может быть»; если он отвечает «может быть», это значит «да»; а если он не задумываясь отвечает «нет», значит, это плохой банкир.');
         $this->message('quote:author', 'Андре Костолани');
@@ -48,6 +49,7 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:online', 'Займ на эл. кошелёк');
         $this->message('footer:card', 'Займ на карту');
         $this->message('footer:cash', 'Кредит наличными');
+        $this->message('footer:credit-card', 'Кредитные карты');
         $this->message('footer:faq', 'FAQ');
 
         $this->message('loan:title', 'Микразаймы');
@@ -61,6 +63,9 @@ class MessagesTableSeeder extends Seeder
 
         $this->message('card:title', 'Займ на карту');
         $this->message('card:description', 'Нужен займ? Подберите организацию для получения займа на вашу карту.');
+
+        $this->message('credit-card:title', 'Кредитные карты');
+        $this->message('credit-card:description', 'У вас всегда будет хороший друг который не против занять тысячу до зарплаты.');
 
         $this->message('404-page:title', 'Страница не найдена');
         $this->message('404-page:return-home', 'Вернуться домой?');

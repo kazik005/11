@@ -11,7 +11,9 @@
         <link rel="stylesheet" href="{{ asset('assets/css/front.css') }}">
         @stack('styles')
 
-        {!! \App\Setting::get('head_append') !!}
+        @if(config('app.env') !== 'local')
+            {!! \App\Setting::get('head_append') !!}
+        @endif
     </head>
     <body class="bg-dark bg-noise">
         @yield('main')
@@ -20,6 +22,8 @@
         <script src="{{ asset('assets/js/front.js') }}"></script>
         @stack('scripts')
 
-        {!! \App\Setting::get('body_append') !!}
+        @if(config('app.env') !== 'local')
+            {!! \App\Setting::get('body_append') !!}
+        @endif
     </body>
 </html>

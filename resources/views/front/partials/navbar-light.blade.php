@@ -36,6 +36,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="{{ url('credit-card') }}" data-scroll-to="">
+                            {{ \App\Message::get('navbar:credit-card') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="{{ url('reviews') }}" data-scroll-to="">
                             {{ \App\Message::get('navbar:reviews') }}
                         </a>
