@@ -33,7 +33,7 @@ class CropRequest extends FormRequest
     public function rules()
     {
         return [
-            'type' => 'required|string|in:avatar,post,partner',
+            'type' => 'required|string|in:avatar,post,partner,card',
             'height' => 'required|integer|min:0',
             'width' => 'required|integer|min:0',
             'x' => 'required|integer',
