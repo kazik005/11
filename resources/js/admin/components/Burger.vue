@@ -21,6 +21,7 @@
     .burger {
         height: 1rem;
         display: block;
+        width: 20px;
         position: relative;
 
         &__line {
