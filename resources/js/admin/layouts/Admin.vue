@@ -32,7 +32,7 @@
             <b-navbar type="dark" class="admin-navbar" variant="dark">
                 <b-navbar-nav>
                     <b-nav-item class="toggle-sidebar" @click.prevent.stop="toogleSidebar">
-                        <icon>bars</icon>
+                        <burger :active="sidebar"></burger>
                     </b-nav-item>
                 </b-navbar-nav>
                 <b-navbar-nav class="ml-auto">
@@ -141,6 +141,7 @@
     window.$ = window.jQuery = $
     import Slideout from 'slideout'
     import Icon from '../components/Icon'
+    import Burger from '../components/Burger'
 
     export default {
         computed: {
@@ -228,11 +229,13 @@
         },
         components: {
             Icon,
+            Burger,
         },
         data() {
             return {
                 year: new Date().getFullYear(),
                 slideout: null,
+                sidebar: false,
             }
         },
         mounted() {
@@ -242,6 +245,8 @@
                 'padding': 256,
                 'tolerance': 70
             });
+            this.slideout.on('open', () => this.sidebar = true);
+            this.slideout.on('close', () => this.sidebar = false);
         },
         methods: {
             toogleSidebar() {
