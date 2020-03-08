@@ -32,7 +32,7 @@ textarea.form-control {
 
 @media (max-width: 1024px) {
   .modal {
-    padding: 0;
+    padding: 0 !important;
   }
   .modal-dialog {
     margin: 0;
