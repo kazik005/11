@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="d-flex mb-3">
+        <div class="d-block d-lg-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">book</icon> Блог
-                <span class="small text-muted" v-if="$store.state.posts.total !== null">
+                <span class="small text-muted d-block d-lg-inline-block" v-if="$store.state.posts.total !== null">
                     {{ items.length | plural('Показана %d запись', 'Показано %d записи', 'Показано %d записей') }} из {{ $store.state.posts.total }}
                 </span>
             </div>
-            <b-button variant="primary" v-if="$permission('posts:create')" size="sm" class="ml-auto" @click.prevent.stop="createPost()">
+            <b-button variant="primary" v-if="$permission('posts:create')" size="sm" class="ml-auto mt-3 mt-lg-0" @click.prevent.stop="createPost()">
                 <icon class="mr-2">plus</icon>
                 Добавить запись
             </b-button>

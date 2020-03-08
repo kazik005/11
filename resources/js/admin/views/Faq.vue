@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="d-flex mb-3">
+        <div class="d-block d-lg-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">question</icon> FAQ
-                <span class="small text-muted" v-if="$store.state.faq.total !== null">
+                <span class="small text-muted d-block d-lg-inline-block" v-if="$store.state.faq.total !== null">
                     {{ items.length | plural('Показан %d вопрос', 'Показано %d вопроса', 'Показано %d вопросов') }} из {{ $store.state.faq.total }}
                 </span>
             </div>
-            <b-button variant="primary" v-if="$permission('faq:create')" size="sm" class="ml-auto" @click.prevent.stop="createFaq()">
+            <b-button variant="primary" v-if="$permission('faq:create')" size="sm" class="ml-auto mt-3 mt-lg-0" @click.prevent.stop="createFaq()">
                 <icon class="mr-2">plus</icon>
                 Добавить вопрос
             </b-button>

@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="d-flex mb-3">
+        <div class="d-block d-lg-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">align-justify</icon> Строки
-                <span class="small text-muted" v-if="$store.state.messages.total !== null">
+                <span class="small text-muted d-block d-lg-inline-block" v-if="$store.state.messages.total !== null">
                     {{ items.length | plural('Показана %d строка', 'Показано %d строки', 'Показано %d строк') }} из {{ $store.state.messages.total }}
                 </span>
             </div>
-            <b-button variant="primary" v-if="$permission('messages:create')" size="sm" class="ml-auto" @click.prevent.stop="createMessage()">
+            <b-button variant="primary" v-if="$permission('messages:create')" size="sm" class="ml-auto mt-3 mt-lg-0" @click.prevent.stop="createMessage()">
                 <icon class="mr-2">plus</icon>
                 Добавить строку
             </b-button>

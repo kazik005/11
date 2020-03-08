@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="d-flex mb-3">
+        <div class="d-block d-lg-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">piggy-bank</icon> Партнёры
-                <span class="small text-muted" v-if="$store.state.partners[type].total !== null">
+                <span class="small text-muted d-block d-lg-inline-block" v-if="$store.state.partners[type].total !== null">
                     {{ items.length | plural('Показан %d партнёр', 'Показано %d партнёра', 'Показано %d партнёров') }} из {{ $store.state.partners[type].total }}
                 </span>
             </div>
-            <b-button variant="primary" v-if="$permission('partners:create')" size="sm" class="ml-auto" @click.prevent.stop="createPartner()">
+            <b-button variant="primary" v-if="$permission('partners:create')" size="sm" class="ml-auto mt-3 mt-lg-0" @click.prevent.stop="createPartner()">
                 <icon class="mr-2">plus</icon>
                 Добавить партнёра
             </b-button>

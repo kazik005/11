@@ -1,22 +1,22 @@
 <template>
     <div>
-        <div class="d-flex mb-3">
+        <div class="d-block d-lg-flex mb-3">
             <div class="h5 m-0">
                 <icon class="mr-3">chart-line</icon> Статистика
-                <span class="small text-muted" v-if="total !== null">
+                <span class="small text-muted d-block d-lg-inline-block" v-if="total !== null">
                     {{ clicks.length | plural('Показан %d клик', 'Показано %d клика', 'Показано %d кликов') }} из {{ total }}
                 </span>
             </div>
         </div>
-        <div class="row mb-4">
-            <div class="col-lg-6">
+        <div class="row">
+            <div class="col-lg-6 mb-3 mb-lg-4">
                 <custom-select
                         v-model="partner"
                         placeholder="Партнёр"
                         :options="options.partners"
                 ></custom-select>
             </div>
-            <div class="col-lg-6">
+            <div class="col-lg-6 mb-3 mb-lg-4">
                 <custom-select
                         v-model="country"
                         placeholder="Страна"
@@ -24,15 +24,15 @@
                 ></custom-select>
             </div>
         </div>
-        <div class="row mb-4">
-            <div class="col-lg-6">
+        <div class="row">
+            <div class="col-lg-6 mb-3 mb-lg-4">
                 <custom-select
                         v-model="browser"
                         placeholder="Браузер"
                         :options="options.browsers"
                 ></custom-select>
             </div>
-            <div class="col-lg-6">
+            <div class="col-lg-6 mb-3 mb-lg-4">
                 <input
                         ref="dates"
                         type="text"

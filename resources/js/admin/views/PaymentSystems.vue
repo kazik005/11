@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="d-flex mb-3">
+        <div class="d-block d-lg-flex mb-3">
             <div class="h5 mt-auto mb-auto">
                 <icon class="mr-3">money-check-alt</icon> Способы оплаты
-                <span class="small text-muted" v-if="$store.state.paymentSystems.total !== null">
+                <span class="small text-muted d-block d-lg-inline-block" v-if="$store.state.paymentSystems.total !== null">
                     {{ items.length | plural('Показан %d способ оплаты', 'Показано %d способа оплаты', 'Показано %d способов оплаты') }} из {{ $store.state.paymentSystems.total }}
                 </span>
             </div>
-            <b-button variant="primary" v-if="$permission('payment_systems:create')" size="sm" class="ml-auto" @click.prevent.stop="createPaymentSystem()">
+            <b-button variant="primary" v-if="$permission('payment_systems:create')" size="sm" class="ml-auto mt-3 mt-lg-0" @click.prevent.stop="createPaymentSystem()">
                 <icon class="mr-2">plus</icon>
                 Добавить способ
             </b-button>
