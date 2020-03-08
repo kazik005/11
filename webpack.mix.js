@@ -2,13 +2,13 @@ let mix = require('laravel-mix');
 
 mix.setPublicPath('public/assets')
     .js('resources/js/admin/admin.js', 'js')
+    .sass('resources/scss/admin.scss', 'css')
     .js('resources/js/front/loan.js', 'js')
     .js('resources/js/front/credit-card.js', 'js')
     .js('resources/js/front/online.js', 'js')
     .js('resources/js/front/cash.js', 'js')
     .js('resources/js/front/card.js', 'js')
     .sass('resources/scss/front.scss', 'css')
-    .sass('resources/scss/admin.scss', 'css')
     .scripts([
         // Purpose core
         'resources/libs/jquery/dist/jquery.min.js',

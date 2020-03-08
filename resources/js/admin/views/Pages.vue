@@ -36,6 +36,9 @@
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
                             <td class="text-center" v-if="$permission('pages:delete') || $permission('pages:update')">
+                                <a :href="item.slug" target="_blank" class="mr-3" title="Посмотреть">
+                                    <icon>eye</icon>
+                                </a>
                                 <a v-if="$permission('pages:update')" href="#" title="Редактировать" :class="{'mr-3': !item.is_system}" @click.prevent.stop="editPage(item)">
                                     <icon>pencil-alt</icon>
                                 </a>
