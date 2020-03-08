@@ -8,7 +8,7 @@ class ResetHtmlCacheObserver
 {
     protected function resetCache()
     {
-        Cache::store('html')->forget(url('/'));
+        Cache::store('html')->clear();
     }
 
     public function created($model)
