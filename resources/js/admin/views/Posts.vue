@@ -31,9 +31,9 @@
                             <td class="d-none d-lg-table-cell">
                                 <img :src="item.image" class="rounded" style="max-width:60px">
                             </td>
-                            <td>
+                            <td style="white-space:normal">
                                 <span>{{ item.title }}</span>
-                                <div class="small">{{ item.slug }}<br>{{ item.seo_title }}</div>
+                                <div class="small">{{ item.slug }}</div>
                             </td>
                             <td class="d-none d-lg-table-cell">
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>

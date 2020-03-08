@@ -27,7 +27,7 @@
                     <tbody>
                         <tr v-for="(item, i) in items" :key="item.id">
                             <td class="d-none d-lg-table-cell">{{ item.id }}</td>
-                            <td>
+                            <td style="white-space:normal">
                                 <span>{{ item.title }}</span>
                                 <div class="small">{{ item.slug }}</div>
                             </td>
