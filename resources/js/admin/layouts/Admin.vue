@@ -89,7 +89,7 @@
         background: #273444;
         .list-group-item {
             background: transparent;
-            border: 1px solid rgba(black, 0.25);
+            border: none;
             &:hover,
             &:active,
             &:focus {
