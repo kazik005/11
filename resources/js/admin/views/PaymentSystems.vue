@@ -18,19 +18,19 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
-                            <th>Ключ</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
+                            <th class="d-none d-lg-table-cell">Ключ</th>
                             <th>Название</th>
-                            <th width="130">Дата</th>
+                            <th width="130" class="d-none d-lg-table-cell">Дата</th>
                             <th class="text-center" v-if="$permission('payment_systems:delete') || $permission('payment_systems:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="(item, i) in items" :key="item.id">
-                            <td>{{ item.id }}</td>
-                            <td>{{ item.slug }}</td>
-                            <td>{{ item.name }}</td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">{{ item.id }}</td>
+                            <td class="d-none d-lg-table-cell">{{ item.slug }}</td>
+                            <td style="white-space:normal">{{ item.name }}</td>
+                            <td class="d-none d-lg-table-cell">
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>

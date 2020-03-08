@@ -5,18 +5,16 @@
                 <icon class="mr-3">cogs</icon> Настройки
             </div>
         </div>
-        <div class="card">
-            <ul class="nav nav-tabs">
-                <li class="nav-item" v-for="item in menu" :key="item.route">
-                    <router-link :class="{'nav-link': true, active: item.route == $route.name}" :to="{name: item.route}">
-                        {{ item.title }}
-                    </router-link>
-                </li>
-            </ul>
-            <div class="card-body">
-                <router-view></router-view>
-            </div>
-        </div>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item" v-for="item in menu" :key="item.route">
+                <router-link :class="{'nav-link': true, active: item.route == $route.name}" :to="{name: item.route}">
+                    {{ item.title }}
+                </router-link>
+            </li>
+        </ul>
+
+        <router-view></router-view>
     </div>
 </template>
 

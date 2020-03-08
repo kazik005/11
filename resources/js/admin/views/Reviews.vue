@@ -18,25 +18,26 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
-                            <th width="100">Фото</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
+                            <th width="100" class="d-none d-lg-table-cell">Фото</th>
                             <th width="330">Оценка</th>
-                            <th>Даты</th>
+                            <th class="d-none d-lg-table-cell">Даты</th>
                             <th class="text-center" v-if="$permission('reviews:delete') || $permission('reviews:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="(item, i) in items" :key="item.id">
-                            <td>{{ item.id }}</td>
-                            <td><img :src="item.image" style="max-width:40px" class="rounded-circle"></td>
+                            <td class="d-none d-lg-table-cell">{{ item.id }}</td>
+                            <td class="d-none d-lg-table-cell"><img :src="item.image" style="max-width:40px" class="rounded-circle"></td>
                             <td>
+                                <img :src="item.image" style="max-width:40px" class="rounded-circle d-block d-lg-none">
                                 <span>{{ item.name }}</span>
                                 <div class="stars text-warning">
                                     <i class="fas fa-star" v-for="i in item.rating" :key="i"></i>
                                 </div>
-                                <span class="text-muted">{{ item.review | maxLength(30) }}</span>
+                                <span class="text-muted d-none d-lg-block">{{ item.review | maxLength(30) }}</span>
                             </td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>

@@ -18,20 +18,20 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
                             <th width="600">Имя</th>
-                            <th>Даты</th>
+                            <th class="d-none d-lg-table-cell">Даты</th>
                             <th class="text-center" v-if="$permission('roles:delete') || $permission('roles:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="(item, i) in items" :key="item.id">
-                            <td>{{ item.id }}</td>
+                            <td class="d-none d-lg-table-cell">{{ item.id }}</td>
                             <td>
                                 <span>{{ item.name }}</span>
                                 <div class="small">{{ item.slug }}</div>
                             </td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>
@@ -107,7 +107,7 @@
                 </b-form-group>
 
                 <div class="row">
-                    <div class="col-4 mb-3" v-for="(p, group) in permissions" :key="group">
+                    <div class="col-12 col-lg-4 mb-3" v-for="(p, group) in permissions" :key="group">
                         <h4 v-text="group"></h4>
 
                         <b-form-checkbox

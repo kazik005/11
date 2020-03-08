@@ -47,22 +47,22 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
                             <th>Партнёр</th>
-                            <th></th>
-                            <th></th>
+                            <th class="d-none d-lg-table-cell"></th>
+                            <th class="d-none d-lg-table-cell"></th>
                             <th>Дата</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="(item, i) in clicks" :key="item.id">
-                            <td>{{ item.id }}</td>
+                            <td class="d-none d-lg-table-cell">{{ item.id }}</td>
                             <td><img v-if="item.partner" :src="item.partner.image" :alt="item.partner.name"></td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">
                                 <div>Браузер: {{ item.client_name }}</div>
                                 <div>OS: {{ item.os }}</div>
                             </td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">
                                 <div>IP: {{ item.ip }}</div>
                                 <div v-if="item.country">Страна: {{ item.country.name }}</div>
                                 <div v-if="item.city">Город: {{ item.city.name }}</div>

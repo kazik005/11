@@ -18,20 +18,20 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
                             <th>Ключ / Значение</th>
-                            <th width="130">Дата</th>
+                            <th width="130" class="d-none d-lg-table-cell">Дата</th>
                             <th class="text-center" v-if="$permission('messages:delete') || $permission('messages:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="(item, i) in items" :key="item.id">
-                            <td>{{ item.id }}</td>
+                            <td class="d-none d-lg-table-cell">{{ item.id }}</td>
                             <td>
                                 <div>{{ item.key }}</div>
                                 <div class="white-space-normal small">{{ item.message }}</div>
                             </td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>

@@ -18,21 +18,21 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
                             <th width="600">Вопрос / Ответ</th>
-                            <th>Даты</th>
+                            <th class="d-none d-lg-table-cell">Даты</th>
                             <th class="text-center" v-if="$permission('faq:delete') || $permission('faq:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="(item, i) in items" :key="item.id">
-                            <td>{{ item.id }}</td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">{{ item.id }}</td>
+                            <td style="white-space:normal">
                                 <span :class="item.icon + ' mr-2'"></span>
                                 <span>{{ item.question }}</span>
                                 <div class="small">{{ item.answer | maxLength(50) }}</div>
                             </td>
-                            <td>
+                            <td class="d-none d-lg-table-cell">
                                 <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                                 <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                             </td>

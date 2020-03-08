@@ -25,32 +25,32 @@
                 <table class="table table-striped" width="100%">
                     <thead>
                         <tr>
-                            <th width="40">№</th>
+                            <th width="40" class="d-none d-lg-table-cell">№</th>
                             <th>Картинка</th>
-                            <th width="600">Название</th>
-                            <th width="100" class="text-right" v-if="$permission('statistics:browse')">Кликов</th>
-                            <th>Даты</th>
+                            <th width="600" class="d-none d-lg-table-cell">Название</th>
+                            <th width="100" class="text-right d-none d-lg-table-cell" v-if="$permission('statistics:browse')">Кликов</th>
+                            <th class="d-none d-lg-table-cell">Даты</th>
                             <th class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
                     <tr v-for="(item, i) in items" :key="item.id">
-                        <td>{{ item.id }}</td>
+                        <td class="d-none d-lg-table-cell">{{ item.id }}</td>
                         <td>
                             <img :src="item.image" class="rounded" style="max-height:40px">
                         </td>
-                        <td>
+                        <td class="d-none d-lg-table-cell">
                             <span style="white-space:normal">{{ item.name }}</span>
                             <div class="small" v-if="item.link">
                                 <a :href="item.link" target="_blank">{{ item.link | domain }}</a>
                             </div>
                         </td>
-                        <td class="text-right" v-if="$permission('statistics:browse')">
+                        <td v-if="$permission('statistics:browse')" class="text-right d-none d-lg-table-cell">
                             <router-link :to="{ name: 'statistics', query: { partner: item.id } }">
                                 {{ item.clicks_counter }}
                             </router-link>
                         </td>
-                        <td>
+                        <td class="d-none d-lg-table-cell">
                             <div class="small">Изменено {{ item.updated_at | dateTime | lower }}</div>
                             <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                         </td>
@@ -143,7 +143,7 @@
                 </validation-provider>
 
                 <div class="row">
-                    <div class="col-6" v-if="modalItem.type !== 'card'">
+                    <div class="col-12 col-lg-6" v-if="modalItem.type !== 'card'">
                         <validation-provider rules="required" v-slot="{ errors }">
                             <b-form-group
                                     label="Минимальная сумма кредита"
@@ -160,7 +160,7 @@
                             </b-form-group>
                         </validation-provider>
                     </div>
-                    <div :class="modalItem.type == 'card' ? 'col-12' : 'col-6'">
+                    <div :class="modalItem.type == 'card' ? 'col-12' : 'col-12 col-lg-6'">
                         <validation-provider rules="required" v-slot="{ errors }">
                             <b-form-group
                                     :label="modalItem.type == 'card' ? 'Лимит' : 'Максимальная сумма кредита'"
@@ -180,7 +180,7 @@
                 </div>
 
                 <div class="row" v-if="modalItem.type !== 'card'">
-                    <div class="col-6">
+                    <div class="col-12 col-lg-6">
                         <b-form-group label="Минимальный возраст" label-for="min_age">
                             <vue-number-input v-model="modalItem.min_age"
                                               :attrs="{id: 'min_age', name: 'min_age'}"
@@ -189,7 +189,7 @@
                             ></vue-number-input>
                         </b-form-group>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12 col-lg-6">
                         <b-form-group label="Максимальный возраст" label-for="max_age">
                             <vue-number-input v-model="modalItem.max_age"
                                               :attrs="{id: 'max_age', name: 'max_age'}"
@@ -201,7 +201,7 @@
                 </div>
 
                 <div class="row" v-if="modalItem.type !== 'card'">
-                    <div class="col-6">
+                    <div class="col-12 col-lg-6">
                         <b-form-group :label="'Минимальный срок (' + (modalItem.type == 'loan' ? 'дни' : 'месяцы') + ')'" label-for="min_term">
                             <vue-number-input v-model="modalItem.min_term"
                                               :attrs="{id: 'min_term', name: 'min_term'}"
@@ -210,7 +210,7 @@
                             ></vue-number-input>
                         </b-form-group>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12 col-lg-6">
                         <b-form-group :label="'Максимальный срок (' + (modalItem.type == 'loan' ? 'дни' : 'месяцы') + ')'" label-for="max_term">
                             <vue-number-input v-model="modalItem.max_term"
                                               :attrs="{id: 'max_term', name: 'max_term'}"
