@@ -76,7 +76,7 @@
                                       v-model="modalItem.title"
                                       name="title"
                                       placeholder="Имя страницы"
-                                      @input="generateSlug"
+                                      @input="onInputTitle"
                                       :state="errors.length ? false : null"
                         ></b-form-input>
                     </b-form-group>
@@ -102,7 +102,7 @@
                 </validation-provider>
 
                 <b-form-group label="Title" label-for="seo_title">
-                    <b-form-input id="seo_title" name="seo_title" v-model="modalItem.seo_title" placeholder="Meta Title страницы"></b-form-input>
+                    <b-form-input id="seo_title" @input="modalTitleTouched = true" name="seo_title" v-model="modalItem.seo_title" placeholder="Meta Title страницы"></b-form-input>
                 </b-form-group>
 
                 <b-form-group label="Description" label-for="seo_description">
@@ -178,6 +178,7 @@
                 modal: false,
                 modalType: 'create',
                 modalSlugTouched: false,
+                modalTitleTouched: false,
                 modalItem: {
                     title: '',
                     slug: '',
@@ -219,6 +220,7 @@
                             this.modal = true
                             this.modalType = 'create'
                             this.modalSlugTouched = false
+                            this.modalTitleTouched = false
                             this.modalItem = {
                                 title: '',
                                 slug: '',
@@ -244,6 +246,7 @@
                                     this.modalItem = page
                                     this.modalType = 'edit'
                                     this.modalSlugTouched = true
+                                    this.modalTitleTouched = true
                                     this.modal = true
                                 } else if (this.$route.query.action == 'remove') {
                                     this.toRemove = page
@@ -287,9 +290,12 @@
                         })
                 })
             },
-            generateSlug() {
+            onInputTitle() {
                 if (this.modalSlugTouched == false) {
                     this.modalItem.slug = '/' + slugify(this.modalItem.title).trim('/').toLowerCase()
+                }
+                if (this.modalTitleTouched == false) {
+                    this.modalItem.seo_title = this.modalItem.title
                 }
             },
             createPage() {
@@ -314,6 +320,7 @@
                 }
                 this.modalType = 'create'
                 this.modalSlugTouched = false
+                this.modalTitleTouched = false
                 this.modal = true
             },
             editPage(page) {
@@ -328,6 +335,7 @@
                 this.modalItem = Object.assign({}, page)
                 this.modalType = 'edit'
                 this.modalSlugTouched = true
+                this.modalTitleTouched = true
                 this.modal = true
             },
             resetQuery() {
