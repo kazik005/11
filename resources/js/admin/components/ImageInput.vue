@@ -8,7 +8,7 @@
         <p class="invalid-feedback d-block text-danger" v-if="mutatedError" v-text="mutatedError"></p>
 
         <b-modal v-model="modal" modal-class="crop-modal" size="lg" hide-header>
-            <img ref="cropper">
+            <img ref="cropper" class="cropper-image">
 
             <template v-slot:modal-footer="{ ok, cancel, hide }">
                 <b-button variant="secondary" @click.prevent.stop="hide()">
@@ -36,6 +36,11 @@
         flex: 1 0;
         margin-left: 1rem;
         display: block;
+    }
+    .cropper-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
     }
 </style>
 
@@ -115,6 +120,7 @@
                                 this.cropper.destroy()
                             }
                             this.cropper = new Cropper(this.$refs.cropper, {
+                                viewMode: 1,
                                 aspectRatio: this.aspectRatio,
                                 crop: ({detail}) => {
                                     this.detail.x = detail.x
