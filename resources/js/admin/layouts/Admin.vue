@@ -1,7 +1,7 @@
 <template>
     <div class="admin">
         <div class="admin-menu" ref="menu">
-            <h1 class="admin-menu-header">bankomat.su</h1>
+            <h1 class="admin-menu-header"><a href="/" target="_blank">bankomat.su</a></h1>
             <div class="list-group list-group-sm list-group-flush">
                 <a href="/" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between">
                     <div>
@@ -25,6 +25,15 @@
                         <i class="fas fa-angle-right"></i>
                     </div>
                 </router-link>
+                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between" @click.prevent.stop="logout">
+                    <div>
+                        <i class="fas fa-sign-out-alt fa-fw mr-2"></i>
+                        <span>Выход</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
             </div>
         </div>
 
@@ -72,8 +81,17 @@
         height: 71px;
         text-align: center;
         line-height: 71px;
-        color: #8492a6;
         font-size: 25px;
+        a {
+            text-decoration: none;
+            border: none;
+            color: #8492a6;
+            transition: 0.3s linear color;
+            &:hover,
+            &:active {
+                color: #fff;
+            }
+        }
     }
 
     .slideout-menu {
