@@ -48,10 +48,9 @@ class SitemapGenerator extends AbstractGenerator
     {
         static::headerTag();
         static::urlsetTag(function() {
-            static::urlTag(url('/'),1.0);
             foreach(Page::all() as $page) {
                 if ($page->url) {
-                    static::urlTag($page->url, 0.9, $page->updated_at);
+                    static::urlTag($page->url, $page->slug == '/' ? 1.0 : 0.9, $page->updated_at);
                 }
             }
             foreach(Post::all() as $post) {
