@@ -42,7 +42,7 @@
                         <tr>
                             <th class="d-none d-md-table-cell">Название</th>
                             <th class="text-right">Курс</th>
-                            <th class="text-right">Дата обновлния</th>
+                            <th class="text-right d-none d-sm-table-cell">Дата обновлния</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -57,7 +57,7 @@
                                     =
                                     <span>{{ number_format($course->value, 2) }} RUB</span>
                                 </td>
-                                <td class="text-right">{{ $course->updated_at->format('d.m.Y') }}</td>
+                                <td class="text-right d-none d-sm-table-cell">{{ $course->updated_at->format('d.m.Y') }}</td>
                             </tr>
                         @endforeach
                     </tbody>
