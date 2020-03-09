@@ -19,7 +19,8 @@
         "lysenkobv/maxmind-geolite2-database": "*",
         "piwik/device-detector": "^3.12",
         "rocketip/phplocale": "dev-master",
-        "tymon/jwt-auth": "1.0.*"
+        "tymon/jwt-auth": "1.0.*",
+        "ext-simplexml": "*"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.6",

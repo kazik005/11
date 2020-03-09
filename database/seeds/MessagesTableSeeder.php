@@ -46,6 +46,7 @@ class MessagesTableSeeder extends Seeder
         $this->message('footer:about', 'О нас');
         $this->message('footer:info-title', 'Информация');
         $this->message('footer:loan', 'Микрозаймы');
+        $this->message('footer:courses', 'Курсы валют');
         $this->message('footer:online', 'Займ на эл. кошелёк');
         $this->message('footer:card', 'Займ на карту');
         $this->message('footer:cash', 'Кредит наличными');
