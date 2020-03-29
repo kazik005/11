@@ -30,6 +30,12 @@ class SettingsController extends Controller
                     $this->permission('settings:social');
                     break;
 
+                case 'leads_su_token':
+                case 'admitad_com_id':
+                case 'admitad_com_secret':
+                    $this->permission('settings:api');
+                    break;
+
                 default:
                     abort(403);
                     break;

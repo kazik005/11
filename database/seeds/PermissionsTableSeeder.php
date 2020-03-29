@@ -1,5 +1,6 @@
 <?php
 
+use App\Permission;
 use Illuminate\Database\Seeder;
 
 class PermissionsTableSeeder extends Seeder
@@ -31,6 +32,7 @@ class PermissionsTableSeeder extends Seeder
         $this->group('Настройки', function() {
             $this->permission('settings:scripts', 'Изменение скриптов');
             $this->permission('settings:social', 'Изменение социальных сетей');
+            $this->permission('settings:api', 'Изменение API настроек');
         });
     }
 
@@ -53,8 +55,11 @@ class PermissionsTableSeeder extends Seeder
 
     protected function permission($slug, $name)
     {
-        $permission = new \App\Permission;
-        $permission->slug = $slug;
+        $permission = Permission::query()->where('slug', $slug)->first();
+        if (!$permission) {
+            $permission = new Permission;
+            $permission->slug = $slug;
+        }
         $permission->name = $name;
         $permission->group = $this->group;
         $permission->save();

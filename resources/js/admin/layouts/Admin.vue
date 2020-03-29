@@ -235,7 +235,7 @@
                         icon: 'chart-line',
                     })
                 }
-                if (this.$permission('settings:scripts') || this.$permission('settings:social')) {
+                if (this.$permission('settings:scripts') || this.$permission('settings:social') || this.$permission('settings:api')) {
                     result.push({
                         route: 'settings',
                         title: 'Настройки',

@@ -16,6 +16,7 @@ import Users from './views/Users'
 import Statistics from './views/Statistics'
 import SettingsScripts from './views/settings/Scripts'
 import SettingsSocial from './views/settings/Social'
+import SettingsAPI from './views/settings/API'
 import Error403 from './views/errors/403'
 import Error404 from './views/errors/404'
 import Error500 from './views/errors/500'
@@ -103,6 +104,11 @@ const router = new Router({
                             path: 'social',
                             name: 'settingsSocial',
                             component: SettingsSocial,
+                        },
+                        {
+                            path: 'api',
+                            name: 'settingsAPI',
+                            component: SettingsAPI,
                         },
                     ],
                 },

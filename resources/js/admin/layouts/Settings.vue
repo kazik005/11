@@ -35,6 +35,9 @@
                 if (this.$permission('settings:social')) {
                     result.push({ route: 'settingsSocial', title: 'Социальные сети' })
                 }
+                if (this.$permission('settings:api')) {
+                    result.push({ route: 'settingsAPI', title: 'API' })
+                }
                 return result
             }
         },
