@@ -19,6 +19,7 @@ class Partner extends Model
         'min_term' => 'integer',
         'max_term' => 'integer',
         'grace_period' => 'integer',
+        'is_active' => 'boolean',
     ];
 
     const TYPE_CASH = 'cash';

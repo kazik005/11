@@ -28,6 +28,7 @@
                             <th width="40" class="d-none d-lg-table-cell">№</th>
                             <th>Картинка</th>
                             <th width="600" class="d-none d-lg-table-cell">Название</th>
+                            <th class="d-none d-lg-table-cell">Активен?</th>
                             <th width="100" class="text-right d-none d-lg-table-cell" v-if="$permission('statistics:browse')">Кликов</th>
                             <th class="d-none d-lg-table-cell">Даты</th>
                             <th class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">Действия</th>
@@ -45,6 +46,16 @@
                                 <a :href="item.link" target="_blank">{{ item.link | domain }}</a>
                             </div>
                         </td>
+                        <td class="d-none d-lg-table-cell">
+                            <span :class="{'text-success': true, 'c-pointer': $permission('partners:update')}" @click.prevent.stop="disablePartner(item)" v-if="item.is_active">
+                                <icon class="mr-2">check</icon>
+                                Да
+                            </span>
+                            <span :class="{'text-danger': true, 'c-pointer': $permission('partners:update')}" @click.prevent.stop="enablePartner(item)" v-else>
+                                <icon class="mr-2">times</icon>
+                                Нет
+                            </span>
+                        </td>
                         <td v-if="$permission('statistics:browse')" class="text-right d-none d-lg-table-cell">
                             <router-link :to="{ name: 'statistics', query: { partner: item.id } }">
                                 {{ item.clicks_counter }}
@@ -55,7 +66,7 @@
                             <div class="small">Создано {{ item.created_at | dateTime | lower }}</div>
                         </td>
                         <td class="text-center" v-if="$permission('partners:delete') || $permission('partners:update')">
-                            <a v-if="$permission('partners:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPost(item)">
+                            <a v-if="$permission('partners:update')" href="#" title="Редактировать" class="mr-3" @click.prevent.stop="editPartner(item)">
                                 <icon>pencil-alt</icon>
                             </a>
                             <a v-if="$permission('partners:delete')" href="#" title="Удалить" class="text-danger" @click.prevent.stop="confirmRemoving(item)">
@@ -100,6 +111,12 @@
                         ></custom-select>
                     </b-form-group>
                 </validation-provider>
+
+                <div class="form-group">
+                    <b-form-checkbox id="is_active" v-model="modalItem.is_active" name="is_active">
+                        Активен?
+                    </b-form-checkbox>
+                </div>
 
                 <validation-provider rules="required" v-slot="{ errors }">
                     <b-form-group
@@ -316,6 +333,7 @@
                     type: null,
                     grace_period: null,
                     payment_systems: [],
+                    is_active: true,
                 },
                 typeOptions: [
                     { value: 'loan', text: 'Микрозайм' },
@@ -363,6 +381,7 @@
                                 link: '',
                                 type: this.type,
                                 grace_period: null,
+                                is_active: true,
                                 payment_systems: [],
                             }
                         } else {
@@ -454,13 +473,14 @@
                     max_term: null,
                     link: '',
                     type: this.type,
+                    is_active: true,
                     grace_period: null,
                     payment_systems: [],
                 }
                 this.modalType = 'create'
                 this.modal = true
             },
-            editPost(post) {
+            editPartner(post) {
                 this.$router.push({
                     name: 'partners',
                     query: {
@@ -509,6 +529,30 @@
                         })
                         .catch(Alert.unknownError)
                 }
+            },
+            enablePartner(partner) {
+                if (!this.$permission('partners:update')) {
+                    return
+                }
+                partner.is_active = true
+                this.$store.dispatch('partners/update', partner)
+                    .then(() => {
+                        Alert.success('Партнёр активирован')
+                        this.update()
+                    })
+                    .catch(Alert.unknownError)
+            },
+            disablePartner(partner) {
+                if (!this.$permission('partners:update')) {
+                    return
+                }
+                partner.is_active = false
+                this.$store.dispatch('partners/update', partner)
+                    .then(() => {
+                        Alert.success('Партнёр отключен')
+                        this.update()
+                    })
+                    .catch(Alert.unknownError)
             },
             confirmRemoving(page) {
                 this.$router.push({

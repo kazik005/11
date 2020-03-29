@@ -22,6 +22,7 @@ use Illuminate\Validation\Rule;
  * @property-read string|null $link
  * @property-read null|int $grace_period
  * @property-read int[] $payment_systems
+ * @property-read bool $is_active
  */
 class PartnerRequest extends FormRequest
 {
@@ -57,6 +58,7 @@ class PartnerRequest extends FormRequest
             'max_term' => 'nullable|integer|min:0',
             'payment_systems' => 'array',
             'payment_systems.*' => 'integer|exists:payment_systems,id',
+            'is_active' => 'required|boolean',
         ];
     }
 }
