@@ -62,9 +62,9 @@
                                             <span class="fas fa-clock mr-2"></span>
                                             {{ \Jenssegers\Date\Date::parse($post->created_at)->format('d M, Y') }}
                                         </small>
-                                        <small class="text-uppercase">
+                                        <small class="text-uppercase ml-2">
                                             <span class="fas fa-comment mr-2"></span>
-                                            <span class="disqus-comment-count" data-disqus-identifier="{{ $post->id }}"></span>
+                                            <span class="disqus-comment-count" data-disqus-identifier="{{ $post->id }}">0 комментариев</span>
                                         </small>
                                         <h5><a href="{{ $post->url }}">{{ $post->title }}</a></h5>
                                         <p class="mt-3">{{ $post->description }}</p>
