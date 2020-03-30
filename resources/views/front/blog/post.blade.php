@@ -70,18 +70,7 @@
                     <div class="row">
                         @foreach($similar as $similarPost)
                             <div class="col-lg-4">
-                                <div class="mb-5 mb-lg-0" data-animate-hover="1">
-                                    <div class="animate-this">
-                                        <a href="{{ $similarPost->url }}">
-                                            <img alt="Image placeholder" class="img-fluid rounded shadow" src="{{ $similarPost->image }}">
-                                        </a>
-                                    </div>
-                                    <div class="pt-4">
-                                        <small class="text-uppercase">{{ \Jenssegers\Date\Date::parse($similarPost->created_at)->format('d M, Y') }}</small>
-                                        <h5><a href="{{ $similarPost->url }}">{{ $similarPost->title }}</a></h5>
-                                        <p class="mt-3">{{ $similarPost->description }}</p>
-                                    </div>
-                                </div>
+                                @include('front.partials.post-preview', ['post' => $similarPost])
                             </div>
                         @endforeach
                     </div>
@@ -96,3 +85,7 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+    <script id="dsq-count-scr" src="//bankomat-su.disqus.com/count.js" async></script>
+@endpush
