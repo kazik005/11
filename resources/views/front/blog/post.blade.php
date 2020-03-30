@@ -44,6 +44,10 @@
                     <div class="col-lg-9">
                         <div id="disqus_thread"></div>
                         <script>
+                            var disqus_config = function () {
+                                this.page.url = '{{ $post->url }}';
+                                this.page.identifier = '{{ $post->id }}';
+                            };
                             (function() { // DON'T EDIT BELOW THIS LINE
                                 var d = document, s = d.createElement('script');
                                 s.src = 'https://bankomat-su.disqus.com/embed.js';
