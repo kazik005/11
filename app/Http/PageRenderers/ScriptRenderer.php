@@ -4,11 +4,11 @@ namespace App\Http\PageRenderers;
 
 use App\Partner;
 
-class CreditCardRenderer extends AbstractPageRenderer
+class ScriptRenderer extends AbstractPageRenderer
 {
     public function render()
     {
-        return view('front.pages.credit-card', [
+        return view('front.pages.script', [
             'page' => $this->page,
         ]);
     }

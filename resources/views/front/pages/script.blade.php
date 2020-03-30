@@ -37,12 +37,12 @@
 
         <section class="slice">
             <div class="container">
-                <div id="credit-card"></div>
+                <div id="script-here"></div>
             </div>
         </section>
     </div>
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/js/credit-card.js') }}"></script>
+    <script src="{{ asset($page->details['script']) }}"></script>
 @endpush

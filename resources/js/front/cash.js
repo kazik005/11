@@ -8,5 +8,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     new Vue({
         render: h => h(Cash)
-    }).$mount('#cash')
+    }).$mount('#script-here')
 })

@@ -4,11 +4,11 @@ namespace App\Http\PageRenderers;
 
 use App\Partner;
 
-class CashRenderer extends AbstractPageRenderer
+class ViewRenderer extends AbstractPageRenderer
 {
     public function render()
     {
-        return view('front.pages.cash', [
+        return view($this->page->details['view'], [
             'page' => $this->page,
         ]);
     }

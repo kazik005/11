@@ -16,7 +16,7 @@ class PagesTableSeeder extends Seeder
     {
         $this->page('Главная страница', '/', false, \App\Http\PageRenderers\HomeRenderer::class);
         $this->page('Блог', '/blog', true, \App\Http\PageRenderers\BlogRenderer::class);
-        $this->page('Микрозаймы', '/loan', true, \App\Http\PageRenderers\LoanRenderer::class, function(Page $page) {
+        $this->page('Микрозаймы', '/loan', true, \App\Http\PageRenderers\ScriptRenderer::class, ['script' => 'assets/js/loan.js'], function(Page $page) {
             $page->content = <<<EOT
 <p>Наша уникальная система поможет вам подобрать наиболее подходящую организацию для микрозайма. Введите в форме ниже необходимую сумму займа и 
 срок кредитования и система вам подскажет какие организации могут вам предоставить такие условия по кредитованию.</p>
@@ -24,10 +24,10 @@ class PagesTableSeeder extends Seeder
 вашего буджета. Наш сервис поможет вам сравнить МФО и выбрать наилучшее предложение на рынке.</p>
 EOT;
         });
-        $this->page('Займ на карту', '/card', true,  \App\Http\PageRenderers\CardRenderer::class);
-        $this->page('Займ на эл. кошелёк', '/online', true,  \App\Http\PageRenderers\OnlineRenderer::class);
-        $this->page('Кредит наличными', '/cash', true,  \App\Http\PageRenderers\CashRenderer::class);
-        $this->page('Кредитные карты', '/credit-card', true, \App\Http\PageRenderers\CreditCardRenderer::class);
+        $this->page('Займ на карту', '/card', true,  \App\Http\PageRenderers\ScriptRenderer::class, ['script' => 'assets/js/card.js']);
+        $this->page('Займ на эл. кошелёк', '/online', true,  \App\Http\PageRenderers\ScriptRenderer::class, ['script' => 'assets/js/online.js']);
+        $this->page('Кредит наличными', '/cash', true,  \App\Http\PageRenderers\ScriptRenderer::class, ['script' => 'assets/js/cash.js']);
+        $this->page('Кредитные карты', '/credit-card', true, \App\Http\PageRenderers\ScriptRenderer::class, ['script' => 'assets/js/credit-card.js']);
         $this->page('Курсы валют', '/courses', true, \App\Http\PageRenderers\CoursesRenderer::class);
         $this->page('FAQ', '/faq', true, \App\Http\PageRenderers\FaqRenderer::class, function(Page $page) {
             $page->content = <<<EOT
@@ -58,9 +58,10 @@ EOT;
      * @param string $slug
      * @param bool [$hasContent]
      * @param string [$renderer]
+     * @param array [$details]
      * @param callable [$callback]
      */
-    protected function page($title, $slug, $hasContent = true, $renderer = null, $callback = null)
+    protected function page($title, $slug, $hasContent = true, $renderer = null, $details = [], $callback = null)
     {
         $page = Page::where('slug', $slug)->first();
         if (!$page) {
@@ -73,9 +74,16 @@ EOT;
             if ($renderer !== null) {
                 $page->renderer = $renderer;
             }
+            $page->details = $details;
             if (is_callable($callback)) {
                 $callback($page);
             }
+            $page->save();
+        } else {
+            if ($renderer !== null) {
+                $page->renderer = $renderer;
+            }
+            $page->details = $details;
             $page->save();
         }
     }

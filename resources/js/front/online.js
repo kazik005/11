@@ -12,5 +12,5 @@ document.addEventListener('DOMContentLoaded', () => {
                 methods: ['yandex_money', 'qiwi', 'webmoney'],
             },
         })
-    }).$mount('#loan')
+    }).$mount('#script-here')
 })

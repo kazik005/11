@@ -1,3 +1,7 @@
 {
-    "/js/admin.js": "/js/admin.js"
+    "/js/card.js": "/js/card.js",
+    "/js/cash.js": "/js/cash.js",
+    "/js/credit-card.js": "/js/credit-card.js",
+    "/js/loan.js": "/js/loan.js",
+    "/js/online.js": "/js/online.js"
 }

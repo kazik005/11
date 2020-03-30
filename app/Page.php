@@ -15,6 +15,7 @@ class Page extends Model
         'is_contentable' => 'boolean',
         'robots_noindex' => 'boolean',
         'robots_nofollow' => 'boolean',
+        'details' => 'array',
     ];
 
     public function getUrlAttribute()

@@ -12,5 +12,5 @@ document.addEventListener('DOMContentLoaded', () => {
                 methods: ['visa', 'mir', 'maestro', 'master_card'],
             },
         })
-    }).$mount('#loan')
+    }).$mount('#script-here')
 })

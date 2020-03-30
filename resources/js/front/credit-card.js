@@ -8,5 +8,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     new Vue({
         render: h => h(CreditCard)
-    }).$mount('#credit-card')
+    }).$mount('#script-here')
 })
