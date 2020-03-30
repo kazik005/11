@@ -257,7 +257,14 @@
                                         </a>
                                     </div>
                                     <div class="pt-4">
-                                        <small class="text-uppercase">{{ \Jenssegers\Date\Date::parse($post->created_at)->format('d M, Y') }}</small>
+                                        <small class="text-uppercase">
+                                            <span class="fas fa-clock mr-2"></span>
+                                            {{ \Jenssegers\Date\Date::parse($post->created_at)->format('d M, Y') }}
+                                        </small>
+                                        <small class="text-uppercase">
+                                            <span class="fas fa-comment mr-2"></span>
+                                            <span class="disqus-comment-count" data-disqus-identifier="{{ $post->id }}"></span>
+                                        </small>
                                         <h5><a href="{{ $post->url }}">{{ $post->title }}</a></h5>
                                         <p class="mt-3">{{ $post->description }}</p>
                                     </div>
@@ -345,3 +352,7 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+    <script id="dsq-count-scr" src="//bankomat-su.disqus.com/count.js" async></script>
+@endpush
