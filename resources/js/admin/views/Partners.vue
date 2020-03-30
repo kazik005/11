@@ -35,13 +35,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                    <tr v-for="(item, i) in items" :key="item.id">
+                    <tr v-for="(item, i) in items" :key="item.id" :class="{ 'table-success': item.is_active }">
                         <td class="d-none d-lg-table-cell">
                             {{ item.id }}
-                            <template v-if="item.external_id !== null">
-                                <br>
-                                <span class="badge badge-primary" :title="'Внешний номер ' + item.external_id">E {{ item.external_id}}</span>
-                            </template>
                         </td>
                         <td>
                             <img :src="item.image" class="rounded" style="max-height:40px">
@@ -49,7 +45,12 @@
                         <td class="d-none d-lg-table-cell">
                             <span style="white-space:normal">{{ item.name }}</span>
                             <div class="small" v-if="item.link">
-                                <a :href="item.link" target="_blank">{{ item.link | domain }}</a>
+                                <a :href="item.link" target="_blank">
+                                    {{ item.domain }}
+                                    <template v-if="item.external_id !== null && item.external_id !== 0">
+                                        № {{ item.external_id }}
+                                    </template>
+                                </a>
                             </div>
                         </td>
                         <td class="d-none d-lg-table-cell">
@@ -119,11 +120,12 @@
                 </validation-provider>
 
                 <b-form-group label="Внешний ID" label-for="external_id">
-                    <vue-number-input v-model="modalItem.external_id"
-                                      :attrs="{id: 'external_id', name: 'external_id'}"
-                                      :min="0"
-                                      controls
-                    ></vue-number-input>
+                    <b-form-input id="external_id"
+                                  v-model="modalItem.external_id"
+                                  name="external_id"
+                                  placeholder="Внешний ID"
+                                  type="number"
+                    ></b-form-input>
                 </b-form-group>
 
                 <div class="form-group">

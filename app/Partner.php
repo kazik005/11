@@ -33,6 +33,14 @@ class Partner extends Model
         parent::boot();
         self::creating(function($model) {
             $model->hash = self::generateHash();
+            if ($model->link) {
+                $model->domain = parse_url($model->link, PHP_URL_HOST);
+            }
+        });
+        self::updating(function($model) {
+            if ($model->link) {
+                $model->domain = parse_url($model->link, PHP_URL_HOST);
+            }
         });
     }
 

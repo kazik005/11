@@ -34,6 +34,7 @@ class PartnerResource extends JsonResource
             'max_term' => $this->resource->max_term,
             'is_active' => $this->resource->is_active,
             'external_id' => $this->resource->external_id,
+            'domain' => $this->resource->domain,
             'payment_systems' => $this->resource->paymentSystems()->get(['payment_systems.id'])->pluck('id'),
         ];
     }

@@ -25,6 +25,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('courses:update')->daily();
+        $schedule->command('partners:update-status')->hourly();
     }
 
     /**
