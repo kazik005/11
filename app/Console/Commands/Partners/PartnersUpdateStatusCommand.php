@@ -57,12 +57,12 @@ class PartnersUpdateStatusCommand extends Command
     public function updateLeadsSuPartners()
     {
         $parser = new LeadsSuParser();
-        $parser->parse();
+        $parser->updateStatuses();
     }
 
     public function updateAdmitadComPartners()
     {
         $parser = new AdmitadComParser();
-        $parser->parse();
+        $parser->updateStatuses();
     }
 }

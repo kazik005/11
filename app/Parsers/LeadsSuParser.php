@@ -12,7 +12,7 @@ class LeadsSuParser extends AbstractParser
         return Setting::get('leads_su_token');
     }
 
-    public function parse()
+    public function updateStatuses()
     {
         if (!$this->token()) {
             return;
@@ -33,6 +33,13 @@ class LeadsSuParser extends AbstractParser
         Partner::query()
             ->where('domain', 'pxl.leads.su')
             ->whereNotIn('external_id', $externalIds)
+            ->update([
+                'is_active' => false,
+            ]);
+
+        Partner::query()
+            ->where('domain', 'pxl.leads.su')
+            ->where('external_id', null)
             ->update([
                 'is_active' => false,
             ]);

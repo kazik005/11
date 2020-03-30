@@ -20,7 +20,7 @@ class AdmitadComParser extends AbstractParser
         return base64_encode($id . ':' . $secret);
     }
 
-    public function parse()
+    public function updateStatuses()
     {
         // Get access token
         $client = new Client([
