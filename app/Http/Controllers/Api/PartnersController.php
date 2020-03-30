@@ -51,6 +51,7 @@ class PartnersController extends Controller
         $partner->type = $request->type;
         $partner->grace_period = $request->grace_period;
         $partner->is_active = $request->is_active;
+        $partner->external_id = $request->external_id;
         $partner->save();
 
         if (is_array($request->payment_systems)) {
@@ -98,6 +99,7 @@ class PartnersController extends Controller
         $partner->type = $request->type;
         $partner->grace_period = $request->grace_period;
         $partner->is_active = $request->is_active;
+        $partner->external_id = $request->external_id;
         $partner->save();
 
         DB::table('partner_payment_systems')->where('partner_id', $partner->id)->delete();

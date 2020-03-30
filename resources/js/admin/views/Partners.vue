@@ -36,7 +36,13 @@
                     </thead>
                     <tbody>
                     <tr v-for="(item, i) in items" :key="item.id">
-                        <td class="d-none d-lg-table-cell">{{ item.id }}</td>
+                        <td class="d-none d-lg-table-cell">
+                            {{ item.id }}
+                            <template v-if="item.external_id !== null">
+                                <br>
+                                <span class="badge badge-primary" :title="'Внешний номер ' + item.external_id">E {{ item.external_id}}</span>
+                            </template>
+                        </td>
                         <td>
                             <img :src="item.image" class="rounded" style="max-height:40px">
                         </td>
@@ -111,6 +117,14 @@
                         ></custom-select>
                     </b-form-group>
                 </validation-provider>
+
+                <b-form-group label="Внешний ID" label-for="external_id">
+                    <vue-number-input v-model="modalItem.external_id"
+                                      :attrs="{id: 'external_id', name: 'external_id'}"
+                                      :min="0"
+                                      controls
+                    ></vue-number-input>
+                </b-form-group>
 
                 <div class="form-group">
                     <b-form-checkbox id="is_active" v-model="modalItem.is_active" name="is_active">
@@ -334,6 +348,7 @@
                     grace_period: null,
                     payment_systems: [],
                     is_active: true,
+                    external_id: null,
                 },
                 typeOptions: [
                     { value: 'loan', text: 'Микрозайм' },
@@ -382,6 +397,7 @@
                                 type: this.type,
                                 grace_period: null,
                                 is_active: true,
+                                external_id: null,
                                 payment_systems: [],
                             }
                         } else {
@@ -474,6 +490,7 @@
                     link: '',
                     type: this.type,
                     is_active: true,
+                    external_id: null,
                     grace_period: null,
                     payment_systems: [],
                 }
