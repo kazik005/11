@@ -1,27 +1,27 @@
 <?php
 
-namespace App\Console\Commands\Partners;
+namespace App\Console\Commands\Api;
 
-use App\Parsers\AdmitadComParser;
-use App\Parsers\LeadsSuParser;
 use App\Partner;
+use App\Parsers\LeadsSuParser;
 use Illuminate\Console\Command;
+use App\Parsers\AdmitadComParser;
 
-class PartnersUpdateStatusCommand extends Command
+class ApiStatusesCommand extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'partners:update-status';
+    protected $signature = 'api:statuses';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Update partners status';
+    protected $description = 'Update partners statuses';
 
     /**
      * Create a new command instance.
