@@ -88,7 +88,12 @@ class AdmitadComParser extends AbstractParser
             ->get();
 
         foreach($partners as $partner) {
-            $offer = $this->getOffer($partner->external_id);
+            $offer = null;
+
+            try {
+                $offer = $this->getOffer($partner->external_id);
+            } catch (\Exception $e) {}
+
             $partner->is_active = $offer && $offer['status'] === 'active';
             $partner->save();
         }
