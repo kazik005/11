@@ -41,15 +41,17 @@ class CoursesUpdateCommand extends Command
     {
         $result = @file_get_contents('http://www.cbr.ru/scripts/XML_daily.asp');
         $xml = new \SimpleXMLElement($result);
-        $date = Carbon::createFromFormat('d.m.Y', (string) $xml->attributes()['Date']);
         foreach($xml->children() as $child) {
             $id = (string) $child->attributes()['ID'];
             $course = Course::where('cbr_id', $id)->first();
+            $nominal = (integer) $child->Nominal;
             if (!$course) {
                 $course = new Course;
                 $course->cbr_id = $id;
             }
-            $course->updated_at = $date;
+            if ($nominal !== $course->nominal) {
+                $course->updated_at = Carbon::now();
+            }
             $course->num_code = (string) $child->NumCode;
             $course->char_code = (string) $child->CharCode;
             $course->nominal = (integer) $child->Nominal;
